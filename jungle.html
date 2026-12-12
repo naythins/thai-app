@@ -315,10 +315,42 @@ button{font-family:inherit;cursor:pointer;}
 @keyframes fsSteam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-10px)}}
 .fs-fly{position:fixed;z-index:60;pointer-events:none;transition:transform .45s cubic-bezier(.45,-.3,.6,1),opacity .45s ease-in;}
 .fs-fly svg{width:100%;height:100%;display:block;}
+/* perspective: the stall seen from the cook's side (awning overhead, customer behind the glass, counter receding) */
+.fs-scene{height:clamp(176px,26vh,236px);}
+.fs-awn{position:absolute;left:0;right:0;top:0;z-index:4;border-top:0;box-shadow:0 2px 0 rgba(0,0,0,.22);}
+.fs-awn span{top:1px;line-height:19px;font-size:14px;border-width:2.5px;}
+.fs-cust{bottom:-14px;width:clamp(126px,19vh,170px);height:clamp(158px,23.8vh,212px);}
+.fs-cb{left:clamp(124px,18.5vh,164px);top:42px;z-index:3;max-height:calc(100% - 50px);}
+.fs-pat{z-index:3;}
+.fs-pop{top:44px;z-index:5;}
+.fs-glass{position:absolute;left:0;right:0;bottom:0;height:23%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(235,248,253,.55),rgba(205,232,245,.3));border-top:3px solid #F4F8FA;box-shadow:0 -1px 0 #8C9AA4,inset 0 -3px 0 #9AA8B2;}
+.fs-glass::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.55) 25%,transparent 30%,transparent 62%,rgba(255,255,255,.35) 65%,transparent 69%);}
+.fs-counter{position:relative;flex:1 0 auto;display:flex;flex-direction:column;}
+.fs-ctr{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;display:block;}
+.fs-main,.fs-station{z-index:1;}
+.fs-main,.lit .fs-main{background:none;border:0;padding:14px 10px 4px;}
+.fs-station{background:none;border-top:0;box-shadow:none;padding:4px 8px 9px;}
+.lit .fs-ctr .warm{opacity:.16;}
+.fs-cab{border:0;background:none;box-shadow:none;overflow:visible;border-radius:0;}
+.fs-cab::before{display:none;}
+.fs-shelf{border-bottom:0;padding:5px 8px 9px;transform-origin:50% 100%;}
+.fs-shelf:nth-child(1){transform:scale(.88);}
+.fs-shelf:nth-child(2){transform:scale(.94);}
+.fs-cab{margin:2px 0 auto;}
+.fs-bin{flex-basis:clamp(66px,9.4vh,84px);height:clamp(74px,10.4vh,94px);border-bottom-width:6px;border-radius:11px 11px 9px 9px;background:linear-gradient(#ffffff,#d6dee3 72%,#bfcad1);box-shadow:0 6px 5px rgba(40,50,60,.28);transform:perspective(320px) rotateX(15deg);transform-origin:50% 100%;}
+.fs-bin svg{width:clamp(52px,7.4vh,66px);height:clamp(38px,5.4vh,48px);}
+.fs-bin b{font-size:clamp(11.5px,1.5vh,13px);}
+.fs-bin:active{transform:perspective(320px) rotateX(15deg) translateY(2px);}
+.bad.fs-bin{animation:fsShakeB .4s;}
+@keyframes fsShakeB{20%,60%{transform:perspective(320px) rotateX(15deg) translateX(-5px)}40%,80%{transform:perspective(320px) rotateX(15deg) translateX(5px)}}
+.fs-board{box-shadow:inset 0 0 0 3px #9a6a3c,0 10px 8px rgba(0,0,0,.3);}
+.fs-row{height:124px;}
+.fs-ves{height:124px;}
+.fs-chef{height:128px;}
 @media (max-height:720px){
-  .fs-scene{height:118px;}
-  .fs-cust{width:98px;height:124px;bottom:-24px;}
-  .fs-cb{left:100px;top:6px;}
+  .fs-scene{height:150px;}
+  .fs-cust{width:120px;height:150px;bottom:-14px;}
+  .fs-cb{left:116px;top:37px;}
   .fs-th{font-size:15.5px;}
   .fs-main{min-height:0;padding:14px 6px 6px;}
   .fs-bin{flex-basis:60px;height:63px;}
@@ -560,10 +592,24 @@ button{font-family:inherit;cursor:pointer;}
       <div class="fs-scene" id="fsScene">
         <svg class="fs-street" id="fsStreet" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
         <div class="fs-cust away" id="fsCust"></div>
+        <div class="fs-glass"></div>
         <div class="fs-bub fs-cb" onclick="fsReveal('ord')"><div id="fsCT"></div><button class="fs-say nosfx" onclick="event.stopPropagation();fsSayOrder()" aria-label="Listen again"></button></div>
         <div class="fs-pat hide"><i id="fsPat"></i></div>
+        <div class="fs-awn"><span class="thai">อาหารตามสั่ง</span><i></i></div>
       </div>
-      <div class="fs-awn"><span class="thai">อาหารตามสั่ง</span><i></i></div>
+      <div class="fs-counter">
+        <svg class="fs-ctr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="fsCtrTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97A5AE"/><stop offset=".45" stop-color="#C4CED5"/><stop offset="1" stop-color="#E6ECEF"/></linearGradient>
+          <linearGradient id="fsCtrSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E2A1A"/><stop offset=".5" stop-color="#5b3f27"/><stop offset="1" stop-color="#3E2A1A"/></linearGradient></defs>
+          <rect width="100" height="100" fill="url(#fsCtrSide)"/>
+          <polygon points="10,0 90,0 100,94 0,94" fill="url(#fsCtrTop)"/>
+          <g fill="none" stroke="#7F8E98" opacity=".5"><path vector-effect="non-scaling-stroke" d="M24 94L32 0"/><path vector-effect="non-scaling-stroke" d="M40 94L43 0"/><path vector-effect="non-scaling-stroke" d="M60 94L57 0"/><path vector-effect="non-scaling-stroke" d="M76 94L68 0"/><path vector-effect="non-scaling-stroke" d="M9.4 6H90.6"/><path vector-effect="non-scaling-stroke" d="M8.3 16H91.7"/><path vector-effect="non-scaling-stroke" d="M6.9 29H93.1"/><path vector-effect="non-scaling-stroke" d="M5.2 45H94.8"/><path vector-effect="non-scaling-stroke" d="M3 66H97"/></g>
+          <rect class="warm" width="100" height="100" fill="#FFB74D" opacity="0"/>
+          <path vector-effect="non-scaling-stroke" d="M10 .4H90" stroke="#F4F8FA" stroke-width="4"/>
+          <path vector-effect="non-scaling-stroke" d="M10 0L0 94M90 0L100 94" stroke="#6F7E88" stroke-width="2"/>
+          <polygon points="0,94 100,94 100,100 0,100" fill="#8a5a33"/>
+          <path vector-effect="non-scaling-stroke" d="M0 94H100" stroke="#3E2813" stroke-width="3"/>
+        </svg>
       <div class="fs-main">
         <div class="fs-board" id="fsBoard"></div>
         <div class="fs-cab hide" id="fsCab"></div>
@@ -578,6 +624,7 @@ button{font-family:inherit;cursor:pointer;}
           <div class="fs-chef" id="fsChef"></div>
         </div>
         <div class="fs-dots" id="fsDots"></div>
+      </div>
       </div>
       <div class="fs-card hide" id="fsCard"></div>
     </div>
@@ -1457,7 +1504,7 @@ var FS_CUST=[{g:'m',sk:'#C68B59',hc:'#2B1D14',hs:'short',sh:'#4A5A6A',acc:'vest'
   {g:'f',sk:'#E0AC7E',hc:'#2A1E17',hs:'long',sh:'#9FD3F0',acc:'lanyard'},{g:'f',sk:'#C68B59',hc:'#3B2A20',hs:'perm',sh:'#F59AC0',acc:'dots'},
   {g:'m',sk:'#E0AC7E',hc:'#BDBDBD',hs:'bald',sh:'#3FA535',acc:'glasses'},{g:'f',sk:'#F1C9A5',hc:'#4A2F1A',hs:'bun',sh:'#FFD21F',acc:''},
   {g:'m',sk:'#F6D7C3',hc:'#E8C46A',hs:'cap',sh:'#F7881F',acc:''},{g:'f',sk:'#8D5A3B',hc:'#1E1B18',hs:'pony',sh:'#8A4FBF',acc:'glasses'}];
-var FS_HEARTS=3,FS_SLOTS=[[54,36],[80,32],[104,38],[66,44],[92,46],[44,46],[116,46],[80,42],[60,28],[98,28],[72,50],[88,36]];
+var FS_HEARTS=3,FS_SLOTS={wok:[[60,48],[82,44],[104,48],[70,56],[94,56],[48,54],[114,54],[82,52],[64,40],[100,40],[76,60],[90,47]],bowl:[[60,44],[82,40],[104,44],[70,52],[94,52],[48,50],[114,50],[82,48],[64,36],[100,36],[76,56],[90,44]],plate:[[58,62],[82,56],[106,62],[70,72],[94,72],[46,68],[118,68],[82,66],[64,54],[100,54],[76,78],[90,62]]};
 function fsIng(id){return fdGet(FS_ING,id);}
 function fsDish(id){return fdGet(FS_DISH,id);}
 function fsArt(id){return '<g stroke="#4A2F17" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">'+FS_ART[id]+'</g>';}
@@ -1708,13 +1755,13 @@ function fsDishSvg(o){
 /* what the menu board shows for each dish */
 var FS_MENU_O={padthai:{prot:'gung'},kaopad:{prot:'muu'},krapao:{prot:'muu',fe:true},noodle:{prot:'muu',noodle:'senlek'},mangorice:{}};
 function fsMenuSvg(id){var m=FS_MENU_O[id];return fsDishSvg({dish:id,prot:m.prot||null,noodle:m.noodle||null,no:[],spice:null,fe:!!m.fe,go:'here',goSaid:false});}
-var FS_FIRE='<g class="fl-g"><path class="fl" d="M50 104c-5-9 0-15 3-20 3 6 8 10 4 20z" fill="#FF9800"/><path class="fl" d="M70 104c-6-11 0-19 4-25 4 7 9 13 4 25z" fill="#FF7A00"/><path class="fl" d="M93 104c-5-10 0-16 4-22 3 6 8 11 3 22z" fill="#FF9800"/><path class="fl" d="M110 104c-4-8 0-13 3-17 3 5 6 9 3 17z" fill="#FFB300"/><path class="fl" d="M73 104c-3-6 0-10 2-13 2 4 5 7 2 13z" fill="#FFE082"/></g>';
-function fsItems(items,dy,sc){var h='',i,p;sc=sc||.55;for(i=0;i<items.length;i++){p=FS_SLOTS[i%FS_SLOTS.length];h+='<g transform="translate('+(p[0]-24*sc)+' '+(p[1]-18*sc+(dy||0))+') scale('+sc+')">'+fsArt(items[i])+'</g>';}return h;}
+var FS_FIRE='<g class="fl-g"><path class="fl" d="M24 106c-5-9 0-15 3-20 3 6 8 10 4 20z" fill="#FF9800"/><path class="fl" d="M38 108c-6-11 0-19 4-25 4 7 9 13 4 25z" fill="#FF7A00"/><path class="fl" d="M118 108c-5-10 0-16 4-22 3 6 8 11 3 22z" fill="#FF9800"/><path class="fl" d="M133 106c-4-8 0-13 3-17 3 5 6 9 3 17z" fill="#FFB300"/><path class="fl" d="M40 108c-3-6 0-10 2-13 2 4 5 7 2 13z" fill="#FFE082"/></g>';
+function fsItems(items,sc,k){var h='',i,p,sl=FS_SLOTS[k];for(i=0;i<items.length;i++){p=sl[i%sl.length];h+='<g transform="translate('+(p[0]-24*sc)+' '+(p[1]-18*sc)+') scale('+sc+')">'+fsArt(items[i])+'</g>';}return h;}
 function fsVesselSvg(kind,items){
   var o='stroke="#2A1A0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',h='<svg viewBox="0 0 160 118"><g '+o+'>';
-  if(kind==='bowl')h+='<rect x="34" y="100" width="92" height="14" rx="4" fill="#3B3F45"/><path d="M14 46h132c-3 32-31 54-66 54S17 78 14 46z" fill="#FFFFFF"/><path d="M26 72c15 11 35 15 54 15s39-4 54-15" fill="none" stroke="#E0402A" stroke-width="2.2"/><ellipse cx="80" cy="46" rx="66" ry="11" fill="#F0C66A"/><g class="wk">'+fsItems(items,0,.68)+'</g><path class="stm" d="M58 30c-6-6 6-10 0-18M80 26c-6-6 6-10 0-18M102 30c-6-6 6-10 0-18" fill="none" stroke="#FFFFFF" stroke-width="3"/>';
-  else if(kind==='plate')h+='<ellipse cx="80" cy="78" rx="72" ry="22" fill="#FFFFFF"/><ellipse cx="80" cy="78" rx="64" ry="18" fill="none" stroke="#7CC6F2" stroke-width="1.6"/><ellipse cx="80" cy="76" rx="50" ry="12.5" fill="#EEF3F6" stroke="#D5DEE4"/><g class="wk">'+fsItems(items,24,.85)+'</g>';
-  else h+=FS_FIRE+'<rect x="30" y="100" width="100" height="16" rx="4" fill="#3B3F45"/><circle cx="44" cy="108" r="3" fill="#9AA5AE"/><circle cx="116" cy="108" r="3" fill="#9AA5AE"/><g class="wk"><path d="M146 50l14-7" stroke="#8B5A2B" stroke-width="7"/><path d="M12 52h136c-6 28-34 44-68 44S18 80 12 52z" fill="#33373D"/><ellipse cx="80" cy="52" rx="68" ry="11" fill="#4B5058"/><ellipse cx="80" cy="53" rx="62" ry="8" fill="#1E2125"/><path d="M28 62c8 14 24 23 44 25" fill="none" stroke="#5A6068" stroke-width="2.4" opacity=".8"/>'+fsItems(items)+'</g>';
+  if(kind==='bowl')h+='<ellipse cx="80" cy="108" rx="44" ry="7" fill="#000" opacity=".18" stroke="none"/><path d="M12 46c2 32 30 56 68 56s66-24 68-56z" fill="#FFFFFF"/><path d="M24 74c15 12 35 16 56 16s41-4 56-16" fill="none" stroke="#E0402A" stroke-width="2.2"/><ellipse cx="80" cy="46" rx="70" ry="24" fill="#FFFFFF"/><ellipse cx="80" cy="47" rx="63" ry="19.5" fill="#F0C66A"/><g class="wk">'+fsItems(items,.7,'bowl')+'</g><path class="stm" d="M58 26c-6-6 6-10 0-18M80 22c-6-6 6-10 0-18M102 26c-6-6 6-10 0-18" fill="none" stroke="#FFFFFF" stroke-width="3"/>';
+  else if(kind==='plate')h+='<ellipse cx="80" cy="98" rx="66" ry="10" fill="#000" opacity=".18" stroke="none"/><ellipse cx="80" cy="66" rx="76" ry="34" fill="#FFFFFF"/><ellipse cx="80" cy="66" rx="67" ry="29" fill="none" stroke="#7CC6F2" stroke-width="1.6"/><ellipse cx="80" cy="64" rx="54" ry="22" fill="#EEF3F6" stroke="#D5DDE4"/><g class="wk">'+fsItems(items,.85,'plate')+'</g>';
+  else h+=FS_FIRE+'<ellipse cx="80" cy="103" rx="60" ry="11" fill="#2B2F35"/><g class="wk"><path d="M148 44l12-10" stroke="#8B5A2B" stroke-width="8"/><path d="M8 48c2 28 32 52 72 52s70-24 72-52z" fill="#33373D"/><ellipse cx="80" cy="48" rx="72" ry="22" fill="#4B5058"/><ellipse cx="80" cy="50" rx="65" ry="17.5" fill="#1E2125"/><path d="M28 57c12 9 30 13 52 13" fill="none" stroke="#3A3F46" stroke-width="3" opacity=".9"/>'+fsItems(items,.62,'wok')+'</g>';
   return h+'</g></svg>';}
 
 /* ----- one customer ----- */
