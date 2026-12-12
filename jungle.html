@@ -185,6 +185,34 @@ button{font-family:inherit;cursor:pointer;}
 .endstars-img{width:210px;height:auto;animation:pop .55s var(--spring);filter:drop-shadow(0 5px 6px rgba(0,0,0,.3));}
 @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 #end h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== FOOD STALL ===== */
+.home-cta2{margin-top:10px;}
+#home .btn{flex:0 0 auto;}
+#food{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#fdPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#fdPlay .qbody{justify-content:flex-start;gap:6px;}
+#fdPlay .qlabel{font-size:16px;}
+.cat-stall{background:#F2BFC4;}
+.hearts{display:flex;gap:2px;flex:0 0 auto;}
+.hearts svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
+.hearts svg.out{filter:grayscale(1);opacity:.4;}
+.fdbub{display:flex;align-items:center;gap:10px;text-align:left;border-width:22px;padding:0 4px 6px;}
+.fdface{font-size:44px;line-height:1;flex:0 0 auto;}
+.fdtxt{flex:1;min-width:0;}
+.fdth{font-size:22px;font-weight:700;color:var(--bark-d);line-height:1.35;}
+.fdbub .imgbtn.snd{margin:0;width:44px;height:44px;}
+.fdhint{background:none;border:0;color:var(--ink-soft);font-weight:800;font-size:12px;text-decoration:underline;padding:2px 0;}
+.fdtxt .pat{margin:6px 0 0;max-width:none;}
+.pat{height:8px;border-radius:99px;background:#E3D7B4;overflow:hidden;}
+.pat>i{display:block;height:100%;width:100%;background:#e0702a;}
+.fdrow .blabel{margin:0 2px 3px;font-size:11px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{background:var(--cream);border:2px solid var(--bark);border-bottom-width:4px;border-radius:12px;padding:4px 9px;font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px;}
+.chip .ic{font-size:18px;line-height:1;}
+.chip.on{background:#BFE3F5;border-color:#1b6fa0;}
+.chip:disabled{opacity:.35;}
+#fdOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#fdOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
 .scorebig{font-size:16px;font-weight:800;color:#EAF7D6;text-shadow:0 1px 2px rgba(0,0,0,.4);max-width:320px;}
 .endstats{display:flex;gap:12px;margin:6px 0 4px;}
 .stat{background:var(--cream);border:3px solid var(--bark);border-radius:16px;padding:12px 20px;min-width:96px;box-shadow:0 4px 0 rgba(0,0,0,.28);}
@@ -281,6 +309,7 @@ button{font-family:inherit;cursor:pointer;}
     </div>
 
     <button class="btn home-cta" onclick="start()">Start</button>
+    <button class="btn ghost home-cta2" onclick="fdStart()">Food Stall (game)</button>
     <button class="link" onclick="openCheat()">View cheat sheet</button>
   </section>
 
@@ -322,6 +351,34 @@ button{font-family:inherit;cursor:pointer;}
       <button class="btn ghost" onclick="goHome()">Home</button>
     </div>
   </section>
+
+  <!-- FOOD STALL -->
+  <section id="food" class="hide">
+    <div id="fdPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="fdBar"></i></div>
+        <div class="hearts" id="fdHearts" aria-label="Hearts"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-stall" id="fdPhase"></span></div>
+        <div class="qlabel" id="fdAsk">—</div>
+        <div class="prompt fdbub">
+          <div class="fdface" id="fdFace"></div>
+          <div class="fdtxt">
+            <div class="fdth thai" id="fdTh"></div>
+            <div class="tiny" id="fdRo"></div>
+            <button class="fdhint" id="fdHint" onclick="fdShowHint()"></button>
+            <div class="pat"><i id="fdPat"></i></div>
+          </div>
+          <button class="imgbtn snd" onclick="speakTH(FD.cur.th)" aria-label="Listen again"></button>
+        </div>
+        <div id="fdCtl"></div>
+      </div>
+      <div class="qfoot"><button class="imgbtn ok" id="fdServe" onclick="fdServe()" disabled aria-label="Serve"></button></div>
+    </div>
+    <div id="fdOver" class="hide"></div>
+  </section>
 </div>
 
 <!-- feedback sheet -->
@@ -332,6 +389,16 @@ button{font-family:inherit;cursor:pointer;}
     <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
   </div>
   <button class="btn" id="contBtn" onclick="next()">Continue</button>
+</div></div>
+
+<!-- food stall feedback sheet -->
+<div class="sheet" id="fdSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="fdIc"></div>
+    <div><div class="verdict" id="fdVerdict"></div><div class="sol" id="fdSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="fdCont" onclick="fdCont()">Next customer</button>
 </div></div>
 
 <!-- cheat sheet -->
@@ -383,6 +450,13 @@ button{font-family:inherit;cursor:pointer;}
   <div id="cheatNeg"></div>
   <h4>Eating</h4>
   <div id="cheatFood"></div>
+  <h4>Food Stall</h4>
+  <div id="cheatStall"></div>
+  <ul class="rules">
+    <li>★ Counters after the number: <b>สองจาน sǎawng jaan</b> (2 plates), <b>สองชาม sǎawng chaam</b> (2 bowls)</li>
+    <li>★ The meat goes right after the dish → <b>ข้าวผัดหมู khâao phàt mǔu</b> (pork fried rice)</li>
+    <li>★ <b>แล้วก็ láew gâw</b> = and also, to add a drink to the order</li>
+  </ul>
 </div></div>
 
 <script>
@@ -721,9 +795,9 @@ function buildItems(){
 }
 
 /* ===== flow ===== */
-function show(id){['home','quiz','end'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
+function show(id){['home','quiz','end','food'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
 function start(){Q={items:buildItems(),idx:0,score:0,streak:0,best:0,checked:false,curOK:false,phase:'main',wrong:[],review:[],reviewTotal:0};show('quiz');render();}
-function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();renderHome();show('home');}
+function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(FD){clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}renderHome();show('home');}
 function curItem(){return Q.phase==='review'?Q.review[0]:Q.items[Q.idx];}
 function resetItem(it){if(it.type==='bank'){it.bank.forEach(function(t){t.used=false;});it.placed=[];it.bank=shuffle(it.bank);}else if(it.type==='mc'||it.type==='bname'||it.type==='cname'||it.type==='ctap'){it.sel=null;it.options=shuffle(it.options);}else if(it.type==='btap'){it.sel=null;}return it;}
 function enterReview(){Q.phase='review';Q.review=Q.wrong.slice(0,REVIEW_MAX);Q.review.forEach(resetItem);Q.reviewTotal=Q.review.length;render();}
@@ -957,6 +1031,7 @@ function openCheat(){
   document.getElementById('cheatPol').innerHTML=POLR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheatPre').innerHTML=PRER.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheatNeg').innerHTML=NEGR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
+  document.getElementById('cheatStall').innerHTML=fdCheat();
   document.getElementById('cheatFood').innerHTML=FOODR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheat').classList.add('up');
 }
@@ -969,6 +1044,141 @@ document.getElementById('cheatAvatar').addEventListener('click',function(e){
   if(!en)return;avClear(this);avSet(this,z,'sel');
   document.getElementById('cheatAvLabel').textContent=en.r+' — '+en.fr;speakTH(en.th);
 });
+
+/* ===== Food Stall: customers order in Thai, you cook exactly what they said =====
+   Game-Anything style: the order is only given in Thai, the English appears after serving. */
+var FD_DISH=[
+  {id:'kp',th:'ข้าวผัด',r:'khâao phàt',en:'fried rice',ic:'🍚',prot:1,cls:'jaan',spice:1,egg:['none','fried']},
+  {id:'pt',th:'ผัดไทย',r:'phàt-thai',en:'pad thai',ic:'🍝',prot:1,cls:'jaan',spice:1,egg:['none']},
+  {id:'gp',th:'ผัดกะเพรา',r:'phàt grà-phrao',en:'holy basil stir-fry',ic:'🌿',prot:1,cls:'jaan',spice:1,egg:['fried']},
+  {id:'nd',th:'ก๋วยเตี๋ยว',r:'gǔay-dtǐaw',en:'noodle soup',ic:'🍜',prot:1,cls:'chaam',spice:1,egg:[]},
+  {id:'gy',th:'ไก่ย่าง',r:'gài yâang',en:'grilled chicken',ic:'🍗',prot:0,cls:'chin',spice:0,egg:[]},
+  {id:'mg',th:'ข้าวเหนียวมะม่วง',r:'khâao-nǐaw má-mûang',en:'mango sticky rice',ic:'🥭',prot:0,cls:'jaan',spice:0,egg:[]}];
+var FD_PROT=[{id:'gai',th:'ไก่',r:'gài',en:'chicken',ic:'🐔'},{id:'muu',th:'หมู',r:'mǔu',en:'pork',ic:'🐷'},{id:'nuea',th:'เนื้อ',r:'núea',en:'beef',ic:'🐮'},{id:'gung',th:'กุ้ง',r:'gûng',en:'shrimp',ic:'🦐'}];
+var FD_CLS={jaan:{th:'จาน',r:'jaan',en:'plate'},chaam:{th:'ชาม',r:'chaam',en:'bowl'},chin:{th:'ชิ้น',r:'chín',en:'piece'}};
+var FD_SPICE=[{id:'none',th:'ไม่เผ็ด',r:'mâi phèt',en:'not spicy'},{id:'little',th:'เผ็ดนิดหน่อย',r:'phèt nít-nàauy',en:'a little spicy'},{id:'normal',en:'normal'},{id:'very',th:'เผ็ดมาก',r:'phèt mâak',en:'very spicy'}];
+var FD_EGG=[{id:'def',en:'as usual'},{id:'none',th:'ไม่ใส่ไข่',r:'mâi sài khài',en:'no egg'},{id:'fried',th:'ใส่ไข่ดาว',r:'sài khài-daao',en:'add a fried egg'}];
+var FD_GO=[{id:'here',th:'กินที่นี่',r:'gin thîi-nîi',en:'eat here'},{id:'away',th:'กลับบ้าน',r:'glàp bâan',en:'takeaway'}];
+var FD_DRINK=[{id:'none',en:'no drink',ic:'—'},{id:'water',th:'น้ำเปล่า',r:'náam-bplàao',en:'water',ic:'💧'},{id:'tea',th:'ชาเย็น',r:'chaa-yen',en:'Thai iced tea',ic:'🧋',sweet:1},{id:'coffee',th:'กาแฟเย็น',r:'gaa-fae-yen',en:'iced coffee',ic:'☕',sweet:1}];
+var FD_SUGAR=[{id:'normal',en:'normal'},{id:'less',th:'หวานน้อย',r:'wǎan nóoy',en:'less sweet'},{id:'none',th:'ไม่ใส่น้ำตาล',r:'mâi sài nám-taan',en:'no sugar'}];
+var FD_AND={th:'แล้วก็',r:'láew gâw'};
+/* the day at the stall: each phase adds what customers may ask for; text: 2 = Thai + romanization, 1 = Thai only, 0 = listen only */
+var FD_PHASES=[{n:'Morning',k:3,free:1,f:['dish'],time:0,text:2,news:'Customers say the dish they want. Cook it!'},
+  {n:'Lunch rush',k:4,free:0,f:['dish','qty','spice'],time:40,text:2,news:'New: how many, and how spicy. Nothing said = normal.'},
+  {n:'Evening',k:4,free:0,f:['dish','qty','spice','egg','go','drink'],time:45,text:1,news:'New: egg, takeaway and drinks. Romanization now costs your tip.'},
+  {n:'Night market',k:4,free:0,f:['dish','qty','spice','egg','go','drink'],time:45,text:0,news:'Listen only. Showing the text costs your tip.'}];
+var FD_HEARTS=3,FD=null,FD_MEN=['👨','👴','🧔'],FD_WOMEN=['👩','👵','👧'];
+function fdGet(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+function fdPick(a){return a[rint(0,a.length-1)];}
+function fdTotal(){var n=0;FD_PHASES.forEach(function(p){n+=p.k;});return n;}
+function fdPhase(i){var n=0,p;for(p=0;p<FD_PHASES.length;p++){n+=FD_PHASES[p].k;if(i<n)return FD_PHASES[p];}return FD_PHASES[FD_PHASES.length-1];}
+function fdPhaseStart(i){var n=0,p;for(p=0;p<FD_PHASES.length;p++){if(i===n)return true;n+=FD_PHASES[p].k;}return false;}
+/* one customer: a random order + its Thai sentence */
+function fdOrder(ph){
+  var has=function(f){return ph.f.indexOf(f)>=0;},d=fdPick(FD_DISH),p=d.prot?fdPick(FD_PROT):null,man=Math.random()<.5,th=[],r=[],x,c;
+  var o={dish:d.id,prot:p?p.id:null,qty:1,spice:'normal',egg:'def',go:'here',drink:'none',sugar:'normal',said:{}};
+  x=Math.random()<.5?['ขอ','khǎaw']:['เอา','ao'];th.push(x[0]+d.th+(p?p.th:''));r.push(x[1]+' '+d.r+(p?' '+p.r:''));
+  if(has('qty')&&Math.random()<.45)o.qty=rint(2,3);
+  if(o.qty>1||(has('qty')&&Math.random()<.3)){c=FD_CLS[d.cls];th.push(DW[o.qty]+c.th);r.push(DR[o.qty]+' '+c.r);o.said.qty=1;}
+  if(has('spice')&&d.spice&&Math.random()<.65){x=fdPick([FD_SPICE[0],FD_SPICE[1],FD_SPICE[3]]);o.spice=x.id;th.push(x.th);r.push(x.r);o.said.spice=1;}
+  if(has('egg')&&d.egg.length&&Math.random()<.5){x=fdGet(FD_EGG,fdPick(d.egg));o.egg=x.id;th.push(x.th);r.push(x.r);o.said.egg=1;}
+  if(has('go')&&Math.random()<.55){x=Math.random()<.7?FD_GO[1]:FD_GO[0];o.go=x.id;th.push(x.th);r.push(x.r);o.said.go=1;}
+  if(has('drink')&&Math.random()<.5){x=fdPick(FD_DRINK.slice(1));o.drink=x.id;th.push(FD_AND.th+x.th);r.push(FD_AND.r+' '+x.r);o.said.drink=1;
+    if(x.sweet&&Math.random()<.5){x=fdPick(FD_SUGAR.slice(1));o.sugar=x.id;th.push(x.th);r.push(x.r);o.said.sugar=1;}}
+  th.push(man?'ครับ':'ค่ะ');r.push(man?'khráp':'khâ');
+  o.th=th.join(' ');o.r=r.join(' ');o.face=fdPick(man?FD_MEN:FD_WOMEN);o.en=fdEn(o);return o;
+}
+function fdEn(o){var d=fdGet(FD_DISH,o.dish),p=fdGet(FD_PROT,o.prot),s=(o.qty>1?o.qty+' × ':'')+(p?p.en+' ':'')+d.en,x=[];
+  if(o.spice!=='normal')x.push(fdGet(FD_SPICE,o.spice).en);if(o.egg!=='def')x.push(fdGet(FD_EGG,o.egg).en);if(o.go==='away')x.push('takeaway');
+  s+=x.length?', '+x.join(', '):'';if(o.drink!=='none')s+=' + '+fdGet(FD_DRINK,o.drink).en+(o.sugar!=='normal'?' ('+fdGet(FD_SUGAR,o.sugar).en+')':'');return s;}
+function fdStart(){FD={i:0,hearts:FD_HEARTS,baht:0,served:0,cur:null,pl:null,done:false,tm:null,hint:0,t0:0};
+  document.getElementById('fdPlay').classList.remove('hide');document.getElementById('fdOver').classList.add('hide');show('food');fdArrive();}
+function fdArrive(){var ph=fdPhase(FD.i);FD.cur=fdOrder(ph);FD.hint=0;FD.done=false;
+  FD.pl={dish:null,prot:null,qty:1,spice:'normal',egg:'def',go:'here',drink:'none',sugar:'normal'};fdRender();fdTimer(ph.time);
+  setTimeout(function(){if(FD&&!FD.done)speakTH(FD.cur.th);},350);}
+function fdHearts(){var h='',i;for(i=0;i<FD_HEARTS;i++)h+='<svg viewBox="0 0 24 24"'+(i<FD.hearts?'':' class="out"')+'><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#e0402a" stroke="#7a1d10" stroke-width="1.5"/></svg>';document.getElementById('fdHearts').innerHTML=h;}
+function fdTextLevel(){var ph=fdPhase(FD.i),t=ph.text+FD.hint;if(!voiceTH&&t<1)t=1;return Math.min(2,t);}
+function fdRender(){
+  var ph=fdPhase(FD.i),o=FD.cur,tot=fdTotal(),lv=fdTextLevel();
+  document.getElementById('fdBar').style.width=(FD.i/tot*100)+'%';fdHearts();
+  document.getElementById('fdPhase').textContent=ph.n+(ph.free?' · practice':'');
+  document.getElementById('fdAsk').textContent=fdPhaseStart(FD.i)?ph.news:'Customer '+(FD.i+1)+'/'+tot+' · ฿'+FD.baht;
+  document.getElementById('fdFace').textContent=o.face;
+  document.getElementById('fdTh').textContent=lv>=1?o.th:'🔊 …';
+  document.getElementById('fdRo').textContent=lv>=2?o.r:'';
+  var hb=document.getElementById('fdHint');hb.classList.toggle('hide',lv>=2);hb.textContent=lv<1?'Show text (no tip)':'Show romanization (no tip)';
+  document.getElementById('fdPat').parentNode.classList.toggle('hide',!ph.time);
+  fdControls();
+}
+function fdChips(field,list,lab,dis){return list.map(function(x){var on=FD.pl[field]===x.id,off=dis&&dis(x);
+  return '<button class="chip'+(on?' on':'')+'"'+(off?' disabled':'')+' onclick="fdSet(\''+field+'\',\''+x.id+'\')">'+(x.ic?'<span class="ic">'+x.ic+'</span>':'')+lab(x)+'</button>';}).join('');}
+function fdRow(t,h){return '<div class="fdrow"><div class="blabel">'+t+'</div><div class="chips">'+h+'</div></div>';}
+function fdControls(){
+  var ph=fdPhase(FD.i),has=function(f){return ph.f.indexOf(f)>=0;},d=fdGet(FD_DISH,FD.pl.dish),en=function(x){return x.en;},h='';
+  h+=fdRow('Dish',fdChips('dish',FD_DISH,en));
+  h+=fdRow('Meat',fdChips('prot',FD_PROT,en,function(){return !d||!d.prot;}));
+  if(has('qty'))h+=fdRow('How many',fdChips('qty',[{id:1,en:'1'},{id:2,en:'2'},{id:3,en:'3'}],en));
+  if(has('spice'))h+=fdRow('Spice',fdChips('spice',FD_SPICE,en,function(){return !d||!d.spice;}));
+  if(has('egg'))h+=fdRow('Egg',fdChips('egg',FD_EGG,en,function(x){return x.id!=='def'&&(!d||d.egg.indexOf(x.id)<0);}));
+  if(has('go'))h+=fdRow('Where',fdChips('go',FD_GO,en));
+  if(has('drink')){h+=fdRow('Drink',fdChips('drink',FD_DRINK,en));if(fdGet(FD_DRINK,FD.pl.drink).sweet)h+=fdRow('Sugar',fdChips('sugar',FD_SUGAR,en));}
+  document.getElementById('fdCtl').innerHTML=h;
+  document.getElementById('fdServe').disabled=!(d&&(!d.prot||FD.pl.prot));
+}
+function fdSet(k,v){if(!FD||FD.done)return;if(k==='qty')v=+v;FD.pl[k]=v;
+  if(k==='dish'){var d=fdGet(FD_DISH,v);if(!d.prot)FD.pl.prot=null;if(!d.spice)FD.pl.spice='normal';if(d.egg.indexOf(FD.pl.egg)<0)FD.pl.egg='def';}
+  if(k==='drink'&&!fdGet(FD_DRINK,v).sweet)FD.pl.sugar='normal';
+  fdControls();}
+function fdShowHint(){if(!FD||FD.done)return;FD.hint++;fdRender();}
+function fdTimer(sec){clearInterval(FD.tm);var bar=document.getElementById('fdPat');bar.style.width='100%';FD.t0=Date.now();FD.sec=sec;if(!sec)return;
+  FD.tm=setInterval(function(){var f=1-(Date.now()-FD.t0)/(sec*1000);bar.style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(FD.tm);fdJudge(true);}},100);}
+/* what the customer said about each field, to explain a mistake */
+function fdSaid(f,o){
+  if(f==='prot'){var p=fdGet(FD_PROT,o.prot);return p.th+' '+p.r+' = '+p.en;}
+  if(f==='dish'){var d=fdGet(FD_DISH,o.dish);return d.th+' '+d.r+' = '+d.en;}
+  if(!o.said[f])return 'nothing said, so '+{qty:'1',spice:'normal',egg:'as usual',go:'eat here',drink:'no drink',sugar:'normal'}[f];
+  if(f==='qty')return DW[o.qty]+' '+DR[o.qty]+' = '+o.qty;
+  var x=fdGet({spice:FD_SPICE,egg:FD_EGG,go:FD_GO,drink:FD_DRINK,sugar:FD_SUGAR}[f],o[f]);return x.th+' '+x.r+' = '+x.en;}
+function fdServe(){if(!FD||FD.done||FD.pl.dish===null)return;fdJudge(false);}
+function fdJudge(timeout){
+  if(!FD||FD.done)return;FD.done=true;clearInterval(FD.tm);
+  var o=FD.cur,pl=FD.pl,ph=fdPhase(FD.i),d=fdGet(FD_DISH,o.dish),wrong=[],names={dish:'Dish',prot:'Meat',qty:'How many',spice:'Spice',egg:'Egg',go:'Where',drink:'Drink',sugar:'Sugar'};
+  if(!timeout){['dish','prot','qty','spice','egg','go','drink','sugar'].forEach(function(f){if(f==='prot'&&!d.prot)return;if(pl[f]!==o[f])wrong.push(f);});}
+  var ok=!timeout&&!wrong.length,earned=0,tip=false,msg,verdict;
+  if(ok){earned=(d.id==='mg'?80:60)*o.qty+(o.drink!=='none'?25:0);tip=!FD.hint&&(!FD.sec||(Date.now()-FD.t0)<FD.sec*500);if(tip)earned+=20;FD.baht+=earned;FD.served++;
+    verdict=tip?'Served fast, +฿20 tip!':bravo();}
+  else verdict=timeout?'They gave up waiting':(ph.free?'Practice: no heart lost':'Wrong order');
+  if(!ok&&!ph.free)FD.hearts--;
+  msg='<b class="thai">'+o.th+'</b><br>'+o.r+'<br>= '+o.en;
+  if(ok)msg+='<br>+฿'+earned;
+  else if(wrong.length)msg+='<br>'+wrong.map(function(f){return '✗ '+names[f]+': '+fdSaid(f,o);}).join('<br>');
+  lastTH=o.th;SFX.play(ok?'good':'bad');fdHearts();
+  var sh=document.getElementById('fdSheet');sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('fdIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('fdVerdict').textContent=verdict;document.getElementById('fdSol').innerHTML=msg;
+  document.getElementById('fdCont').className='btn '+(ok?'':'red');document.getElementById('fdServe').classList.add('hide');
+  requestAnimationFrame(function(){sh.classList.add('up');});
+}
+function fdCont(){document.getElementById('fdSheet').classList.remove('up');document.getElementById('fdServe').classList.remove('hide');
+  FD.i++;if(FD.hearts<=0||FD.i>=fdTotal())fdOver();else fdArrive();}
+function fdOver(){
+  var tot=fdTotal(),win=FD.hearts>0,stars=win?(FD.served>=tot-1?3:FD.served>=tot-4?2:1):0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_food_best')||0);if(FD.baht>best)localStorage.setItem('tn_food_best',FD.baht);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':win?'win':'end');
+  document.getElementById('fdPlay').classList.add('hide');var el=document.getElementById('fdOver');el.classList.remove('hide');
+  el.innerHTML=(win?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(win?'Stall closed!':'Out of hearts')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+FD.served+'</div><div class="l">Served /'+tot+'</div></div><div class="stat gold"><div class="v">฿'+FD.baht+'</div><div class="l">Earned</div></div></div>'
+    +'<div class="scorebig">'+(win?'Best day: ฿'+Math.max(best,FD.baht):'Each wrong order costs a heart. Try again!')+'</div>'
+    +'<div class="combo" id="comboFood" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="fdStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboFood',gained);
+}
+/* cheat sheet rows for the stall vocabulary */
+function fdCheat(){var rows=[];FD_DISH.forEach(function(x){rows.push([x.en,x.r,x.th]);});FD_PROT.forEach(function(x){rows.push([x.en,x.r,x.th]);});
+  [FD_CLS.jaan,FD_CLS.chaam,FD_CLS.chin].forEach(function(x){rows.push(['a '+x.en+' (counter)',x.r,x.th]);});
+  [FD_SPICE[0],FD_SPICE[1],FD_SPICE[3],FD_EGG[1],FD_EGG[2],FD_GO[0],FD_GO[1],FD_DRINK[1],FD_DRINK[2],FD_DRINK[3],FD_SUGAR[1],FD_SUGAR[2],FD_AND].forEach(function(x){rows.push([x.en||'and also',x.r,x.th]);});
+  return rows.map(function(e){return crow(e[0],e[1],e[2],'fr');}).join('');}
 
 /* ===== init ===== */
 (function(){try{var c=JSON.parse(localStorage.getItem('tn_cfg')||'null');if(c){if(c.cats)for(var k in cats){if(typeof c.cats[k]==='boolean')cats[k]=c.cats[k];}if(c.diff)curDiff=c.diff;}}catch(e){}loadCombo();document.getElementById('sndTog').setAttribute('aria-pressed',SFX.isOn());renderHome();})();
