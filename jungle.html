@@ -213,6 +213,22 @@ button{font-family:inherit;cursor:pointer;}
 .chip:disabled{opacity:.35;}
 #fdOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
 #fdOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== TAXI ===== */
+#taxi{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#txPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#txPlay .qbody{gap:8px;justify-content:flex-start;}
+#txPlay .qlabel{font-size:19px;}
+.cat-taxi{background:#FFE36E;}
+.txmeter{font-weight:800;color:#FFD54A;font-size:17px;flex:0 0 auto;text-shadow:0 2px 0 rgba(0,0,0,.4);}
+.txmap{display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border:3px solid var(--bark);border-radius:14px;background:#8fc96a;box-shadow:0 4px 0 rgba(0,0,0,.3);}
+#txCar{transition:transform .35s ease;}
+.txsay{text-align:center;font-weight:800;color:#fff;font-size:14px;min-height:20px;text-shadow:0 1px 2px rgba(0,0,0,.6);}
+.txcmds{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.txcmds .tile{font-family:'Baloo Thai 2',sans-serif;font-size:22px;line-height:1.2;padding:6px 8px;}
+.txcmds .tile small{display:block;font-family:'Baloo 2',sans-serif;font-size:12px;color:var(--ink-soft);}
+.txcmds .tile:last-child{grid-column:1/-1;background:#F7C9C0;}
+#txOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#txOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
 .scorebig{font-size:16px;font-weight:800;color:#EAF7D6;text-shadow:0 1px 2px rgba(0,0,0,.4);max-width:320px;}
 .endstats{display:flex;gap:12px;margin:6px 0 4px;}
 .stat{background:var(--cream);border:3px solid var(--bark);border-radius:16px;padding:12px 20px;min-width:96px;box-shadow:0 4px 0 rgba(0,0,0,.28);}
@@ -310,6 +326,7 @@ button{font-family:inherit;cursor:pointer;}
 
     <button class="btn home-cta" onclick="start()">Start</button>
     <button class="btn ghost home-cta2" onclick="fdStart()">Food Stall (game)</button>
+    <button class="btn ghost home-cta2" onclick="txStart()">Taxi (game)</button>
     <button class="link" onclick="openCheat()">View cheat sheet</button>
   </section>
 
@@ -379,6 +396,26 @@ button{font-family:inherit;cursor:pointer;}
     </div>
     <div id="fdOver" class="hide"></div>
   </section>
+
+  <!-- TAXI -->
+  <section id="taxi" class="hide">
+    <div id="txPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="txBar"></i></div>
+        <div class="txmeter" id="txMeter"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-taxi" id="txPhase"></span></div>
+        <div class="qlabel" id="txAsk">—</div>
+        <svg class="txmap" id="txMap" viewBox="0 0 300 300" aria-label="Street map"></svg>
+        <div class="txsay" id="txSay"></div>
+        <div class="txcmds" id="txCmds"></div>
+        <div class="hint" id="txTip"></div>
+      </div>
+    </div>
+    <div id="txOver" class="hide"></div>
+  </section>
 </div>
 
 <!-- feedback sheet -->
@@ -399,6 +436,14 @@ button{font-family:inherit;cursor:pointer;}
     <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
   </div>
   <button class="btn" id="fdCont" onclick="fdCont()">Next customer</button>
+<!-- taxi feedback sheet -->
+<div class="sheet" id="txSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="txIc"></div>
+    <div><div class="verdict" id="txVerdict"></div><div class="sol" id="txSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="txCont" onclick="txCont()">Next ride</button>
 </div></div>
 
 <!-- cheat sheet -->
@@ -456,6 +501,12 @@ button{font-family:inherit;cursor:pointer;}
     <li>★ Counters after the number: <b>สองจาน sǎawng jaan</b> (2 plates), <b>สองชาม sǎawng chaam</b> (2 bowls)</li>
     <li>★ The meat goes right after the dish → <b>ข้าวผัดหมู khâao phàt mǔu</b> (pork fried rice)</li>
     <li>★ <b>แล้วก็ láew gâw</b> = and also, to add a drink to the order</li>
+  </ul>
+  <h4>Taxi</h4>
+  <div id="cheatTaxi"></div>
+  <ul class="rules">
+    <li>★ <b>ซ้าย sáai</b> = left, <b>ขวา khwǎa</b> = right, always from the driver’s seat</li>
+    <li>★ <b>ไปไม่ได้ bpai mâi dâi</b> = can’t go; <b>ถึงแล้ว thǔeng láew</b> = we’ve arrived</li>
   </ul>
 </div></div>
 
@@ -795,9 +846,9 @@ function buildItems(){
 }
 
 /* ===== flow ===== */
-function show(id){['home','quiz','end','food'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
+function show(id){['home','quiz','end','food','taxi'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
 function start(){Q={items:buildItems(),idx:0,score:0,streak:0,best:0,checked:false,curOK:false,phase:'main',wrong:[],review:[],reviewTotal:0};show('quiz');render();}
-function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(FD){clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}renderHome();show('home');}
+function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(FD){clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}if(TX){TX.done=true;clearTimeout(TX.tm);document.getElementById('txSheet').classList.remove('up');}renderHome();show('home');}
 function curItem(){return Q.phase==='review'?Q.review[0]:Q.items[Q.idx];}
 function resetItem(it){if(it.type==='bank'){it.bank.forEach(function(t){t.used=false;});it.placed=[];it.bank=shuffle(it.bank);}else if(it.type==='mc'||it.type==='bname'||it.type==='cname'||it.type==='ctap'){it.sel=null;it.options=shuffle(it.options);}else if(it.type==='btap'){it.sel=null;}return it;}
 function enterReview(){Q.phase='review';Q.review=Q.wrong.slice(0,REVIEW_MAX);Q.review.forEach(resetItem);Q.reviewTotal=Q.review.length;render();}
@@ -1033,6 +1084,7 @@ function openCheat(){
   document.getElementById('cheatNeg').innerHTML=NEGR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheatStall').innerHTML=fdCheat();
   document.getElementById('cheatFood').innerHTML=FOODR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
+  document.getElementById('cheatTaxi').innerHTML=TX_CMD.concat([TX_SAY.no,TX_SAY.arr]).map(function(e){return crow(e.en.charAt(0).toUpperCase()+e.en.slice(1),e.r,e.th,'fr');}).join('');
   document.getElementById('cheat').classList.add('up');
 }
 function closeCheat(){document.getElementById('cheat').classList.remove('up');}
@@ -1179,6 +1231,114 @@ function fdCheat(){var rows=[];FD_DISH.forEach(function(x){rows.push([x.en,x.r,x
   [FD_CLS.jaan,FD_CLS.chaam,FD_CLS.chin].forEach(function(x){rows.push(['a '+x.en+' (counter)',x.r,x.th]);});
   [FD_SPICE[0],FD_SPICE[1],FD_SPICE[3],FD_EGG[1],FD_EGG[2],FD_GO[0],FD_GO[1],FD_DRINK[1],FD_DRINK[2],FD_DRINK[3],FD_SUGAR[1],FD_SUGAR[2],FD_AND].forEach(function(x){rows.push([x.en||'and also',x.r,x.th]);});
   return rows.map(function(e){return crow(e[0],e[1],e[2],'fr');}).join('');}
+/* ===== Taxi: steer a Bangkok taxi with Thai directions; left and right are from the driver's seat ===== */
+var TX_CMD=[{id:'st',th:'ตรงไป',r:'dtrong bpai',en:'go straight'},{id:'l',th:'เลี้ยวซ้าย',r:'líaw sáai',en:'turn left'},{id:'r',th:'เลี้ยวขวา',r:'líaw khwǎa',en:'turn right'},
+  {id:'u',th:'กลับรถ',r:'glàp rót',en:'U-turn'},{id:'stop',th:'จอดตรงนี้',r:'jàawt dtrong-níi',en:'stop here'}];
+var TX_SAY={ok:{th:'ครับ',r:'khráp',en:'OK'},no:{th:'ไปไม่ได้ครับ',r:'bpai mâi dâi khráp',en:'can’t go that way'},arr:{th:'ถึงแล้วครับ',r:'thǔeng láew khráp',en:'we’re here'}};
+var TX_PLACES=[{ic:'🚉',en:'BTS Thong Lo'},{ic:'🏢',en:'my condo'},{ic:'🏪',en:'the 7-Eleven'},{ic:'🛒',en:'the market'},{ic:'☕',en:'the café'},{ic:'🏥',en:'the hospital'}];
+/* cut: dead-end sois, one: one-way sois, shut: closed roads, slack: extra blocks the budget allows */
+var TX_ROUNDS=[{n:'Warm-up',k:1,free:1,rom:1,cut:3,one:0,shut:0,slack:0,tip:'The map stays north-up. Left and right are the driver’s.'},
+  {n:'Soi Thong Lo',k:2,free:0,rom:1,cut:5,one:3,shut:0,slack:3,tip:'One-way sois: you can only drive along the arrow.'},
+  {n:'Rush hour',k:2,free:0,rom:0,cut:5,one:3,shut:2,slack:2,tip:'Some roads are closed. Commands in Thai only.'}];
+var TX_N=5,TX_DX=[0,1,0,-1],TX_DY=[-1,0,1,0],TX_START=35,TX_BLOCK=5,TX_WRONGSTOP=10,TX_STEP=60,TX_PAD=30;
+var TX=null;
+function txId(x,y){return y*TX_N+x;}
+function txX(n){return TX_PAD+(n%TX_N)*TX_STEP;}
+function txY(n){return TX_PAD+Math.floor(n/TX_N)*TX_STEP;}
+function txEk(a,b){return a<b?a+'-'+b:b+'-'+a;}
+function txNb(n,h){var x=n%TX_N+TX_DX[h],y=Math.floor(n/TX_N)+TX_DY[h];return x<0||y<0||x>=TX_N||y>=TX_N?-1:txId(x,y);}
+/* why the taxi can't drive from a with heading h: '' if it can */
+function txWhy(m,a,h){var b=txNb(a,h);if(b<0)return 'edge';var e=m.e[txEk(a,b)];if(!e)return 'none';if(e.s==='shut')return 'shut';if(e.s==='one'&&e.to!==b)return 'one';return '';}
+function txCan(m,a,h){return txWhy(m,a,h)?-1:txNb(a,h);}
+function txCmd(id){for(var i=0;i<TX_CMD.length;i++)if(TX_CMD[i].id===id)return TX_CMD[i];return null;}
+var TX_TURN={st:0,r:1,u:2,l:3},TX_ANG=[0,90,180,-90];
+/* shortest list of commands from node n, heading h to node d (breadth-first over node+heading) */
+function txRoute(m,n,h,d){var q=[[n,h]],prev={},s,i,nh,b,key,out;prev[n+','+h]=null;
+  while(q.length){s=q.shift();if(s[0]===d){out=[];key=s[0]+','+s[1];while(prev[key]){out.unshift(prev[key].c);key=prev[key].k;}return out;}
+    for(i=0;i<4;i++){nh=(s[1]+i)%4;b=txCan(m,s[0],nh);if(b<0)continue;key=b+','+nh;if(key in prev)continue;prev[key]={c:['st','r','u','l'][i],k:s[0]+','+s[1]};q.push([b,nh]);}}
+  return null;}
+function txMap(rd){
+  var tries,m,x,y,a,k,keys,i,j,e,s,d,r;
+  for(tries=0;tries<300;tries++){
+    m={e:{}};keys=[];
+    for(y=0;y<TX_N;y++)for(x=0;x<TX_N;x++){a=txId(x,y);
+      if(x<TX_N-1){k=txEk(a,a+1);m.e[k]={s:'open',a:a,b:a+1};keys.push(k);}
+      if(y<TX_N-1){k=txEk(a,a+TX_N);m.e[k]={s:'open',a:a,b:a+TX_N};keys.push(k);}}
+    keys=shuffle(keys);i=0;
+    for(j=0;j<rd.cut;j++)delete m.e[keys[i++]];
+    for(j=0;j<rd.one;j++){e=m.e[keys[i++]];e.s='one';e.to=Math.random()<.5?e.a:e.b;}
+    for(j=0;j<rd.shut;j++)m.e[keys[i++]].s='shut';
+    s=rint(0,TX_N*TX_N-1);d=rint(0,TX_N*TX_N-1);
+    if(Math.abs(s%TX_N-d%TX_N)+Math.abs(Math.floor(s/TX_N)-Math.floor(d/TX_N))<4)continue;
+    m.start=s;m.dest=d;m.h=rint(0,3);r=txRoute(m,s,m.h,d);
+    if(!r||r.length<4||r.length>9)continue;
+    m.best=r;return m;}
+  return null;}
+function txRound(){var n=0,i;for(i=0;i<TX_ROUNDS.length;i++){n+=TX_ROUNDS[i].k;if(TX.ride<n)return TX_ROUNDS[i];}return TX_ROUNDS[TX_ROUNDS.length-1];}
+function txTotal(){var n=0;TX_ROUNDS.forEach(function(r){n+=r.k;});return n;}
+function txStart(){TX={ride:0,ok:0,over:false,tm:null};document.getElementById('txPlay').classList.remove('hide');document.getElementById('txOver').classList.add('hide');show('taxi');txRide();}
+function txRide(){var rd=txRound(),m=txMap(rd);
+  TX.m=m;TX.n=m.start;TX.h=m.h;TX.ang=m.h*90;TX.fare=TX_START;TX.busy=false;TX.done=false;TX.place=TX_PLACES[rint(0,TX_PLACES.length-1)];
+  TX.budget=rd.free?0:TX_START+TX_BLOCK*(m.best.length+rd.slack);
+  txDraw();txSay('');}
+function txRoad(e){var x1=txX(e.a),y1=txY(e.a),x2=txX(e.b),y2=txY(e.b),mx=(x1+x2)/2,my=(y1+y2)/2,h='',ang;
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#6f6a63" stroke-width="16" stroke-linecap="round"/>';
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#f4e9c8" stroke-width="1.5" stroke-dasharray="5 6"/>';
+  if(e.s==='one'){ang=Math.atan2(txY(e.to)-(e.to===e.a?y2:y1),txX(e.to)-(e.to===e.a?x2:x1))*180/Math.PI;
+    h+='<path d="M-9 -6L5 0L-9 6Z" fill="#fff" stroke="#33291A" stroke-width="1.2" transform="translate('+mx+' '+my+') rotate('+ang+')"/>';}
+  if(e.s==='shut')h+='<g transform="translate('+mx+' '+my+')"><rect x="-11" y="-5" width="22" height="10" rx="2" fill="#fff" stroke="#c0392b" stroke-width="2"/><path d="M-7 -5L-1 5M1 -5L7 5" stroke="#c0392b" stroke-width="2.4"/></g>';
+  return h;}
+function txDraw(){
+  var m=TX.m,rd=txRound(),h='',x,y,k,dx=txX(m.dest),dy=txY(m.dest),tot=txTotal();
+  for(y=0;y<TX_N-1;y++)for(x=0;x<TX_N-1;x++)h+='<rect x="'+(TX_PAD+x*TX_STEP+12)+'" y="'+(TX_PAD+y*TX_STEP+12)+'" width="36" height="36" rx="5" fill="#e9dcb6" stroke="#c9b588"/>';
+  for(k in m.e)h+=txRoad(m.e[k]);
+  h+='<g transform="translate('+dx+' '+dy+')"><circle r="15" fill="#fff" stroke="#e0402a" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">'+TX.place.ic+'</text></g>';
+  h+='<g id="txCar" style="transform:translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)"><rect x="-9" y="-14" width="18" height="28" rx="5" fill="#ff5fa2" stroke="#33291A" stroke-width="1.6"/>'
+    +'<rect x="-6" y="-9" width="12" height="7" rx="2" fill="#bfe3f5" stroke="#33291A" stroke-width="1"/><rect x="-5" y="2" width="10" height="5" rx="1.5" fill="#ffe36e" stroke="#33291A" stroke-width="1"/><path d="M-4 -16h8" stroke="#ffe36e" stroke-width="2.5" stroke-linecap="round"/></g>';
+  document.getElementById('txMap').innerHTML=h;
+  document.getElementById('txBar').style.width=(TX.ride/tot*100)+'%';
+  document.getElementById('txPhase').textContent=rd.n+(rd.free?' · practice':'');
+  document.getElementById('txAsk').textContent='Ride '+(TX.ride+1)+'/'+tot+': take me to '+TX.place.ic+' '+TX.place.en;
+  document.getElementById('txTip').textContent=rd.tip;
+  document.getElementById('txCmds').innerHTML=TX_CMD.map(function(c){return '<button class="tile" onclick="txDo(\''+c.id+'\')">'+c.th+(rd.rom?'<small>'+c.r+'</small>':'')+'</button>';}).join('');
+  txMeter();}
+function txMeter(){document.getElementById('txMeter').textContent='฿'+TX.fare+(TX.budget?' / '+TX.budget:'');}
+function txCar(){var g=document.getElementById('txCar');if(g)g.style.transform='translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)';}
+function txSay(t){document.getElementById('txSay').innerHTML=t;}
+function txLine(s){return 'Driver: <span class="thai">'+s.th+'</span> '+s.r;}
+var TX_WHY={edge:'that’s the edge of the map',none:'there’s no road there',shut:'that road is closed',one:'that soi is one-way the other way'};
+function txDo(id){
+  if(!TX||TX.busy||TX.done)return;var c=txCmd(id),rd=txRound(),i,nh,b,why;speakTH(c.th);
+  if(id==='stop'){if(TX.n===TX.m.dest){txFinish(true);return;}TX.fare+=TX_WRONGSTOP;txSay('Not here! The meter keeps running (+฿'+TX_WRONGSTOP+').');}
+  else{i=TX_TURN[id];nh=(TX.h+i)%4;why=txWhy(TX.m,TX.n,nh);
+    if(why){TX.fare+=TX_BLOCK;txSay(txLine(TX_SAY.no)+' · '+TX_WHY[why]);TX.tm=setTimeout(function(){speakTH(TX_SAY.no.th);},900);}
+    else{b=txNb(TX.n,nh);TX.h=nh;TX.ang+=TX_ANG[i];TX.n=b;TX.fare+=TX_BLOCK;txCar();txSay(txLine(TX_SAY.ok));TX.busy=true;TX.tm=setTimeout(function(){if(TX)TX.busy=false;},380);}}
+  txMeter();
+  if(TX.budget&&TX.fare>TX.budget)txFinish(false);}
+function txRouteHTML(r){return r.map(function(id){var c=txCmd(id);return '<span class="thai">'+c.th+'</span> <i>'+c.r+'</i>';}).join(' → ')+' → <span class="thai">'+txCmd('stop').th+'</span>';}
+function txFinish(ok){
+  var rd=txRound(),sh=document.getElementById('txSheet'),best=TX.m.best,msg;TX.done=true;clearTimeout(TX.tm);
+  if(ok){TX.ok++;SFX.play('good');TX.tm=setTimeout(function(){speakTH(TX_SAY.arr.th);},700);txSay(txLine(TX_SAY.arr));
+    msg='Fare ฿'+TX.fare+(TX.budget?' (budget ฿'+TX.budget+')':'')+'.<br>Shortest: '+best.length+' blocks: '+txRouteHTML(best);}
+  else{SFX.play('bad');msg='The fare went over ฿'+TX.budget+'.<br>A route that works: '+txRouteHTML(txRoute(TX.m,TX.m.start,TX.m.h,TX.m.dest));}
+  sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('txIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('txVerdict').textContent=ok?'Arrived! '+bravo():'Out of cash';
+  document.getElementById('txSol').innerHTML=msg;document.getElementById('txCont').className='btn '+(ok?'':'red');
+  lastTH=ok?TX_SAY.arr.th:TX_SAY.no.th;
+  requestAnimationFrame(function(){sh.classList.add('up');});}
+function txCont(){document.getElementById('txSheet').classList.remove('up');TX.ride++;if(TX.ride>=txTotal())txOver();else txRide();}
+function txOver(){
+  var tot=txTotal(),stars=TX.ok>=tot?3:TX.ok>=tot-1?2:TX.ok>=2?1:0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_taxi_best')||0);if(TX.ok>best)localStorage.setItem('tn_taxi_best',TX.ok);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':stars>=2?'win':'end');
+  document.getElementById('txPlay').classList.add('hide');var o=document.getElementById('txOver');o.classList.remove('hide');
+  o.innerHTML=(stars>=2?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(stars>=2?'Great navigating!':'End of the shift')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+TX.ok+'</div><div class="l">Rides /'+tot+'</div></div><div class="stat gold"><div class="v">'+Math.max(best,TX.ok)+'</div><div class="l">Best</div></div></div>'
+    +'<div class="combo" id="comboTaxi" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="txStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboTaxi',gained);}
 
 /* ===== init ===== */
 (function(){try{var c=JSON.parse(localStorage.getItem('tn_cfg')||'null');if(c){if(c.cats)for(var k in cats){if(typeof c.cats[k]==='boolean')cats[k]=c.cats[k];}if(c.diff)curDiff=c.diff;}}catch(e){}loadCombo();document.getElementById('sndTog').setAttribute('aria-pressed',SFX.isOn());renderHome();})();
