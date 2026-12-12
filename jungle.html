@@ -185,6 +185,80 @@ button{font-family:inherit;cursor:pointer;}
 .endstars-img{width:210px;height:auto;animation:pop .55s var(--spring);filter:drop-shadow(0 5px 6px rgba(0,0,0,.3));}
 @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 #end h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== FOOD STALL ===== */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.games .btn{height:48px;font-size:14px;padding:0 8px;}
+#home .btn{flex:0 0 auto;}
+#food{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#fdPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#fdPlay .qbody{justify-content:flex-start;gap:6px;}
+#fdPlay .qlabel{font-size:16px;}
+.cat-stall{background:#F2BFC4;}
+.hearts{display:flex;gap:2px;flex:0 0 auto;}
+.hearts svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
+.hearts svg.out{filter:grayscale(1);opacity:.4;}
+.fdbub{display:flex;align-items:center;gap:10px;text-align:left;border-width:22px;padding:0 4px 6px;}
+.fdface{font-size:44px;line-height:1;flex:0 0 auto;}
+.fdtxt{flex:1;min-width:0;}
+.fdth{font-size:22px;font-weight:700;color:var(--bark-d);line-height:1.35;}
+.fdbub .imgbtn.snd{margin:0;width:44px;height:44px;}
+.fdhint{background:none;border:0;color:var(--ink-soft);font-weight:800;font-size:12px;text-decoration:underline;padding:2px 0;}
+.fdtxt .pat{margin:6px 0 0;max-width:none;}
+.pat{height:8px;border-radius:99px;background:#E3D7B4;overflow:hidden;}
+.pat>i{display:block;height:100%;width:100%;background:#e0702a;}
+.fdrow .blabel{margin:0 2px 3px;font-size:11px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{background:var(--cream);border:2px solid var(--bark);border-bottom-width:4px;border-radius:12px;padding:4px 9px;font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px;}
+.chip .ic{font-size:18px;line-height:1;}
+.chip.on{background:#BFE3F5;border-color:#1b6fa0;}
+.chip:disabled{opacity:.35;}
+#fdOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#fdOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== TAXI ===== */
+#taxi{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#txPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#txPlay .qbody{gap:8px;justify-content:flex-start;}
+#txPlay .qlabel{font-size:19px;}
+.cat-taxi{background:#FFE36E;}
+.txmeter{font-weight:800;color:#FFD54A;font-size:17px;flex:0 0 auto;text-shadow:0 2px 0 rgba(0,0,0,.4);}
+.txmap{display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border:3px solid var(--bark);border-radius:14px;background:#8fc96a;box-shadow:0 4px 0 rgba(0,0,0,.3);}
+#txCar{transition:transform .35s ease;}
+.txsay{text-align:center;font-weight:800;color:#fff;font-size:14px;min-height:20px;text-shadow:0 1px 2px rgba(0,0,0,.6);}
+.txcmds{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.txcmds .tile{font-family:'Baloo Thai 2',sans-serif;font-size:22px;line-height:1.2;padding:6px 8px;}
+.txcmds .tile small{display:block;font-family:'Baloo 2',sans-serif;font-size:12px;color:var(--ink-soft);}
+.txcmds .tile:last-child{grid-column:1/-1;background:#F7C9C0;}
+#txOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#txOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== BODY SHOPS ===== */
+#body2{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#bdPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#bdPlay .qbody{justify-content:flex-start;gap:6px;}
+#bdPlay .qlabel{font-size:16px;}
+.cat-shops{background:#F7C6E0;}
+.fdface small{display:block;font-size:20px;text-align:center;margin-top:2px;}
+.av.bd{height:min(28vh,220px);}
+.chip .dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--bark);}
+#bdOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#bdOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+/* ===== CHATUCHAK ===== */
+#market{flex:1;display:flex;flex-direction:column;min-height:0;animation:fade .3s var(--spring);}
+#ckPlay{flex:1;display:flex;flex-direction:column;min-height:0;}
+#ckPlay .qbody{justify-content:flex-start;gap:8px;}
+#ckPlay .qlabel{font-size:16px;}
+.cat-market{background:#D8C9F0;}
+.ckshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:linear-gradient(#c8a468,#b0864c);border:3px solid var(--bark);border-radius:14px;padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.28);}
+.ckitem{position:relative;aspect-ratio:1;background:var(--cream);border:2px solid var(--bark);border-bottom-width:4px;border-radius:11px;padding:5px;transition:transform .1s;}
+.ckitem:active{transform:translateY(2px);}
+.ckitem svg{display:block;width:100%;height:100%;}
+.ckitem b{position:absolute;right:3px;bottom:2px;font-size:11px;line-height:1.3;background:var(--bark);color:#fff;border-radius:6px;padding:0 4px;}
+.ckitem.on,.cknone.on{background:#BFE3F5;border-color:#1b6fa0;}
+.ckitem.good,.cknone.good{background:#D7F3B0;border-color:var(--leaf-d);}
+.ckitem.bad{background:#F7C9C0;border-color:#c0392b;}
+.cknone{width:100%;font-family:'Baloo Thai 2',sans-serif;font-size:20px;padding:6px 12px;}
+.cknone small{font-family:'Baloo 2',sans-serif;font-size:13px;color:var(--ink-soft);margin-left:6px;}
+#ckOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
+#ckOver h2{font-size:28px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);}
 .scorebig{font-size:16px;font-weight:800;color:#EAF7D6;text-shadow:0 1px 2px rgba(0,0,0,.4);max-width:320px;}
 .endstats{display:flex;gap:12px;margin:6px 0 4px;}
 .stat{background:var(--cream);border:3px solid var(--bark);border-radius:16px;padding:12px 20px;min-width:96px;box-shadow:0 4px 0 rgba(0,0,0,.28);}
@@ -281,6 +355,15 @@ button{font-family:inherit;cursor:pointer;}
     </div>
 
     <button class="btn home-cta" onclick="start()">Start</button>
+    <div class="block">
+      <div class="blabel">Games</div>
+      <div class="games">
+        <button class="btn ghost" onclick="fdStart()">Food Stall</button>
+        <button class="btn ghost" onclick="txStart()">Taxi</button>
+        <button class="btn ghost" onclick="bdStart()">Body Shops</button>
+        <button class="btn ghost" onclick="ckStart()">Chatuchak</button>
+      </div>
+    </div>
     <button class="link" onclick="openCheat()">View cheat sheet</button>
   </section>
 
@@ -322,6 +405,112 @@ button{font-family:inherit;cursor:pointer;}
       <button class="btn ghost" onclick="goHome()">Home</button>
     </div>
   </section>
+
+  <!-- FOOD STALL -->
+  <section id="food" class="hide">
+    <div id="fdPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="fdBar"></i></div>
+        <div class="hearts" id="fdHearts" aria-label="Hearts"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-stall" id="fdPhase"></span></div>
+        <div class="qlabel" id="fdAsk">—</div>
+        <div class="prompt fdbub">
+          <div class="fdface" id="fdFace"></div>
+          <div class="fdtxt">
+            <div class="fdth thai" id="fdTh"></div>
+            <div class="tiny" id="fdRo"></div>
+            <button class="fdhint" id="fdHint" onclick="fdShowHint()"></button>
+            <div class="pat"><i id="fdPat"></i></div>
+          </div>
+          <button class="imgbtn snd" onclick="speakTH(FD.cur.th)" aria-label="Listen again"></button>
+        </div>
+        <div id="fdCtl"></div>
+      </div>
+      <div class="qfoot"><button class="imgbtn ok" id="fdServe" onclick="fdServe()" disabled aria-label="Serve"></button></div>
+    </div>
+    <div id="fdOver" class="hide"></div>
+  </section>
+
+  <!-- BODY SHOPS -->
+  <section id="body2" class="hide">
+    <div id="bdPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="bdBar"></i></div>
+        <div class="hearts" id="bdHearts" aria-label="Hearts"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-shops" id="bdPhase"></span></div>
+        <div class="qlabel" id="bdAsk">—</div>
+        <div class="prompt fdbub">
+          <div class="fdface" id="bdFace"></div>
+          <div class="fdtxt">
+            <div class="fdth thai" id="bdTh"></div>
+            <div class="tiny" id="bdRo"></div>
+            <button class="fdhint" id="bdHint" onclick="bdShowHint()"></button>
+            <div class="pat"><i id="bdPat"></i></div>
+          </div>
+          <button class="imgbtn snd" onclick="speakTH(BD.cur.th)" aria-label="Listen again"></button>
+        </div>
+        <div id="bdAv"></div>
+        <div class="hint" id="bdLab"></div>
+        <div id="bdCtl"></div>
+      </div>
+      <div class="qfoot"><button class="imgbtn ok" id="bdServe" onclick="bdServe()" disabled aria-label="Done"></button></div>
+    </div>
+    <div id="bdOver" class="hide"></div>
+  </section>
+  <!-- TAXI -->
+  <section id="taxi" class="hide">
+    <div id="txPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="txBar"></i></div>
+        <div class="txmeter" id="txMeter"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-taxi" id="txPhase"></span></div>
+        <div class="qlabel" id="txAsk">—</div>
+        <svg class="txmap" id="txMap" viewBox="0 0 300 300" aria-label="Street map"></svg>
+        <div class="txsay" id="txSay"></div>
+        <div class="txcmds" id="txCmds"></div>
+        <div class="hint" id="txTip"></div>
+      </div>
+    </div>
+    <div id="txOver" class="hide"></div>
+  </section>
+
+  <!-- CHATUCHAK -->
+  <section id="market" class="hide">
+    <div id="ckPlay">
+      <div class="qtop">
+        <button class="xbtn" onclick="goHome()" aria-label="Quit"></button>
+        <div class="bar"><i id="ckBar"></i></div>
+        <div class="hearts" id="ckHearts" aria-label="Hearts"></div>
+      </div>
+      <div class="qbody">
+        <div><span class="chip-cat cat-market" id="ckPhase"></span></div>
+        <div class="qlabel" id="ckAsk">—</div>
+        <div class="prompt fdbub">
+          <div class="fdface" id="ckFace"></div>
+          <div class="fdtxt">
+            <div class="fdth thai" id="ckTh"></div>
+            <div class="tiny" id="ckRo"></div>
+            <button class="fdhint" id="ckHint" onclick="ckShowHint()"></button>
+            <div class="pat"><i id="ckPat"></i></div>
+          </div>
+          <button class="imgbtn snd" onclick="speakTH(CK.cur.th)" aria-label="Listen again"></button>
+        </div>
+        <div class="ckshelf" id="ckShelf"></div>
+        <button class="tile cknone" id="ckNone" onclick="ckPick(-1)">ไม่มี<small>mâi mii · we don’t have it</small></button>
+      </div>
+      <div class="qfoot"><button class="imgbtn ok" id="ckSell" onclick="ckSell()" disabled aria-label="Hand it over"></button></div>
+    </div>
+    <div id="ckOver" class="hide"></div>
+  </section>
 </div>
 
 <!-- feedback sheet -->
@@ -332,6 +521,44 @@ button{font-family:inherit;cursor:pointer;}
     <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
   </div>
   <button class="btn" id="contBtn" onclick="next()">Continue</button>
+</div></div>
+
+<!-- food stall feedback sheet -->
+<div class="sheet" id="fdSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="fdIc"></div>
+    <div><div class="verdict" id="fdVerdict"></div><div class="sol" id="fdSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="fdCont" onclick="fdCont()">Next customer</button>
+<!-- taxi feedback sheet -->
+<div class="sheet" id="txSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="txIc"></div>
+    <div><div class="verdict" id="txVerdict"></div><div class="sol" id="txSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="txCont" onclick="txCont()">Next ride</button>
+</div></div>
+
+<!-- body shops feedback sheet -->
+<div class="sheet" id="bdSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="bdIc"></div>
+    <div><div class="verdict" id="bdVerdict"></div><div class="sol" id="bdSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="bdCont" onclick="bdCont()">Next customer</button>
+</div></div>
+
+<!-- chatuchak feedback sheet -->
+<div class="sheet" id="ckSheet"><div class="inner">
+  <div class="row">
+    <div class="ic" id="ckIc"></div>
+    <div><div class="verdict" id="ckVerdict"></div><div class="sol" id="ckSol"></div></div>
+    <button class="solspk" onclick="speakLast()" aria-label="Listen"></button>
+  </div>
+  <button class="btn" id="ckCont" onclick="ckCont()">Next customer</button>
 </div></div>
 
 <!-- cheat sheet -->
@@ -383,6 +610,32 @@ button{font-family:inherit;cursor:pointer;}
   <div id="cheatNeg"></div>
   <h4>Eating</h4>
   <div id="cheatFood"></div>
+  <h4>Food Stall</h4>
+  <div id="cheatStall"></div>
+  <ul class="rules">
+    <li>★ Counters after the number: <b>สองจาน sǎawng jaan</b> (2 plates), <b>สองชาม sǎawng chaam</b> (2 bowls)</li>
+    <li>★ The meat goes right after the dish → <b>ข้าวผัดหมู khâao phàt mǔu</b> (pork fried rice)</li>
+    <li>★ <b>แล้วก็ láew gâw</b> = and also, to add a drink to the order</li>
+  </ul>
+  <h4>Massage · Pharmacy · Tattoo</h4>
+  <div id="cheatShops"></div>
+  <ul class="rules">
+    <li>★ <b>ปวด bpùat</b> = a dull ache (head, back), <b>เจ็บ jèp</b> = it hurts / is sore (throat, wound)</li>
+    <li>★ Doubling softens or stresses: <b>เบาๆ bao-bao</b> (nice and gentle), <b>แรงๆ raeng-raeng</b> (good and strong)</li>
+    <li>★ <b>ที่ thîi</b> = at / on → <b>สักที่แขน sàk thîi khǎen</b> (a tattoo on the arm)</li>
+  </ul>
+  <h4>Chatuchak</h4>
+  <div id="cheatMarket"></div>
+  <ul class="rules">
+    <li>★ The colour comes after the thing, the shade after the colour → <b>เสื้อสีเขียวเข้ม sûea sǐi khǐaw khêm</b></li>
+    <li>★ Women end a question with <b>คะ khá</b>, other sentences with <b>ค่ะ khâ</b>; men always say <b>ครับ khráp</b></li>
+  </ul>
+  <h4>Taxi</h4>
+  <div id="cheatTaxi"></div>
+  <ul class="rules">
+    <li>★ <b>ซ้าย sáai</b> = left, <b>ขวา khwǎa</b> = right, always from the driver’s seat</li>
+    <li>★ <b>ไปไม่ได้ bpai mâi dâi</b> = can’t go; <b>ถึงแล้ว thǔeng láew</b> = we’ve arrived</li>
+  </ul>
 </div></div>
 
 <script>
@@ -721,9 +974,9 @@ function buildItems(){
 }
 
 /* ===== flow ===== */
-function show(id){['home','quiz','end'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
+function show(id){['home','quiz','end','food','taxi','body2','market'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
 function start(){Q={items:buildItems(),idx:0,score:0,streak:0,best:0,checked:false,curOK:false,phase:'main',wrong:[],review:[],reviewTotal:0};show('quiz');render();}
-function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();renderHome();show('home');}
+function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(FD){clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}if(TX){TX.done=true;clearTimeout(TX.tm);document.getElementById('txSheet').classList.remove('up');}if(BD){clearInterval(BD.tm);BD.done=true;document.getElementById('bdSheet').classList.remove('up');}if(CK){clearInterval(CK.tm);CK.done=true;document.getElementById('ckSheet').classList.remove('up');}renderHome();show('home');}
 function curItem(){return Q.phase==='review'?Q.review[0]:Q.items[Q.idx];}
 function resetItem(it){if(it.type==='bank'){it.bank.forEach(function(t){t.used=false;});it.placed=[];it.bank=shuffle(it.bank);}else if(it.type==='mc'||it.type==='bname'||it.type==='cname'||it.type==='ctap'){it.sel=null;it.options=shuffle(it.options);}else if(it.type==='btap'){it.sel=null;}return it;}
 function enterReview(){Q.phase='review';Q.review=Q.wrong.slice(0,REVIEW_MAX);Q.review.forEach(resetItem);Q.reviewTotal=Q.review.length;render();}
@@ -957,7 +1210,11 @@ function openCheat(){
   document.getElementById('cheatPol').innerHTML=POLR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheatPre').innerHTML=PRER.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
   document.getElementById('cheatNeg').innerHTML=NEGR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
+  document.getElementById('cheatStall').innerHTML=fdCheat();
+  document.getElementById('cheatShops').innerHTML=bdCheat();
   document.getElementById('cheatFood').innerHTML=FOODR.map(function(e){return crow(e.fr,e.r,e.th,'fr');}).join('');
+  document.getElementById('cheatMarket').innerHTML=ckCheat();
+  document.getElementById('cheatTaxi').innerHTML=TX_CMD.concat([TX_SAY.no,TX_SAY.arr]).map(function(e){return crow(e.en.charAt(0).toUpperCase()+e.en.slice(1),e.r,e.th,'fr');}).join('');
   document.getElementById('cheat').classList.add('up');
 }
 function closeCheat(){document.getElementById('cheat').classList.remove('up');}
@@ -969,6 +1226,498 @@ document.getElementById('cheatAvatar').addEventListener('click',function(e){
   if(!en)return;avClear(this);avSet(this,z,'sel');
   document.getElementById('cheatAvLabel').textContent=en.r+' — '+en.fr;speakTH(en.th);
 });
+
+/* ===== Food Stall: customers order in Thai, you cook exactly what they said =====
+   Game-Anything style: the order is only given in Thai, the English appears after serving. */
+var FD_DISH=[
+  {id:'kp',th:'ข้าวผัด',r:'khâao phàt',en:'fried rice',ic:'🍚',prot:1,cls:'jaan',spice:1,egg:['none','fried']},
+  {id:'pt',th:'ผัดไทย',r:'phàt-thai',en:'pad thai',ic:'🍝',prot:1,cls:'jaan',spice:1,egg:['none']},
+  {id:'gp',th:'ผัดกะเพรา',r:'phàt grà-phrao',en:'holy basil stir-fry',ic:'🌿',prot:1,cls:'jaan',spice:1,egg:['fried']},
+  {id:'nd',th:'ก๋วยเตี๋ยว',r:'gǔay-dtǐaw',en:'noodle soup',ic:'🍜',prot:1,cls:'chaam',spice:1,egg:[]},
+  {id:'gy',th:'ไก่ย่าง',r:'gài yâang',en:'grilled chicken',ic:'🍗',prot:0,cls:'chin',spice:0,egg:[]},
+  {id:'mg',th:'ข้าวเหนียวมะม่วง',r:'khâao-nǐaw má-mûang',en:'mango sticky rice',ic:'🥭',prot:0,cls:'jaan',spice:0,egg:[]}];
+var FD_PROT=[{id:'gai',th:'ไก่',r:'gài',en:'chicken',ic:'🐔'},{id:'muu',th:'หมู',r:'mǔu',en:'pork',ic:'🐷'},{id:'nuea',th:'เนื้อ',r:'núea',en:'beef',ic:'🐮'},{id:'gung',th:'กุ้ง',r:'gûng',en:'shrimp',ic:'🦐'}];
+var FD_CLS={jaan:{th:'จาน',r:'jaan',en:'plate'},chaam:{th:'ชาม',r:'chaam',en:'bowl'},chin:{th:'ชิ้น',r:'chín',en:'piece'}};
+var FD_SPICE=[{id:'none',th:'ไม่เผ็ด',r:'mâi phèt',en:'not spicy'},{id:'little',th:'เผ็ดนิดหน่อย',r:'phèt nít-nàauy',en:'a little spicy'},{id:'normal',en:'normal'},{id:'very',th:'เผ็ดมาก',r:'phèt mâak',en:'very spicy'}];
+var FD_EGG=[{id:'def',en:'as usual'},{id:'none',th:'ไม่ใส่ไข่',r:'mâi sài khài',en:'no egg'},{id:'fried',th:'ใส่ไข่ดาว',r:'sài khài-daao',en:'add a fried egg'}];
+var FD_GO=[{id:'here',th:'กินที่นี่',r:'gin thîi-nîi',en:'eat here'},{id:'away',th:'กลับบ้าน',r:'glàp bâan',en:'takeaway'}];
+var FD_DRINK=[{id:'none',en:'no drink',ic:'—'},{id:'water',th:'น้ำเปล่า',r:'náam-bplàao',en:'water',ic:'💧'},{id:'tea',th:'ชาเย็น',r:'chaa-yen',en:'Thai iced tea',ic:'🧋',sweet:1},{id:'coffee',th:'กาแฟเย็น',r:'gaa-fae-yen',en:'iced coffee',ic:'☕',sweet:1}];
+var FD_SUGAR=[{id:'normal',en:'normal'},{id:'less',th:'หวานน้อย',r:'wǎan nóoy',en:'less sweet'},{id:'none',th:'ไม่ใส่น้ำตาล',r:'mâi sài nám-taan',en:'no sugar'}];
+var FD_AND={th:'แล้วก็',r:'láew gâw'};
+/* the day at the stall: each phase adds what customers may ask for; text: 2 = Thai + romanization, 1 = Thai only, 0 = listen only */
+var FD_PHASES=[{n:'Morning',k:3,free:1,f:['dish'],time:0,text:2,news:'Customers say the dish they want. Cook it!'},
+  {n:'Lunch rush',k:4,free:0,f:['dish','qty','spice'],time:40,text:2,news:'New: how many, and how spicy. Nothing said = normal.'},
+  {n:'Evening',k:4,free:0,f:['dish','qty','spice','egg','go','drink'],time:45,text:1,news:'New: egg, takeaway and drinks. Romanization now costs your tip.'},
+  {n:'Night market',k:4,free:0,f:['dish','qty','spice','egg','go','drink'],time:45,text:0,news:'Listen only. Showing the text costs your tip.'}];
+var FD_HEARTS=3,FD=null,FD_MEN=['👨','👴','🧔'],FD_WOMEN=['👩','👵','👧'];
+function fdGet(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+function fdPick(a){return a[rint(0,a.length-1)];}
+function fdTotal(){var n=0;FD_PHASES.forEach(function(p){n+=p.k;});return n;}
+function fdPhase(i){var n=0,p;for(p=0;p<FD_PHASES.length;p++){n+=FD_PHASES[p].k;if(i<n)return FD_PHASES[p];}return FD_PHASES[FD_PHASES.length-1];}
+function fdPhaseStart(i){var n=0,p;for(p=0;p<FD_PHASES.length;p++){if(i===n)return true;n+=FD_PHASES[p].k;}return false;}
+/* one customer: a random order + its Thai sentence */
+function fdOrder(ph){
+  var has=function(f){return ph.f.indexOf(f)>=0;},d=fdPick(FD_DISH),p=d.prot?fdPick(FD_PROT):null,man=Math.random()<.5,th=[],r=[],x,c;
+  var o={dish:d.id,prot:p?p.id:null,qty:1,spice:'normal',egg:'def',go:'here',drink:'none',sugar:'normal',said:{}};
+  x=Math.random()<.5?['ขอ','khǎaw']:['เอา','ao'];th.push(x[0]+d.th+(p?p.th:''));r.push(x[1]+' '+d.r+(p?' '+p.r:''));
+  if(has('qty')&&Math.random()<.45)o.qty=rint(2,3);
+  if(o.qty>1||(has('qty')&&Math.random()<.3)){c=FD_CLS[d.cls];th.push(DW[o.qty]+c.th);r.push(DR[o.qty]+' '+c.r);o.said.qty=1;}
+  if(has('spice')&&d.spice&&Math.random()<.65){x=fdPick([FD_SPICE[0],FD_SPICE[1],FD_SPICE[3]]);o.spice=x.id;th.push(x.th);r.push(x.r);o.said.spice=1;}
+  if(has('egg')&&d.egg.length&&Math.random()<.5){x=fdGet(FD_EGG,fdPick(d.egg));o.egg=x.id;th.push(x.th);r.push(x.r);o.said.egg=1;}
+  if(has('go')&&Math.random()<.55){x=Math.random()<.7?FD_GO[1]:FD_GO[0];o.go=x.id;th.push(x.th);r.push(x.r);o.said.go=1;}
+  if(has('drink')&&Math.random()<.5){x=fdPick(FD_DRINK.slice(1));o.drink=x.id;th.push(FD_AND.th+x.th);r.push(FD_AND.r+' '+x.r);o.said.drink=1;
+    if(x.sweet&&Math.random()<.5){x=fdPick(FD_SUGAR.slice(1));o.sugar=x.id;th.push(x.th);r.push(x.r);o.said.sugar=1;}}
+  th.push(man?'ครับ':'ค่ะ');r.push(man?'khráp':'khâ');
+  o.th=th.join(' ');o.r=r.join(' ');o.face=fdPick(man?FD_MEN:FD_WOMEN);o.en=fdEn(o);return o;
+}
+function fdEn(o){var d=fdGet(FD_DISH,o.dish),p=fdGet(FD_PROT,o.prot),s=(o.qty>1?o.qty+' × ':'')+(p?p.en+' ':'')+d.en,x=[];
+  if(o.spice!=='normal')x.push(fdGet(FD_SPICE,o.spice).en);if(o.egg!=='def')x.push(fdGet(FD_EGG,o.egg).en);if(o.go==='away')x.push('takeaway');
+  s+=x.length?', '+x.join(', '):'';if(o.drink!=='none')s+=' + '+fdGet(FD_DRINK,o.drink).en+(o.sugar!=='normal'?' ('+fdGet(FD_SUGAR,o.sugar).en+')':'');return s;}
+function fdStart(){FD={i:0,hearts:FD_HEARTS,baht:0,served:0,cur:null,pl:null,done:false,tm:null,hint:0,t0:0};
+  document.getElementById('fdPlay').classList.remove('hide');document.getElementById('fdOver').classList.add('hide');show('food');fdArrive();}
+function fdArrive(){var ph=fdPhase(FD.i);FD.cur=fdOrder(ph);FD.hint=0;FD.done=false;
+  FD.pl={dish:null,prot:null,qty:1,spice:'normal',egg:'def',go:'here',drink:'none',sugar:'normal'};fdRender();fdTimer(ph.time);
+  setTimeout(function(){if(FD&&!FD.done)speakTH(FD.cur.th);},350);}
+function fdHearts(){var h='',i;for(i=0;i<FD_HEARTS;i++)h+='<svg viewBox="0 0 24 24"'+(i<FD.hearts?'':' class="out"')+'><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#e0402a" stroke="#7a1d10" stroke-width="1.5"/></svg>';document.getElementById('fdHearts').innerHTML=h;}
+function fdTextLevel(){var ph=fdPhase(FD.i),t=ph.text+FD.hint;if(!voiceTH&&t<1)t=1;return Math.min(2,t);}
+function fdRender(){
+  var ph=fdPhase(FD.i),o=FD.cur,tot=fdTotal(),lv=fdTextLevel();
+  document.getElementById('fdBar').style.width=(FD.i/tot*100)+'%';fdHearts();
+  document.getElementById('fdPhase').textContent=ph.n+(ph.free?' · practice':'');
+  document.getElementById('fdAsk').textContent=fdPhaseStart(FD.i)?ph.news:'Customer '+(FD.i+1)+'/'+tot+' · ฿'+FD.baht;
+  document.getElementById('fdFace').textContent=o.face;
+  document.getElementById('fdTh').textContent=lv>=1?o.th:'🔊 …';
+  document.getElementById('fdRo').textContent=lv>=2?o.r:'';
+  var hb=document.getElementById('fdHint');hb.classList.toggle('hide',lv>=2);hb.textContent=lv<1?'Show text (no tip)':'Show romanization (no tip)';
+  document.getElementById('fdPat').parentNode.classList.toggle('hide',!ph.time);
+  fdControls();
+}
+function fdChips(field,list,lab,dis){return list.map(function(x){var on=FD.pl[field]===x.id,off=dis&&dis(x);
+  return '<button class="chip'+(on?' on':'')+'"'+(off?' disabled':'')+' onclick="fdSet(\''+field+'\',\''+x.id+'\')">'+(x.ic?'<span class="ic">'+x.ic+'</span>':'')+lab(x)+'</button>';}).join('');}
+function fdRow(t,h){return '<div class="fdrow"><div class="blabel">'+t+'</div><div class="chips">'+h+'</div></div>';}
+function fdControls(){
+  var ph=fdPhase(FD.i),has=function(f){return ph.f.indexOf(f)>=0;},d=fdGet(FD_DISH,FD.pl.dish),en=function(x){return x.en;},h='';
+  h+=fdRow('Dish',fdChips('dish',FD_DISH,en));
+  h+=fdRow('Meat',fdChips('prot',FD_PROT,en,function(){return !d||!d.prot;}));
+  if(has('qty'))h+=fdRow('How many',fdChips('qty',[{id:1,en:'1'},{id:2,en:'2'},{id:3,en:'3'}],en));
+  if(has('spice'))h+=fdRow('Spice',fdChips('spice',FD_SPICE,en,function(){return !d||!d.spice;}));
+  if(has('egg'))h+=fdRow('Egg',fdChips('egg',FD_EGG,en,function(x){return x.id!=='def'&&(!d||d.egg.indexOf(x.id)<0);}));
+  if(has('go'))h+=fdRow('Where',fdChips('go',FD_GO,en));
+  if(has('drink')){h+=fdRow('Drink',fdChips('drink',FD_DRINK,en));if(fdGet(FD_DRINK,FD.pl.drink).sweet)h+=fdRow('Sugar',fdChips('sugar',FD_SUGAR,en));}
+  document.getElementById('fdCtl').innerHTML=h;
+  document.getElementById('fdServe').disabled=!(d&&(!d.prot||FD.pl.prot));
+}
+function fdSet(k,v){if(!FD||FD.done)return;if(k==='qty')v=+v;FD.pl[k]=v;
+  if(k==='dish'){var d=fdGet(FD_DISH,v);if(!d.prot)FD.pl.prot=null;if(!d.spice)FD.pl.spice='normal';if(d.egg.indexOf(FD.pl.egg)<0)FD.pl.egg='def';}
+  if(k==='drink'&&!fdGet(FD_DRINK,v).sweet)FD.pl.sugar='normal';
+  fdControls();}
+function fdShowHint(){if(!FD||FD.done)return;FD.hint++;fdRender();}
+function fdTimer(sec){clearInterval(FD.tm);var bar=document.getElementById('fdPat');bar.style.width='100%';FD.t0=Date.now();FD.sec=sec;if(!sec)return;
+  FD.tm=setInterval(function(){var f=1-(Date.now()-FD.t0)/(sec*1000);bar.style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(FD.tm);fdJudge(true);}},100);}
+/* what the customer said about each field, to explain a mistake */
+function fdSaid(f,o){
+  if(f==='prot'){var p=fdGet(FD_PROT,o.prot);return p.th+' '+p.r+' = '+p.en;}
+  if(f==='dish'){var d=fdGet(FD_DISH,o.dish);return d.th+' '+d.r+' = '+d.en;}
+  if(!o.said[f])return 'nothing said, so '+{qty:'1',spice:'normal',egg:'as usual',go:'eat here',drink:'no drink',sugar:'normal'}[f];
+  if(f==='qty')return DW[o.qty]+' '+DR[o.qty]+' = '+o.qty;
+  var x=fdGet({spice:FD_SPICE,egg:FD_EGG,go:FD_GO,drink:FD_DRINK,sugar:FD_SUGAR}[f],o[f]);return x.th+' '+x.r+' = '+x.en;}
+function fdServe(){if(!FD||FD.done||FD.pl.dish===null)return;fdJudge(false);}
+function fdJudge(timeout){
+  if(!FD||FD.done)return;FD.done=true;clearInterval(FD.tm);
+  var o=FD.cur,pl=FD.pl,ph=fdPhase(FD.i),d=fdGet(FD_DISH,o.dish),wrong=[],names={dish:'Dish',prot:'Meat',qty:'How many',spice:'Spice',egg:'Egg',go:'Where',drink:'Drink',sugar:'Sugar'};
+  if(!timeout){['dish','prot','qty','spice','egg','go','drink','sugar'].forEach(function(f){if(f==='prot'&&!d.prot)return;if(pl[f]!==o[f])wrong.push(f);});}
+  var ok=!timeout&&!wrong.length,earned=0,tip=false,msg,verdict;
+  if(ok){earned=(d.id==='mg'?80:60)*o.qty+(o.drink!=='none'?25:0);tip=!FD.hint&&(!FD.sec||(Date.now()-FD.t0)<FD.sec*500);if(tip)earned+=20;FD.baht+=earned;FD.served++;
+    verdict=tip?'Served fast, +฿20 tip!':bravo();}
+  else verdict=timeout?'They gave up waiting':(ph.free?'Practice: no heart lost':'Wrong order');
+  if(!ok&&!ph.free)FD.hearts--;
+  msg='<b class="thai">'+o.th+'</b><br>'+o.r+'<br>= '+o.en;
+  if(ok)msg+='<br>+฿'+earned;
+  else if(wrong.length)msg+='<br>'+wrong.map(function(f){return '✗ '+names[f]+': '+fdSaid(f,o);}).join('<br>');
+  lastTH=o.th;SFX.play(ok?'good':'bad');fdHearts();
+  var sh=document.getElementById('fdSheet');sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('fdIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('fdVerdict').textContent=verdict;document.getElementById('fdSol').innerHTML=msg;
+  document.getElementById('fdCont').className='btn '+(ok?'':'red');document.getElementById('fdServe').classList.add('hide');
+  requestAnimationFrame(function(){sh.classList.add('up');});
+}
+function fdCont(){document.getElementById('fdSheet').classList.remove('up');document.getElementById('fdServe').classList.remove('hide');
+  FD.i++;if(FD.hearts<=0||FD.i>=fdTotal())fdOver();else fdArrive();}
+function fdOver(){
+  var tot=fdTotal(),win=FD.hearts>0,stars=win?(FD.served>=tot-1?3:FD.served>=tot-4?2:1):0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_food_best')||0);if(FD.baht>best)localStorage.setItem('tn_food_best',FD.baht);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':win?'win':'end');
+  document.getElementById('fdPlay').classList.add('hide');var el=document.getElementById('fdOver');el.classList.remove('hide');
+  el.innerHTML=(win?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(win?'Stall closed!':'Out of hearts')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+FD.served+'</div><div class="l">Served /'+tot+'</div></div><div class="stat gold"><div class="v">฿'+FD.baht+'</div><div class="l">Earned</div></div></div>'
+    +'<div class="scorebig">'+(win?'Best day: ฿'+Math.max(best,FD.baht):'Each wrong order costs a heart. Try again!')+'</div>'
+    +'<div class="combo" id="comboFood" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="fdStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboFood',gained);
+}
+/* cheat sheet rows for the stall vocabulary */
+function fdCheat(){var rows=[];FD_DISH.forEach(function(x){rows.push([x.en,x.r,x.th]);});FD_PROT.forEach(function(x){rows.push([x.en,x.r,x.th]);});
+  [FD_CLS.jaan,FD_CLS.chaam,FD_CLS.chin].forEach(function(x){rows.push(['a '+x.en+' (counter)',x.r,x.th]);});
+  [FD_SPICE[0],FD_SPICE[1],FD_SPICE[3],FD_EGG[1],FD_EGG[2],FD_GO[0],FD_GO[1],FD_DRINK[1],FD_DRINK[2],FD_DRINK[3],FD_SUGAR[1],FD_SUGAR[2],FD_AND].forEach(function(x){rows.push([x.en||'and also',x.r,x.th]);});
+  return rows.map(function(e){return crow(e[0],e[1],e[2],'fr');}).join('');}
+/* ===== Taxi: steer a Bangkok taxi with Thai directions; left and right are from the driver's seat ===== */
+var TX_CMD=[{id:'st',th:'ตรงไป',r:'dtrong bpai',en:'go straight'},{id:'l',th:'เลี้ยวซ้าย',r:'líaw sáai',en:'turn left'},{id:'r',th:'เลี้ยวขวา',r:'líaw khwǎa',en:'turn right'},
+  {id:'u',th:'กลับรถ',r:'glàp rót',en:'U-turn'},{id:'stop',th:'จอดตรงนี้',r:'jàawt dtrong-níi',en:'stop here'}];
+var TX_SAY={ok:{th:'ครับ',r:'khráp',en:'OK'},no:{th:'ไปไม่ได้ครับ',r:'bpai mâi dâi khráp',en:'can’t go that way'},arr:{th:'ถึงแล้วครับ',r:'thǔeng láew khráp',en:'we’re here'}};
+var TX_PLACES=[{ic:'🚉',en:'BTS Thong Lo'},{ic:'🏢',en:'my condo'},{ic:'🏪',en:'the 7-Eleven'},{ic:'🛒',en:'the market'},{ic:'☕',en:'the café'},{ic:'🏥',en:'the hospital'}];
+/* cut: dead-end sois, one: one-way sois, shut: closed roads, slack: extra blocks the budget allows */
+var TX_ROUNDS=[{n:'Warm-up',k:1,free:1,rom:1,cut:3,one:0,shut:0,slack:0,tip:'The map stays north-up. Left and right are the driver’s.'},
+  {n:'Soi Thong Lo',k:2,free:0,rom:1,cut:5,one:3,shut:0,slack:3,tip:'One-way sois: you can only drive along the arrow.'},
+  {n:'Rush hour',k:2,free:0,rom:0,cut:5,one:3,shut:2,slack:2,tip:'Some roads are closed. Commands in Thai only.'}];
+var TX_N=5,TX_DX=[0,1,0,-1],TX_DY=[-1,0,1,0],TX_START=35,TX_BLOCK=5,TX_WRONGSTOP=10,TX_STEP=60,TX_PAD=30;
+var TX=null;
+function txId(x,y){return y*TX_N+x;}
+function txX(n){return TX_PAD+(n%TX_N)*TX_STEP;}
+function txY(n){return TX_PAD+Math.floor(n/TX_N)*TX_STEP;}
+function txEk(a,b){return a<b?a+'-'+b:b+'-'+a;}
+function txNb(n,h){var x=n%TX_N+TX_DX[h],y=Math.floor(n/TX_N)+TX_DY[h];return x<0||y<0||x>=TX_N||y>=TX_N?-1:txId(x,y);}
+/* why the taxi can't drive from a with heading h: '' if it can */
+function txWhy(m,a,h){var b=txNb(a,h);if(b<0)return 'edge';var e=m.e[txEk(a,b)];if(!e)return 'none';if(e.s==='shut')return 'shut';if(e.s==='one'&&e.to!==b)return 'one';return '';}
+function txCan(m,a,h){return txWhy(m,a,h)?-1:txNb(a,h);}
+function txCmd(id){for(var i=0;i<TX_CMD.length;i++)if(TX_CMD[i].id===id)return TX_CMD[i];return null;}
+var TX_TURN={st:0,r:1,u:2,l:3},TX_ANG=[0,90,180,-90];
+/* shortest list of commands from node n, heading h to node d (breadth-first over node+heading) */
+function txRoute(m,n,h,d){var q=[[n,h]],prev={},s,i,nh,b,key,out;prev[n+','+h]=null;
+  while(q.length){s=q.shift();if(s[0]===d){out=[];key=s[0]+','+s[1];while(prev[key]){out.unshift(prev[key].c);key=prev[key].k;}return out;}
+    for(i=0;i<4;i++){nh=(s[1]+i)%4;b=txCan(m,s[0],nh);if(b<0)continue;key=b+','+nh;if(key in prev)continue;prev[key]={c:['st','r','u','l'][i],k:s[0]+','+s[1]};q.push([b,nh]);}}
+  return null;}
+function txMap(rd){
+  var tries,m,x,y,a,k,keys,i,j,e,s,d,r;
+  for(tries=0;tries<300;tries++){
+    m={e:{}};keys=[];
+    for(y=0;y<TX_N;y++)for(x=0;x<TX_N;x++){a=txId(x,y);
+      if(x<TX_N-1){k=txEk(a,a+1);m.e[k]={s:'open',a:a,b:a+1};keys.push(k);}
+      if(y<TX_N-1){k=txEk(a,a+TX_N);m.e[k]={s:'open',a:a,b:a+TX_N};keys.push(k);}}
+    keys=shuffle(keys);i=0;
+    for(j=0;j<rd.cut;j++)delete m.e[keys[i++]];
+    for(j=0;j<rd.one;j++){e=m.e[keys[i++]];e.s='one';e.to=Math.random()<.5?e.a:e.b;}
+    for(j=0;j<rd.shut;j++)m.e[keys[i++]].s='shut';
+    s=rint(0,TX_N*TX_N-1);d=rint(0,TX_N*TX_N-1);
+    if(Math.abs(s%TX_N-d%TX_N)+Math.abs(Math.floor(s/TX_N)-Math.floor(d/TX_N))<4)continue;
+    m.start=s;m.dest=d;m.h=rint(0,3);r=txRoute(m,s,m.h,d);
+    if(!r||r.length<4||r.length>9)continue;
+    m.best=r;return m;}
+  return null;}
+function txRound(){var n=0,i;for(i=0;i<TX_ROUNDS.length;i++){n+=TX_ROUNDS[i].k;if(TX.ride<n)return TX_ROUNDS[i];}return TX_ROUNDS[TX_ROUNDS.length-1];}
+function txTotal(){var n=0;TX_ROUNDS.forEach(function(r){n+=r.k;});return n;}
+function txStart(){TX={ride:0,ok:0,over:false,tm:null};document.getElementById('txPlay').classList.remove('hide');document.getElementById('txOver').classList.add('hide');show('taxi');txRide();}
+function txRide(){var rd=txRound(),m=txMap(rd);
+  TX.m=m;TX.n=m.start;TX.h=m.h;TX.ang=m.h*90;TX.fare=TX_START;TX.busy=false;TX.done=false;TX.place=TX_PLACES[rint(0,TX_PLACES.length-1)];
+  TX.budget=rd.free?0:TX_START+TX_BLOCK*(m.best.length+rd.slack);
+  txDraw();txSay('');}
+function txRoad(e){var x1=txX(e.a),y1=txY(e.a),x2=txX(e.b),y2=txY(e.b),mx=(x1+x2)/2,my=(y1+y2)/2,h='',ang;
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#6f6a63" stroke-width="16" stroke-linecap="round"/>';
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#f4e9c8" stroke-width="1.5" stroke-dasharray="5 6"/>';
+  if(e.s==='one'){ang=Math.atan2(txY(e.to)-(e.to===e.a?y2:y1),txX(e.to)-(e.to===e.a?x2:x1))*180/Math.PI;
+    h+='<path d="M-9 -6L5 0L-9 6Z" fill="#fff" stroke="#33291A" stroke-width="1.2" transform="translate('+mx+' '+my+') rotate('+ang+')"/>';}
+  if(e.s==='shut')h+='<g transform="translate('+mx+' '+my+')"><rect x="-11" y="-5" width="22" height="10" rx="2" fill="#fff" stroke="#c0392b" stroke-width="2"/><path d="M-7 -5L-1 5M1 -5L7 5" stroke="#c0392b" stroke-width="2.4"/></g>';
+  return h;}
+function txDraw(){
+  var m=TX.m,rd=txRound(),h='',x,y,k,dx=txX(m.dest),dy=txY(m.dest),tot=txTotal();
+  for(y=0;y<TX_N-1;y++)for(x=0;x<TX_N-1;x++)h+='<rect x="'+(TX_PAD+x*TX_STEP+12)+'" y="'+(TX_PAD+y*TX_STEP+12)+'" width="36" height="36" rx="5" fill="#e9dcb6" stroke="#c9b588"/>';
+  for(k in m.e)h+=txRoad(m.e[k]);
+  h+='<g transform="translate('+dx+' '+dy+')"><circle r="15" fill="#fff" stroke="#e0402a" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">'+TX.place.ic+'</text></g>';
+  h+='<g id="txCar" style="transform:translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)"><rect x="-9" y="-14" width="18" height="28" rx="5" fill="#ff5fa2" stroke="#33291A" stroke-width="1.6"/>'
+    +'<rect x="-6" y="-9" width="12" height="7" rx="2" fill="#bfe3f5" stroke="#33291A" stroke-width="1"/><rect x="-5" y="2" width="10" height="5" rx="1.5" fill="#ffe36e" stroke="#33291A" stroke-width="1"/><path d="M-4 -16h8" stroke="#ffe36e" stroke-width="2.5" stroke-linecap="round"/></g>';
+  document.getElementById('txMap').innerHTML=h;
+  document.getElementById('txBar').style.width=(TX.ride/tot*100)+'%';
+  document.getElementById('txPhase').textContent=rd.n+(rd.free?' · practice':'');
+  document.getElementById('txAsk').textContent='Ride '+(TX.ride+1)+'/'+tot+': take me to '+TX.place.ic+' '+TX.place.en;
+  document.getElementById('txTip').textContent=rd.tip;
+  document.getElementById('txCmds').innerHTML=TX_CMD.map(function(c){return '<button class="tile" onclick="txDo(\''+c.id+'\')">'+c.th+(rd.rom?'<small>'+c.r+'</small>':'')+'</button>';}).join('');
+  txMeter();}
+function txMeter(){document.getElementById('txMeter').textContent='฿'+TX.fare+(TX.budget?' / '+TX.budget:'');}
+function txCar(){var g=document.getElementById('txCar');if(g)g.style.transform='translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)';}
+function txSay(t){document.getElementById('txSay').innerHTML=t;}
+function txLine(s){return 'Driver: <span class="thai">'+s.th+'</span> '+s.r;}
+var TX_WHY={edge:'that’s the edge of the map',none:'there’s no road there',shut:'that road is closed',one:'that soi is one-way the other way'};
+function txDo(id){
+  if(!TX||TX.busy||TX.done)return;var c=txCmd(id),rd=txRound(),i,nh,b,why;speakTH(c.th);
+  if(id==='stop'){if(TX.n===TX.m.dest){txFinish(true);return;}TX.fare+=TX_WRONGSTOP;txSay('Not here! The meter keeps running (+฿'+TX_WRONGSTOP+').');}
+  else{i=TX_TURN[id];nh=(TX.h+i)%4;why=txWhy(TX.m,TX.n,nh);
+    if(why){TX.fare+=TX_BLOCK;txSay(txLine(TX_SAY.no)+' · '+TX_WHY[why]);TX.tm=setTimeout(function(){speakTH(TX_SAY.no.th);},900);}
+    else{b=txNb(TX.n,nh);TX.h=nh;TX.ang+=TX_ANG[i];TX.n=b;TX.fare+=TX_BLOCK;txCar();txSay(txLine(TX_SAY.ok));TX.busy=true;TX.tm=setTimeout(function(){if(TX)TX.busy=false;},380);}}
+  txMeter();
+  if(TX.budget&&TX.fare>TX.budget)txFinish(false);}
+function txRouteHTML(r){return r.map(function(id){var c=txCmd(id);return '<span class="thai">'+c.th+'</span> <i>'+c.r+'</i>';}).join(' → ')+' → <span class="thai">'+txCmd('stop').th+'</span>';}
+function txFinish(ok){
+  var rd=txRound(),sh=document.getElementById('txSheet'),best=TX.m.best,msg;TX.done=true;clearTimeout(TX.tm);
+  if(ok){TX.ok++;SFX.play('good');TX.tm=setTimeout(function(){speakTH(TX_SAY.arr.th);},700);txSay(txLine(TX_SAY.arr));
+    msg='Fare ฿'+TX.fare+(TX.budget?' (budget ฿'+TX.budget+')':'')+'.<br>Shortest: '+best.length+' blocks: '+txRouteHTML(best);}
+  else{SFX.play('bad');msg='The fare went over ฿'+TX.budget+'.<br>A route that works: '+txRouteHTML(txRoute(TX.m,TX.m.start,TX.m.h,TX.m.dest));}
+  sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('txIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('txVerdict').textContent=ok?'Arrived! '+bravo():'Out of cash';
+  document.getElementById('txSol').innerHTML=msg;document.getElementById('txCont').className='btn '+(ok?'':'red');
+  lastTH=ok?TX_SAY.arr.th:TX_SAY.no.th;
+  requestAnimationFrame(function(){sh.classList.add('up');});}
+function txCont(){document.getElementById('txSheet').classList.remove('up');TX.ride++;if(TX.ride>=txTotal())txOver();else txRide();}
+function txOver(){
+  var tot=txTotal(),stars=TX.ok>=tot?3:TX.ok>=tot-1?2:TX.ok>=2?1:0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_taxi_best')||0);if(TX.ok>best)localStorage.setItem('tn_taxi_best',TX.ok);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':stars>=2?'win':'end');
+  document.getElementById('txPlay').classList.add('hide');var o=document.getElementById('txOver');o.classList.remove('hide');
+  o.innerHTML=(stars>=2?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(stars>=2?'Great navigating!':'End of the shift')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+TX.ok+'</div><div class="l">Rides /'+tot+'</div></div><div class="stat gold"><div class="v">'+Math.max(best,TX.ok)+'</div><div class="l">Best</div></div></div>'
+    +'<div class="combo" id="comboTaxi" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="txStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboTaxi',gained);}
+
+/* ===== Body Shops: massage, pharmacy and tattoo counters on one soi; customers say what they need in Thai ===== */
+function bdPart(z){for(var i=0;i<BODYAV.length;i++)if(BODYAV[i].z===z)return BODYAV[i];return null;}
+var BD_SHOPS={mas:{n:'Massage',ic:'💆',price:250},pha:{n:'Pharmacy',ic:'💊',price:60},tat:{n:'Tattoo',ic:'🖋️',price:900}};
+var BD_MAS_Z=['head','neck','shoulder','arm','hand','leg','knee','foot'],BD_TAT_Z=['neck','shoulder','arm','hand','leg','foot'];
+var BD_PRESS=[{id:'light',th:'เบาๆ',r:'bao-bao',en:'gently'},{id:'med',en:'normal'},{id:'strong',th:'แรงๆ',r:'raeng-raeng',en:'strong'}];
+var BD_PROD=[{id:'para',en:'Painkiller',ic:'💊'},{id:'stom',en:'Stomach medicine',ic:'🧪'},{id:'throat',en:'Throat lozenges',ic:'🍬'},{id:'eye',en:'Eye drops',ic:'💧'},{id:'plaster',en:'Plaster',ic:'🩹'},{id:'cream',en:'Itch cream',ic:'🧴'}];
+var BD_SYM=[{th:'ปวดหัว',r:'bpùat hǔa',en:'a headache',p:'para'},{th:'เป็นไข้',r:'bpen khâi',en:'a fever',p:'para'},{th:'ปวดฟัน',r:'bpùat fan',en:'toothache',p:'para'},
+  {th:'ปวดท้อง',r:'bpùat thóng',en:'stomach ache',p:'stom'},{th:'ท้องเสีย',r:'thóng sǐa',en:'diarrhoea',p:'stom'},{th:'เจ็บคอ',r:'jèp khaaw',en:'a sore throat',p:'throat'},
+  {th:'คันตา',r:'khan dtaa',en:'itchy eyes',p:'eye'},{th:'ตาแดง',r:'dtaa daeng',en:'red eyes',p:'eye'},{th:'มีแผลที่นิ้ว',r:'mii phlǎe thîi níu',en:'a cut on the finger',p:'plaster'},
+  {th:'มีแผลที่เข่า',r:'mii phlǎe thîi khào',en:'a cut on the knee',p:'plaster'},{th:'ยุงกัด',r:'yung gàt',en:'mosquito bites',p:'cream'},{th:'ผิวคัน',r:'phǐu khan',en:'itchy skin',p:'cream'}];
+var BD_DESIGN=[{id:'cháang',th:'ช้าง',r:'cháang',en:'elephant',ic:'🐘'},{id:'sǔea',th:'เสือ',r:'sǔea',en:'tiger',ic:'🐯'},{id:'bplaa',th:'ปลา',r:'bplaa',en:'fish',ic:'🐟'},{id:'nók',th:'นก',r:'nók',en:'bird',ic:'🐦'},{id:'daao',th:'ดาว',r:'daao',en:'star',ic:'⭐'}];
+function bdCol(fr){for(var i=0;i<COLR.length;i++)if(COLR[i].fr===fr)return COLR[i];return null;}
+var BD_INK=['black','red','blue','green'].map(function(f){var c=bdCol(f);return{id:f,th:c.th,r:c.r,en:f,c:c.c};});
+var BD_PHASES=[{n:'Morning',k:3,free:1,f:[],time:0,text:2,news:'Massage, pharmacy or tattoo: give each customer what they ask for.'},
+  {n:'Afternoon',k:4,free:0,f:['press','ink'],time:45,text:2,news:'New: massage pressure and tattoo colour. Nothing said = normal, black ink.'},
+  {n:'Evening',k:4,free:0,f:['press','ink'],time:45,text:1,news:'Thai only now. Romanization costs your tip.'},
+  {n:'Night',k:4,free:0,f:['press','ink'],time:45,text:0,news:'Listen only. Showing the text costs your tip.'}];
+var BD_HEARTS=3,BD=null;
+function bdTotal(){var n=0;BD_PHASES.forEach(function(p){n+=p.k;});return n;}
+function bdPhase(i){var n=0,p;for(p=0;p<BD_PHASES.length;p++){n+=BD_PHASES[p].k;if(i<n)return BD_PHASES[p];}return BD_PHASES[BD_PHASES.length-1];}
+function bdPhaseStart(i){var n=0,p;for(p=0;p<BD_PHASES.length;p++){if(i===n)return true;n+=BD_PHASES[p].k;}return false;}
+function bdOrder(ph){
+  var has=function(f){return ph.f.indexOf(f)>=0;},man=Math.random()<.5,shop=fdPick(['mas','pha','tat']),th=[],r=[],en,o={shop:shop,said:{}},x,p,v;
+  if(shop==='mas'){p=bdPart(fdPick(BD_MAS_Z));o.zone=p.z;o.press='med';v=rint(0,2);
+    if(v===0){th.push('ปวด'+p.th);r.push('bpùat '+p.r);}else if(v===1){th.push('ช่วยนวด'+p.th+'หน่อย');r.push('chûay nûat '+p.r+' nàauy');}else{th.push('นวด'+p.th);r.push('nûat '+p.r);}
+    if(has('press')&&Math.random()<.6){x=Math.random()<.5?BD_PRESS[0]:BD_PRESS[2];o.press=x.id;th.push(x.th);r.push(x.r);o.said.press=1;}
+    en='massage the '+p.fr+(o.press!=='med'?', '+fdGet(BD_PRESS,o.press).en:'');}
+  else if(shop==='pha'){x=fdPick(BD_SYM);o.prod=x.p;v=Math.random()<.4&&x.th.indexOf('มีแผล')<0;th.push(x.th+(v?'มาก':''));r.push(x.r+(v?' mâak':''));
+    if(Math.random()<.4){th.push('มียาไหม');r.push('mii yaa mǎi');}en='they have '+x.en+' → '+fdGet(BD_PROD,x.p).en.toLowerCase();o.sym=x;}
+  else{p=bdPart(fdPick(BD_TAT_Z));x=fdPick(BD_DESIGN);o.zone=p.z;o.design=x.id;o.ink='black';
+    th.push('อยากสักรูป'+x.th+'ที่'+p.th);r.push('yàak sàk rûup '+x.r+' thîi '+p.r);
+    if(has('ink')&&Math.random()<.6){v=fdPick(BD_INK.slice(1));o.ink=v.id;th.push(v.th);r.push(v.r);o.said.ink=1;}
+    en=(/^[aeiou]/.test(x.en)?'an ':'a ')+x.en+' tattoo on the '+p.fr+(o.ink!=='black'?', in '+o.ink:'');}
+  th.push(man?'ครับ':'ค่ะ');r.push(man?'khráp':'khâ');
+  o.th=th.join(' ');o.r=r.join(' ');o.en=en;o.face=fdPick(man?FD_MEN:FD_WOMEN);return o;
+}
+function bdStart(){BD={i:0,hearts:BD_HEARTS,baht:0,served:0,cur:null,pl:null,done:false,tm:null,hint:0,t0:0};
+  document.getElementById('bdPlay').classList.remove('hide');document.getElementById('bdOver').classList.add('hide');show('body2');bdArrive();}
+function bdArrive(){var ph=bdPhase(BD.i);BD.cur=bdOrder(ph);BD.hint=0;BD.done=false;BD.pl={zone:null,press:'med',prod:null,design:null,ink:'black'};
+  bdRender();bdTimer(ph.time);setTimeout(function(){if(BD&&!BD.done)speakTH(BD.cur.th);},350);}
+function bdTextLevel(){var t=bdPhase(BD.i).text+BD.hint;if(!voiceTH&&t<1)t=1;return Math.min(2,t);}
+function bdRender(){
+  var ph=bdPhase(BD.i),o=BD.cur,tot=bdTotal(),lv=bdTextLevel(),sh=BD_SHOPS[o.shop],h='',i;
+  document.getElementById('bdBar').style.width=(BD.i/tot*100)+'%';
+  for(i=0;i<BD_HEARTS;i++)h+='<svg viewBox="0 0 24 24"'+(i<BD.hearts?'':' class="out"')+'><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#e0402a" stroke="#7a1d10" stroke-width="1.5"/></svg>';
+  document.getElementById('bdHearts').innerHTML=h;
+  document.getElementById('bdPhase').textContent=ph.n+(ph.free?' · practice':'');
+  document.getElementById('bdAsk').textContent=bdPhaseStart(BD.i)?ph.news:sh.ic+' '+sh.n+' counter · customer '+(BD.i+1)+'/'+tot+' · ฿'+BD.baht;
+  document.getElementById('bdFace').innerHTML=o.face+'<small>'+sh.ic+'</small>';
+  document.getElementById('bdTh').textContent=lv>=1?o.th:'🔊 …';
+  document.getElementById('bdRo').textContent=lv>=2?o.r:'';
+  var hb=document.getElementById('bdHint');hb.classList.toggle('hide',lv>=2);hb.textContent=lv<1?'Show text (no tip)':'Show romanization (no tip)';
+  document.getElementById('bdPat').parentNode.classList.toggle('hide',!ph.time);
+  var av=document.getElementById('bdAv');av.classList.toggle('hide',o.shop==='pha');if(o.shop!=='pha'){av.innerHTML=avatarHTML('bd');}
+  bdControls();
+}
+function bdChips(field,list){return list.map(function(x){return '<button class="chip'+(BD.pl[field]===x.id?' on':'')+'" onclick="bdSet(\''+field+'\',\''+x.id+'\')">'+(x.ic?'<span class="ic">'+x.ic+'</span>':'')+(x.c?'<i class="dot" style="background:'+x.c+'"></i>':'')+x.en+'</button>';}).join('');}
+function bdControls(){
+  var o=BD.cur,ph=bdPhase(BD.i),has=function(f){return ph.f.indexOf(f)>=0;},h='',pl=BD.pl,ok;
+  if(o.shop==='mas'&&has('press'))h+=fdRow('Pressure',bdChips('press',BD_PRESS));
+  if(o.shop==='pha')h+=fdRow('Give',bdChips('prod',BD_PROD));
+  if(o.shop==='tat'){h+=fdRow('Design',bdChips('design',BD_DESIGN));if(has('ink'))h+=fdRow('Ink',bdChips('ink',BD_INK));}
+  document.getElementById('bdCtl').innerHTML=h;
+  var av=document.getElementById('bdAv');if(o.shop!=='pha'){avClear(av);avSet(av,pl.zone,'sel');}
+  document.getElementById('bdLab').textContent=o.shop==='pha'?'':(pl.zone?bdPart(pl.zone).fr:(o.shop==='mas'?'Tap where to massage':'Tap where to tattoo'));
+  ok=o.shop==='mas'?!!pl.zone:o.shop==='pha'?!!pl.prod:!!(pl.zone&&pl.design);
+  document.getElementById('bdServe').disabled=!ok;
+}
+function bdShowHint(){if(!BD||BD.done)return;BD.hint++;bdRender();}
+function bdSet(k,v){if(!BD||BD.done)return;BD.pl[k]=v;bdControls();}
+function bdTimer(sec){clearInterval(BD.tm);var bar=document.getElementById('bdPat');bar.style.width='100%';BD.t0=Date.now();BD.sec=sec;if(!sec)return;
+  BD.tm=setInterval(function(){var f=1-(Date.now()-BD.t0)/(sec*1000);bar.style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(BD.tm);bdJudge(true);}},100);}
+function bdSaid(f,o){
+  if(f==='zone'){var p=bdPart(o.zone);return p.th+' '+p.r+' = '+p.fr;}
+  if(f==='prod')return o.sym.th+' '+o.sym.r+' = '+o.sym.en+' → '+fdGet(BD_PROD,o.prod).en;
+  if(f==='design'){var d=fdGet(BD_DESIGN,o.design);return d.th+' '+d.r+' = '+d.en;}
+  if(!o.said[f])return 'nothing said, so '+(f==='press'?'normal':'black');
+  var x=fdGet(f==='press'?BD_PRESS:BD_INK,o[f]);return x.th+' '+x.r+' = '+x.en;}
+function bdServe(){if(!BD||BD.done||document.getElementById('bdServe').disabled)return;bdJudge(false);}
+function bdJudge(timeout){
+  if(!BD||BD.done)return;BD.done=true;clearInterval(BD.tm);
+  var o=BD.cur,pl=BD.pl,ph=bdPhase(BD.i),fields={mas:['zone','press'],pha:['prod'],tat:['design','zone','ink']}[o.shop],names={zone:'Where',press:'Pressure',prod:'Medicine',design:'Design',ink:'Ink'},wrong=[];
+  if(!timeout)fields.forEach(function(f){if(pl[f]!==o[f])wrong.push(f);});
+  var ok=!timeout&&!wrong.length,earned=0,tip=false,msg,verdict;
+  if(ok){earned=BD_SHOPS[o.shop].price;tip=!BD.hint&&(!BD.sec||(Date.now()-BD.t0)<BD.sec*500);if(tip)earned+=50;BD.baht+=earned;BD.served++;verdict=tip?'Fast and right, +฿50 tip!':bravo();}
+  else verdict=timeout?'They gave up waiting':(ph.free?'Practice: no heart lost':'Unhappy customer');
+  if(!ok&&!ph.free)BD.hearts--;
+  if(o.zone&&o.shop!=='pha'){var av=document.getElementById('bdAv');avClear(av);avSet(av,o.zone,'good');if(pl.zone&&pl.zone!==o.zone)avSet(av,pl.zone,'bad');}
+  msg='<b class="thai">'+o.th+'</b><br>'+o.r+'<br>= '+o.en+(ok?'<br>+฿'+earned:'');
+  if(wrong.length)msg+='<br>'+wrong.map(function(f){return '✗ '+names[f]+': '+bdSaid(f,o);}).join('<br>');
+  lastTH=o.th;SFX.play(ok?'good':'bad');
+  var sh=document.getElementById('bdSheet');sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('bdIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('bdVerdict').textContent=verdict;document.getElementById('bdSol').innerHTML=msg;
+  document.getElementById('bdCont').className='btn '+(ok?'':'red');document.getElementById('bdServe').classList.add('hide');
+  requestAnimationFrame(function(){sh.classList.add('up');});
+}
+function bdCont(){document.getElementById('bdSheet').classList.remove('up');document.getElementById('bdServe').classList.remove('hide');
+  BD.i++;if(BD.hearts<=0||BD.i>=bdTotal())bdOver();else bdArrive();}
+function bdOver(){
+  var tot=bdTotal(),win=BD.hearts>0,stars=win?(BD.served>=tot-1?3:BD.served>=tot-4?2:1):0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_body_best')||0);if(BD.baht>best)localStorage.setItem('tn_body_best',BD.baht);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':win?'win':'end');
+  document.getElementById('bdPlay').classList.add('hide');var el=document.getElementById('bdOver');el.classList.remove('hide');
+  el.innerHTML=(win?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(win?'Shops closed!':'Out of hearts')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+BD.served+'</div><div class="l">Served /'+tot+'</div></div><div class="stat gold"><div class="v">฿'+BD.baht+'</div><div class="l">Earned</div></div></div>'
+    +'<div class="scorebig">'+(win?'Best day: ฿'+Math.max(best,BD.baht):'Each unhappy customer costs a heart. Try again!')+'</div>'
+    +'<div class="combo" id="comboBody" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="bdStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboBody',gained);
+}
+/* tapping the avatar picks the zone (hair counts as head) */
+document.getElementById('bdAv').addEventListener('click',function(e){
+  var g=e.target.closest?e.target.closest('.z'):null;if(!g||!BD||BD.done)return;var z=g.getAttribute('data-z');if(z==='hair')z='head';
+  BD.pl.zone=z;SFX.play('pick');bdControls();});
+function bdCheat(){var rows=[['to ache','bpùat','ปวด'],['to hurt','jèp','เจ็บ'],['to itch','khan','คัน'],['to massage','nûat','นวด'],['please (help) …','chûay … nàauy','ช่วย…หน่อย'],['gently','bao-bao','เบาๆ'],['strong','raeng-raeng','แรงๆ'],['medicine','yaa','ยา'],['to tattoo','sàk','สัก'],['picture, design','rûup','รูป'],['I want to …','yàak …','อยาก…']];
+  BD_SYM.forEach(function(x){rows.push([x.en.replace(/^an? /,''),x.r,x.th]);});BD_DESIGN.forEach(function(x){rows.push([x.en,x.r,x.th]);});
+  return rows.map(function(e){return crow(e[0],e[1],e[2],'fr');}).join('');}
+
+/* ===== Chatuchak: a clothes stall; customers ask in Thai, you hand over the right item (or say you don't have it) ===== */
+var CK_TYPES=[{id:'shirt',th:'เสื้อ',r:'sûea',en:'shirt',a:'a ',p:150,sz:1},{id:'pants',th:'กางเกง',r:'gaang-geeng',en:'trousers',a:'',p:250,sz:1},{id:'hat',th:'หมวก',r:'mùak',en:'hat',a:'a ',p:120},
+  {id:'bag',th:'กระเป๋า',r:'grà-bpǎo',en:'bag',a:'a ',p:300},{id:'shoes',th:'รองเท้า',r:'raawng-tháo',en:'shoes',a:'',p:400}];
+var CK_SHAPES={shirt:'<path d="M13 6 8 9 3 15l5 4 3-2v18h18V17l3 2 5-4-5-6-5-3q-7 5-14 0Z"/>',pants:'<path d="M10 5h20l2 31h-9l-3-21-3 21H8Z"/>',
+  hat:'<path d="M11 26q0-16 9-16t9 16q-9 3-18 0Z"/><path d="M5 27q15 7 30 0l1 2q-16 9-32 0Z"/>',bag:'<path d="M14 15q0-9 6-9t6 9" fill="none"/><path d="M7 15h26l-2 20H9Z"/>',
+  shoes:'<path d="M4 31v-9q2-8 10-7l8 5q12 1 14 7v4Z"/><path d="M4 28h32" fill="none"/>'};
+var CK_SIZES=['S','M','L','XL'],CK_SHADE={dark:{th:'เข้ม',r:'khêm',en:'dark'},light:{th:'อ่อน',r:'àawn',en:'light'}};
+var CK_NOSHADE={'light blue':1,black:1,white:1,gold:1};
+var CK_PHASES=[{n:'Morning',k:3,free:1,f:[],time:0,text:2,news:'Customers ask for a colour. Hand them the right item!'},
+  {n:'Afternoon',k:4,free:0,f:['shade','none'],time:30,text:2,news:'New: dark and light shades. Not on the shelf? Say ไม่มี.'},
+  {n:'Evening',k:4,free:0,f:['shade','none','size','not'],time:30,text:1,news:'New: sizes, and customers who don’t want a colour. Romanization costs your tip.'},
+  {n:'Night market',k:4,free:0,f:['shade','none','size','not'],time:30,text:0,news:'Listen only. Showing the text costs your tip.'}];
+var CK_HEARTS=3,CK_SHELF=8,CK=null;
+function ckCols(){return COLR.filter(function(e){return e.c;});}
+function ckType(id){for(var i=0;i<CK_TYPES.length;i++)if(CK_TYPES[i].id===id)return CK_TYPES[i];return null;}
+function ckTotal(){var n=0;CK_PHASES.forEach(function(p){n+=p.k;});return n;}
+function ckPhase(i){var n=0,p;for(p=0;p<CK_PHASES.length;p++){n+=CK_PHASES[p].k;if(i<n)return CK_PHASES[p];}return CK_PHASES[CK_PHASES.length-1];}
+function ckPhaseStart(i){var n=0,p;for(p=0;p<CK_PHASES.length;p++){if(i===n)return true;n+=CK_PHASES[p].k;}return false;}
+function ckSame(a,b){return a.t===b.t&&a.c===b.c&&a.sh===b.sh&&a.sz===b.sz;}
+function ckMix(hex,to,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=to?255:0;r=Math.round(r+(t-r)*f);g=Math.round(g+(t-g)*f);b=Math.round(b+(t-b)*f);return 'rgb('+r+','+g+','+b+')';}
+function ckFill(it){var c=ckCols()[it.c].c;return it.sh==='dark'?ckMix(c,0,.4):it.sh==='light'?ckMix(c,1,.5):c;}
+function ckShadeable(c){return !CK_NOSHADE[ckCols()[c].fr];}
+function ckColTh(it){var c=ckCols()[it.c];return {th:c.th+(it.sh?CK_SHADE[it.sh].th:''),r:c.r+(it.sh?' '+CK_SHADE[it.sh].r:''),en:(it.sh?CK_SHADE[it.sh].en+' ':'')+c.fr};}
+function ckEn(it){var t=ckType(it.t);return ckColTh(it).en+' '+t.en+(it.sz?' (size '+it.sz+')':'');}
+/* one customer: a request, the shelf, and the answer (index on the shelf, or -1 = we don't have it) */
+function ckCustomer(ph){
+  var has=function(f){return ph.f.indexOf(f)>=0;},cols=ckCols(),kinds=['ask'],kind,t,want,shelf=[],man=Math.random()<.5,i,x,tries;
+  if(has('shade'))kinds.push('shade');if(has('size'))kinds.push('size');if(has('not'))kinds.push('not');
+  kind=kinds[rint(0,kinds.length-1)];
+  t=kind==='size'?CK_TYPES[rint(0,1)]:CK_TYPES[rint(0,CK_TYPES.length-1)];
+  var miss=has('none')&&Math.random()<.25,szOn=has('size')&&t.sz;
+  var item=function(tt,c){var o={t:tt.id,c:c,sh:'',sz:''};if(has('size')&&tt.sz)o.sz=CK_SIZES[rint(0,3)];return o;};
+  if(kind==='not'){var cx=rint(0,cols.length-1),cy;do{cy=rint(0,cols.length-1);}while(cy===cx);
+    want={t:t.id,not:cx};shelf.push(item(t,cx));if(!miss)shelf.push(item(t,cy));}
+  else{want=item(t,rint(0,cols.length-1));
+    if(kind==='shade'){while(!ckShadeable(want.c))want.c=rint(0,cols.length-1);want.sh=Math.random()<.5?'dark':'light';
+      ['','dark','light'].forEach(function(s){if(s!==want.sh&&Math.random()<.8){var o=item(t,want.c);o.sh=s;o.sz=want.sz;shelf.push(o);}});
+      if(shelf.length===0){x=item(t,want.c);x.sh='';x.sz=want.sz;shelf.push(x);}}
+    if(kind==='size'){want.sz=CK_SIZES[rint(0,3)];CK_SIZES.forEach(function(s){if(s!==want.sz&&Math.random()<.6){var o=item(t,want.c);o.sz=s;shelf.push(o);}});
+      if(shelf.length===0){x=item(t,want.c);x.sz=want.sz==='S'?'M':'S';shelf.push(x);}}
+    if(kind==='ask'&&!szOn)want.sz='';
+    if(!miss)shelf.push(want);else if(kind==='ask'){x=item(t,want.c===0?1:0);shelf.push(x);}}
+  /* fillers never match the request: another type, or (for colour requests) the same type in another colour */
+  for(tries=0;shelf.length<CK_SHELF&&tries<200;tries++){
+    var ft=CK_TYPES[rint(0,CK_TYPES.length-1)],f=item(ft,rint(0,cols.length-1)),dup=false;
+    if(has('shade')&&ckShadeable(f.c)&&Math.random()<.3)f.sh=Math.random()<.5?'dark':'light';
+    if(ft.id===t.id&&(kind==='not'||kind==='shade'||kind==='size'||f.c===want.c))continue;
+    for(i=0;i<shelf.length;i++)if(shelf[i].t===f.t&&shelf[i].c===f.c)dup=true;if(dup)continue;shelf.push(f);}
+  shelf=shuffle(shelf);
+  /* answer */
+  var ans=-1;for(i=0;i<shelf.length;i++){if(kind==='not'?(shelf[i].t===t.id&&shelf[i].c!==want.not):ckSame(shelf[i],want))ans=i;}
+  /* sentence */
+  var th,r,en,qp=man?['ครับ','khráp']:['คะ','khá'],sp=man?['ครับ','khráp']:['ค่ะ','khâ'],ct;
+  if(kind==='not'){var nc=cols[want.not];th='ขอ'+t.th+' ไม่เอา'+nc.th+sp[0];r='khǎaw '+t.r+' mâi ao '+nc.r+' '+sp[1];en=(t.a?'A '+t.en:t.en.charAt(0).toUpperCase()+t.en.slice(1))+', but not the '+nc.fr+(t.a?' one':' ones');}
+  else{ct=ckColTh(want);var sz=want.sz&&kind!=='ask'?[' ไซส์ '+want.sz,' sai '+want.sz,', size '+want.sz]:['','',''];
+    var form=rint(0,2);
+    if(form===0){th='มี'+t.th+ct.th+sz[0]+' ไหม'+qp[0];r='mii '+t.r+' '+ct.r+sz[1]+' mǎi '+qp[1];en='Do you have '+t.a+ct.en+' '+t.en+sz[2]+'?';}
+    else if(form===1){th='ขอดู'+t.th+ct.th+sz[0]+' หน่อย'+sp[0];r='khǎaw duu '+t.r+' '+ct.r+sz[1]+' nàauy '+sp[1];en='Can I see the '+ct.en+' '+t.en+sz[2]+'?';}
+    else{th='เอา'+t.th+ct.th+sz[0]+' '+sp[0];r='ao '+t.r+' '+ct.r+sz[1]+' '+sp[1];en='I’ll take the '+ct.en+' '+t.en+sz[2]+'.';}}
+  return {kind:kind,want:want,type:t,shelf:shelf,ans:ans,th:th,r:r,en:en,face:man?FD_MEN[rint(0,2)]:FD_WOMEN[rint(0,2)]};
+}
+function ckStart(){CK={i:0,hearts:CK_HEARTS,baht:0,sold:0,cur:null,sel:null,done:false,tm:null,hint:0,t0:0,sec:0};
+  document.getElementById('ckPlay').classList.remove('hide');document.getElementById('ckOver').classList.add('hide');show('market');ckArrive();}
+function ckArrive(){var ph=ckPhase(CK.i);CK.cur=ckCustomer(ph);CK.hint=0;CK.sel=null;CK.done=false;ckRender();ckTimer(ph.time);
+  setTimeout(function(){if(CK&&!CK.done)speakTH(CK.cur.th);},350);}
+function ckTextLevel(){var t=ckPhase(CK.i).text+CK.hint;if(!voiceTH&&t<1)t=1;return Math.min(2,t);}
+function ckItemHTML(it,i){return '<button class="ckitem'+(CK.sel===i?' on':'')+'" data-i="'+i+'" onclick="ckPick('+i+')" aria-label="'+ckEn(it)+'"><svg viewBox="0 0 40 40" fill="'+ckFill(it)+'" stroke="#3E2813" stroke-width="1.6" stroke-linejoin="round">'+CK_SHAPES[it.t]+'</svg>'+(it.sz?'<b>'+it.sz+'</b>':'')+'</button>';}
+function ckRender(){
+  var ph=ckPhase(CK.i),c=CK.cur,tot=ckTotal(),lv=ckTextLevel(),h='',i;
+  document.getElementById('ckBar').style.width=(CK.i/tot*100)+'%';
+  for(i=0;i<CK_HEARTS;i++)h+='<svg viewBox="0 0 24 24"'+(i<CK.hearts?'':' class="out"')+'><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#e0402a" stroke="#7a1d10" stroke-width="1.5"/></svg>';
+  document.getElementById('ckHearts').innerHTML=h;
+  document.getElementById('ckPhase').textContent=ph.n+(ph.free?' · practice':'');
+  document.getElementById('ckAsk').textContent=ckPhaseStart(CK.i)?ph.news:'Customer '+(CK.i+1)+'/'+tot+' · ฿'+CK.baht;
+  document.getElementById('ckFace').textContent=c.face;
+  document.getElementById('ckTh').textContent=lv>=1?c.th:'🔊 …';
+  document.getElementById('ckRo').textContent=lv>=2?c.r:'';
+  var hb=document.getElementById('ckHint');hb.classList.toggle('hide',lv>=2);hb.textContent=lv<1?'Show text (no tip)':'Show romanization (no tip)';
+  document.getElementById('ckPat').parentNode.classList.toggle('hide',!ph.time);
+  ckShelf();
+}
+function ckShelf(){var c=CK.cur;document.getElementById('ckShelf').innerHTML=c.shelf.map(ckItemHTML).join('');
+  document.getElementById('ckNone').classList.toggle('on',CK.sel===-1);document.getElementById('ckNone').classList.toggle('hide',ckPhase(CK.i).f.indexOf('none')<0&&CK.cur.ans>=0);
+  document.getElementById('ckSell').disabled=CK.sel===null;}
+function ckPick(i){if(!CK||CK.done)return;CK.sel=i;ckShelf();}
+function ckShowHint(){if(!CK||CK.done)return;CK.hint++;ckRender();}
+function ckTimer(sec){clearInterval(CK.tm);var bar=document.getElementById('ckPat');bar.style.width='100%';CK.t0=Date.now();CK.sec=sec;if(!sec)return;
+  CK.tm=setInterval(function(){var f=1-(Date.now()-CK.t0)/(sec*1000);bar.style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(CK.tm);ckJudge(true);}},100);}
+function ckSell(){if(!CK||CK.done||CK.sel===null)return;ckJudge(false);}
+function ckJudge(timeout){
+  if(!CK||CK.done)return;CK.done=true;clearInterval(CK.tm);
+  var c=CK.cur,ph=ckPhase(CK.i),ok=!timeout&&CK.sel===c.ans,earned=0,tip=false,verdict,msg;
+  if(ok){if(c.ans>=0){earned=c.type.p;tip=!CK.hint&&(!CK.sec||(Date.now()-CK.t0)<CK.sec*500);if(tip)earned+=20;CK.baht+=earned;}CK.sold++;
+    verdict=c.ans<0?'Honest answer!':tip?'Sold fast, +฿20 tip!':bravo();}
+  else verdict=timeout?'They walked off':(ph.free?'Practice: no heart lost':'Wrong item');
+  if(!ok&&!ph.free)CK.hearts--;
+  msg='<b class="thai">'+c.th+'</b><br>'+c.r+'<br>= '+c.en;
+  if(ok)msg+=c.ans<0?'<br>We didn’t have it: ไม่มี mâi mii':'<br>+฿'+earned;
+  else{msg+=c.ans<0?'<br>It wasn’t on the shelf: the answer was ไม่มี mâi mii':'<br>They wanted the '+ckEn(c.shelf[c.ans]);
+    if(CK.sel!==null&&CK.sel>=0&&!timeout)msg+='<br>You gave the '+ckEn(c.shelf[CK.sel]);}
+  /* mark the shelf */
+  var b=document.querySelectorAll('#ckShelf .ckitem'),i;for(i=0;i<b.length;i++){if(i===c.ans)b[i].classList.add('good');else if(i===CK.sel)b[i].classList.add('bad');}
+  if(c.ans<0)document.getElementById('ckNone').classList.add('good');
+  lastTH=c.th;SFX.play(ok?'good':'bad');speakTH(c.th);
+  var sh=document.getElementById('ckSheet');sh.className='sheet '+(ok?'good':'bad');
+  document.getElementById('ckIc').innerHTML=ok?'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.getElementById('ckVerdict').textContent=verdict;document.getElementById('ckSol').innerHTML=msg;
+  document.getElementById('ckCont').className='btn '+(ok?'':'red');document.getElementById('ckSell').classList.add('hide');
+  requestAnimationFrame(function(){sh.classList.add('up');});
+}
+function ckCont(){document.getElementById('ckSheet').classList.remove('up');document.getElementById('ckSell').classList.remove('hide');document.getElementById('ckNone').classList.remove('good');
+  CK.i++;if(CK.hearts<=0||CK.i>=ckTotal())ckOver();else ckArrive();}
+function ckOver(){
+  var tot=ckTotal(),win=CK.hearts>0,stars=win?(CK.sold>=tot-1?3:CK.sold>=tot-4?2:1):0,best=0,gained;
+  try{best=+(localStorage.getItem('tn_market_best')||0);if(CK.baht>best)localStorage.setItem('tn_market_best',CK.baht);}catch(e){}
+  gained=addSession();SFX.play(gained?'combo':win?'win':'end');
+  document.getElementById('ckPlay').classList.add('hide');var el=document.getElementById('ckOver');el.classList.remove('hide');
+  el.innerHTML=(win?'<img class="winbanner" src="jungle-assets/winbanner.png" alt="">':'')+'<img class="endstars-img" src="jungle-assets/stars'+stars+'.png" alt="">'
+    +'<h2>'+(win?'Market closed!':'Out of hearts')+'</h2>'
+    +'<div class="endstats"><div class="stat green"><div class="v">'+CK.sold+'</div><div class="l">Right /'+tot+'</div></div><div class="stat gold"><div class="v">฿'+CK.baht+'</div><div class="l">Earned</div></div></div>'
+    +'<div class="scorebig">'+(win?'Best day: ฿'+Math.max(best,CK.baht):'Each wrong item costs a heart. Try again!')+'</div>'
+    +'<div class="combo" id="comboMarket" style="margin-top:12px;"></div>'
+    +'<div style="width:100%;margin-top:18px;display:flex;flex-direction:column;gap:10px;"><button class="btn" onclick="ckStart()">Play again</button><button class="btn ghost" onclick="goHome()">Home</button></div>';
+  renderCombo('comboMarket',gained);
+}
+function ckCheat(){var rows=CK_TYPES.map(function(t){return [t.en,t.r,t.th];});
+  rows.push(['dark (after the colour)','khêm','เข้ม'],['light (after the colour)','àawn','อ่อน'],['size','sai','ไซส์'],['we don’t have it','mâi mii','ไม่มี'],['I don’t want…','mâi ao','ไม่เอา'],['Can I see…?','khǎaw duu … nàauy','ขอดู…หน่อย']);
+  return rows.map(function(e){return crow(e[0],e[1],e[2],'fr');}).join('');}
 
 /* ===== init ===== */
 (function(){try{var c=JSON.parse(localStorage.getItem('tn_cfg')||'null');if(c){if(c.cats)for(var k in cats){if(typeof c.cats[k]==='boolean')cats[k]=c.cats[k];}if(c.diff)curDiff=c.diff;}}catch(e){}loadCombo();document.getElementById('sndTog').setAttribute('aria-pressed',SFX.isOn());renderHome();})();
