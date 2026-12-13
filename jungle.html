@@ -759,7 +759,6 @@ button{font-family:inherit;cursor:pointer;}
   <div id="cheatMarket"></div>
   <ul class="rules">
     <li>★ The colour comes after the thing, the shade after the colour → <b>เสื้อสีเขียวเข้ม sûea sǐi khǐaw khêm</b></li>
-    <li>★ Women end a question with <b>คะ khá</b>, other sentences with <b>ค่ะ khâ</b>; men always say <b>ครับ khráp</b></li>
   </ul>
   <h4>Taxi</h4>
   <div id="cheatTaxi"></div>
@@ -1810,7 +1809,6 @@ function fsOrder(ph){
   if(has('spice')&&d.spicy&&Math.random()<.55){o.spice=fdPick(['none','little','very']);x=FS_ANS[o.spice];th.push(x.th);r.push(x.r);}
   if(has('fe')&&d.fe&&Math.random()<.45){o.fe=true;th.push('ใส่ไข่ดาวด้วย');r.push('sài khài-daao dûay');}
   if(o.goSaid){o.go=Math.random()<.5?'away':'here';x=FS_ANS[o.go];th.push(x.th);r.push(x.r);}
-  th.push(c.g==='m'?'ครับ':'ค่ะ');r.push(c.g==='m'?'khráp':'khâ');
   o.th=th.join(' ');o.r=r.join(' ');o.en=fsEn(o);return o;}
 function fsEn(o){var d=fsDish(o.dish),s=(o.prot?fsIng(o.prot).en+' ':'')+d.en+(o.noodle?' with '+fsIng(o.noodle).en:''),x=[];
   o.no.forEach(function(id){x.push('no '+fsIng(id).en);});if(o.spice)x.push(FS_ANS[o.spice].en);if(o.fe)x.push('add a fried egg');if(o.goSaid)x.push(FS_ANS[o.go].en);
@@ -1898,7 +1896,7 @@ function fsPickDish(id,el){
   if(id===o.dish){SFX.play('ok');el.classList.add('good');fsCustDraw('happy');FD.steps=fsSteps(o,fsPhase(FD.i));FD.step=0;fsDots();
     fsLater(function(){fsStage(true);fsStep();if(FD.mood==='happy')fsCustDraw('wait');},450);return;}
   SFX.play('bad');fsShake(el);FD.dishTries++;fsMiss('Dish: they ordered '+fsW(d),d);
-  var no=o.c.g==='m'?'ไม่ใช่ครับ':'ไม่ใช่ค่ะ';fsOrderText(no);fsSay(no+' '+(o.noodle==='bamee'?'บะหมี่':d.th),o.c.g==='m'?.9:1.2);
+  var no='ไม่ใช่';fsOrderText(no);fsSay(no+' '+(o.noodle==='bamee'?'บะหมี่':d.th),o.c.g==='m'?.9:1.2);
   fsLater(function(){if(!FD.steps)fsOrderText();},1800);
   if(FD.dishTries>=2){var c=document.querySelector('#fsStage .fs-o[data-id="dish-'+o.dish+'"]');if(c)c.classList.add('help');}}
 function fsStep(){
@@ -1946,7 +1944,7 @@ function fsResult(timeout){
   if(res==='perfect'){pay=price;tip=FD.hint?0:20;FD.perfect++;}else if(res==='ok')pay=price;else if(res==='bad')pay=Math.round(price/2);
   if(res!=='left')FD.served++;FD.baht+=pay+tip;if((res==='bad'||res==='left')&&!ph.free)FD.hearts--;
   fsCustDraw(res==='perfect'||res==='ok'?'happy':'angry');fsHud();
-  var thx=res==='left'?'':res==='bad'?'ไม่อร่อย':(res==='perfect'?'อร่อย ':'')+'ขอบคุณ'+(o.c.g==='m'?'ครับ':'ค่ะ');
+  var thx=res==='left'?'':res==='bad'?'ไม่อร่อย':(res==='perfect'?'อร่อย ':'')+'ขอบคุณ';
   if(thx){document.getElementById('fsCT').innerHTML='<div class="fs-th thai">'+thx+'</div>';fsSay(thx,o.c.g==='m'?.9:1.2);}
   if(pay+tip){fsPop('+฿'+(pay+tip));SFX.play('coin');}else SFX.play('bad');
   if(res==='left')document.getElementById('fsCust').className='fs-cust gone';
@@ -1991,7 +1989,7 @@ function fdCheat(){var rows=[];FS_DISH.forEach(function(d){rows.push([d.en,d.r,d
 /* ===== Taxi: steer a Bangkok taxi with Thai directions; left and right are from the driver's seat ===== */
 var TX_CMD=[{id:'st',th:'ตรงไป',r:'dtrong bpai',en:'go straight'},{id:'l',th:'เลี้ยวซ้าย',r:'líaw sáai',en:'turn left'},{id:'r',th:'เลี้ยวขวา',r:'líaw khwǎa',en:'turn right'},
   {id:'u',th:'กลับรถ',r:'glàp rót',en:'U-turn'},{id:'stop',th:'จอดตรงนี้',r:'jàawt dtrong-níi',en:'stop here'}];
-var TX_SAY={ok:{th:'ครับ',r:'khráp',en:'OK'},no:{th:'ไปไม่ได้ครับ',r:'bpai mâi dâi khráp',en:'can’t go that way'},arr:{th:'ถึงแล้วครับ',r:'thǔeng láew khráp',en:'we’re here'}};
+var TX_SAY={no:{th:'ไปไม่ได้',r:'bpai mâi dâi',en:'can’t go that way'},arr:{th:'ถึงแล้ว',r:'thǔeng láew',en:'we’re here'}};
 var TX_PLACES=[{ic:'🚉',en:'BTS Thong Lo'},{ic:'🏢',en:'my condo'},{ic:'🏪',en:'the 7-Eleven'},{ic:'🛒',en:'the market'},{ic:'☕',en:'the café'},{ic:'🏥',en:'the hospital'}];
 /* cut: dead-end sois, one: one-way sois, shut: closed roads, slack: extra blocks the budget allows */
 var TX_ROUNDS=[{n:'Warm-up',k:1,free:1,rom:1,cut:3,one:0,shut:0,slack:0,tip:'The map stays north-up. Left and right are the driver’s.'},
@@ -2069,7 +2067,7 @@ function txDo(id){
   if(id==='stop'){if(TX.n===TX.m.dest){txFinish(true);return;}TX.fare+=TX_WRONGSTOP;txSay('Not here! The meter keeps running (+฿'+TX_WRONGSTOP+').');}
   else{i=TX_TURN[id];nh=(TX.h+i)%4;why=txWhy(TX.m,TX.n,nh);
     if(why){TX.fare+=TX_BLOCK;txSay(txLine(TX_SAY.no)+' · '+TX_WHY[why]);TX.tm=setTimeout(function(){speakTH(TX_SAY.no.th);},900);}
-    else{b=txNb(TX.n,nh);TX.h=nh;TX.ang+=TX_ANG[i];TX.n=b;TX.fare+=TX_BLOCK;txCar();txSay(txLine(TX_SAY.ok));TX.busy=true;TX.tm=setTimeout(function(){if(TX)TX.busy=false;},380);}}
+    else{b=txNb(TX.n,nh);TX.h=nh;TX.ang+=TX_ANG[i];TX.n=b;TX.fare+=TX_BLOCK;txCar();txSay('');TX.busy=true;TX.tm=setTimeout(function(){if(TX)TX.busy=false;},380);}}
   txMeter();
   if(TX.budget&&TX.fare>TX.budget)txFinish(false);}
 function txRouteHTML(r){return r.map(function(id){var c=txCmd(id);return '<span class="thai">'+c.th+'</span> <i>'+c.r+'</i>';}).join(' → ')+' → <span class="thai">'+txCmd('stop').th+'</span>';}
@@ -2130,7 +2128,6 @@ function bdOrder(ph){
     th.push('อยากสักรูป'+x.th+'ที่'+p.th);r.push('yàak sàk rûup '+x.r+' thîi '+p.r);
     if(has('ink')&&Math.random()<.6){v=fdPick(BD_INK.slice(1));o.ink=v.id;th.push(v.th);r.push(v.r);o.said.ink=1;}
     en=(/^[aeiou]/.test(x.en)?'an ':'a ')+x.en+' tattoo on the '+p.fr+(o.ink!=='black'?', in '+o.ink:'');}
-  th.push(man?'ครับ':'ค่ะ');r.push(man?'khráp':'khâ');
   o.th=th.join(' ');o.r=r.join(' ');o.en=en;o.face=fdPick(man?FD_MEN:FD_WOMEN);return o;
 }
 function bdStart(){BD={i:0,hearts:BD_HEARTS,baht:0,served:0,cur:null,pl:null,done:false,tm:null,hint:0,t0:0};
@@ -2269,13 +2266,13 @@ function ckCustomer(ph){
   /* answer */
   var ans=-1;for(i=0;i<shelf.length;i++){if(kind==='not'?(shelf[i].t===t.id&&shelf[i].c!==want.not):ckSame(shelf[i],want))ans=i;}
   /* sentence */
-  var th,r,en,qp=man?['ครับ','khráp']:['คะ','khá'],sp=man?['ครับ','khráp']:['ค่ะ','khâ'],ct;
-  if(kind==='not'){var nc=cols[want.not];th='ขอ'+t.th+' ไม่เอา'+nc.th+sp[0];r='khǎaw '+t.r+' mâi ao '+nc.r+' '+sp[1];en=(t.a?'A '+t.en:t.en.charAt(0).toUpperCase()+t.en.slice(1))+', but not the '+nc.fr+(t.a?' one':' ones');}
+  var th,r,en,ct;
+  if(kind==='not'){var nc=cols[want.not];th='ขอ'+t.th+' ไม่เอา'+nc.th;r='khǎaw '+t.r+' mâi ao '+nc.r;en=(t.a?'A '+t.en:t.en.charAt(0).toUpperCase()+t.en.slice(1))+', but not the '+nc.fr+(t.a?' one':' ones');}
   else{ct=ckColTh(want);var sz=want.sz&&kind!=='ask'?[' ไซส์ '+want.sz,' sai '+want.sz,', size '+want.sz]:['','',''];
     var form=rint(0,2);
-    if(form===0){th='มี'+t.th+ct.th+sz[0]+' ไหม'+qp[0];r='mii '+t.r+' '+ct.r+sz[1]+' mǎi '+qp[1];en='Do you have '+t.a+ct.en+' '+t.en+sz[2]+'?';}
-    else if(form===1){th='ขอดู'+t.th+ct.th+sz[0]+' หน่อย'+sp[0];r='khǎaw duu '+t.r+' '+ct.r+sz[1]+' nàauy '+sp[1];en='Can I see the '+ct.en+' '+t.en+sz[2]+'?';}
-    else{th='เอา'+t.th+ct.th+sz[0]+' '+sp[0];r='ao '+t.r+' '+ct.r+sz[1]+' '+sp[1];en='I’ll take the '+ct.en+' '+t.en+sz[2]+'.';}}
+    if(form===0){th='มี'+t.th+ct.th+sz[0]+' ไหม';r='mii '+t.r+' '+ct.r+sz[1]+' mǎi';en='Do you have '+t.a+ct.en+' '+t.en+sz[2]+'?';}
+    else if(form===1){th='ขอดู'+t.th+ct.th+sz[0]+' หน่อย';r='khǎaw duu '+t.r+' '+ct.r+sz[1]+' nàauy';en='Can I see the '+ct.en+' '+t.en+sz[2]+'?';}
+    else{th='เอา'+t.th+ct.th+sz[0];r='ao '+t.r+' '+ct.r+sz[1];en='I’ll take the '+ct.en+' '+t.en+sz[2]+'.';}}
   return {kind:kind,want:want,type:t,shelf:shelf,ans:ans,th:th,r:r,en:en,face:man?FD_MEN[rint(0,2)]:FD_WOMEN[rint(0,2)]};
 }
 function ckStart(){CK={i:0,hearts:CK_HEARTS,baht:0,sold:0,cur:null,sel:null,done:false,tm:null,hint:0,t0:0,sec:0};
