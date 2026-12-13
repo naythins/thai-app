@@ -41,3 +41,11 @@ Distractors must be of the same kind as the answer (verbs vs verbs, body parts v
 No test runner. Sanity checks that worked well: parse each inline `<script>` with `new Function`,
 and run the question generators in Node with a stubbed `document`/`localStorage`.
 For layout, screenshot in headless Edge/Chrome at ~500px wide.
+
+## Subagents
+`.claude/agents/` holds 10 agents taken unchanged from ECC (https://github.com/affaan-m/ECC, MIT, see `ECC-LICENSE.txt`):
+planner, code-architect, code-explorer, code-reviewer, typescript-reviewer (also reviews plain JS),
+code-simplifier, refactor-cleaner, e2e-runner, performance-optimizer, a11y-architect.
+They were written for npm/TypeScript projects. This repo has no build and no package.json, so skip their npm tools
+(knip, lighthouse, agent-browser) and use the checks above (inline-script parse, Playwright + Chrome screenshots).
+The project rules above still win: ES5, one file, English UI, bump `CACHE`.
