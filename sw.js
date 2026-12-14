@@ -1,10 +1,13 @@
 ﻿/* Parler thaï — service worker (offline) */
-const CACHE = 'thai-pwa-v23';
+const CACHE = 'thai-pwa-v24';
 const ASSETS = [
   './',
   './index.html',
   './classic.html',
   './jungle.html',
+  './js/fs3d.js',
+  './vendor/three/three.module.js',
+  './vendor/three/three.core.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
