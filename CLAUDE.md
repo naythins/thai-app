@@ -1,19 +1,23 @@
 # Speak Thai (thai-app)
 
-Quiz PWA to learn spoken Thai. Static HTML/JS, **no build step, no dependencies**.
+Quiz PWA to learn spoken Thai with street mini-games. Static HTML/JS, **no build step**. One dependency, vendored: three.js.
 Production: https://thai-app-lemon.vercel.app (Vercel project `thai-app`, deploys from `main`).
 
 ## Files
-- `jungle.html` — the whole app (CSS + HTML + JS in one file). `index.html` just redirects to it.
+- `jungle.html` — the app (CSS + HTML + ES5 JS). `index.html` just redirects to it.
+- `js/fs3d.js` — ES module with the 3D: dishes rendered to images, live customers, customer portraits (see **3D** below).
+- `vendor/three/` — three.js r187 (MIT, `LICENSE` inside): `three.module.js` imports `three.core.js`, keep both.
 - `sw.js` — offline service worker. `manifest.webmanifest` — install metadata.
 - `jungle-assets/`, `icons/` — images. `classic.html` — old unused style, ignore it.
 
 ## Rules (do not skip)
 1. **Bump `CACHE` in `sw.js`** (`thai-pwa-vN` -> `vN+1`) on every change that touches the app,
-   otherwise installed phones keep serving the old version.
+   otherwise installed phones keep serving the old version. Every new file the app loads goes in `ASSETS` there too (offline).
 2. **The UI is in English.** All visible text, glosses and comments stay English.
 3. The learner knows French and English; glosses (`fr:` field, historical name) are **English**.
-4. Keep the existing style: ES5 (`var`, `function`), no frameworks, compact one-line helpers.
+4. `jungle.html` keeps its style: ES5 (`var`, `function`), no frameworks, compact one-line helpers.
+   New 3D code goes in ES modules under `js/` (modern JS is fine there). Dependencies are allowed but vendored
+   (no CDN: the app must work offline), with their licence.
 5. Thai romanization follows the existing entries (tones marked: `à á â ǎ`, `aa/uu/ii` for long vowels).
    Do not invent romanization you are unsure about; flag it in the PR instead.
 
@@ -40,7 +44,18 @@ Distractors must be of the same kind as the answer (verbs vs verbs, body parts v
 ## Checking a change
 No test runner. Sanity checks that worked well: parse each inline `<script>` with `new Function`,
 and run the question generators in Node with a stubbed `document`/`localStorage`.
-For layout, screenshot in headless Edge/Chrome at ~500px wide.
+For layout, screenshot in headless Edge/Chrome at ~500px wide (over HTTP when the 3D must show).
+
+## 3D (js/fs3d.js)
+Loaded with `<script type="module">` at the end of `jungle.html`; it sets `window.FS3D` and fires `fs3d-ready`.
+- `FS3D.ok` — WebGL works. The game checks `fs3dOn()` and keeps the SVG drawings otherwise, so never remove them.
+- `FS3D.dish(order)` — data URL of the dish for a Food Stall order (dish, prot, noodle, no[], fe, spice, takeaway),
+  rendered once and cached by those fields. `FS3D.warm(orders)` renders a list a little at a time.
+- `FS3D.cust(el, customer, mood)` — live animated customer inside `el` (moods: wait, happy, angry). `FS3D.stop()` on leaving.
+- `FS3D.face(customer, mood, w, h, 'bust'|'head')` — still portrait (Body Shops heads and the pharmacy bust).
+- Customers come from `FS_CUST` (skin, hair style, shirt, accessory); a new style needs code in `buildCustomer`.
+Modules do not load from `file://`: test through a local server (`python3 -m http.server`), headless Chrome renders WebGL in software.
+To update three.js, copy `build/three.module.js` and `build/three.core.js` from a release tag of mrdoob/three.js.
 
 ## Subagents
 `.claude/agents/` holds 10 agents taken unchanged from ECC (https://github.com/affaan-m/ECC, MIT, see `ECC-LICENSE.txt`):
