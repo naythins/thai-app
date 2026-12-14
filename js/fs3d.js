@@ -491,3 +491,4 @@ try {
   FS3D.ok = !!gl;
 } catch (e) { FS3D.ok = false; }
 if (FS3D.ok) window.dispatchEvent(new Event('fs3d-ready'));
+export { gloss, mesh, dispose, studioEnv, makeRenderer, hash, taper };

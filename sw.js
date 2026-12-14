@@ -1,5 +1,5 @@
 ﻿/* Parler thaï — service worker (offline) */
-const CACHE = 'thai-pwa-v24';
+const CACHE = 'thai-pwa-v27';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,24 @@ const ASSETS = [
   './js/fs3d.js',
   './vendor/three/three.module.js',
   './vendor/three/three.core.js',
+  './js/taxi3d.js',
+  './js/market3d.js',
+  './vendor/three/addons/GLTFLoader.js',
+  './vendor/three/addons/BufferGeometryUtils.js',
+  './vendor/three/addons/SkeletonUtils.js',
+  './vendor/kenney/city/road-straight.glb',
+  './vendor/kenney/city/road-corner.glb',
+  './vendor/kenney/city/road-split.glb',
+  './vendor/kenney/city/road-intersection.glb',
+  './vendor/kenney/city/pavement.glb',
+  './vendor/kenney/city/pavement-fountain.glb',
+  './vendor/kenney/city/grass.glb',
+  './vendor/kenney/city/building-small-a.glb',
+  './vendor/kenney/city/building-small-b.glb',
+  './vendor/kenney/city/building-small-c.glb',
+  './vendor/kenney/city/building-small-d.glb',
+  './vendor/kenney/city/building-garage.glb',
+  './vendor/kenney/city/Textures/colormap.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
