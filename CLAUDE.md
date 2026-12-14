@@ -57,6 +57,9 @@ Loaded with `<script type="module">` at the end of `jungle.html`; it sets `windo
 - `FS3D.dish(order)` — data URL of the dish for a Food Stall order (dish, prot, noodle, no[], fe, spice, takeaway),
   rendered once and cached by those fields. `FS3D.warm(orders)` renders a list a little at a time.
 - `FS3D.cust(el, customer, mood)` — live animated customer inside `el` (moods: wait, happy, angry). `FS3D.stop()` on leaving.
+- `FS3D.ing(id)` — data URL of a Food Stall ingredient in its container (tray, pot, basket, bowl, egg tray, plate, bottle),
+  `FS3D.ingFood(id)` — the ingredient alone (4:3, for the pan and the flight to it). One fixed camera, so sizes stay real.
+  `FS3D.warmIng(ids, done)` renders them a few at a time after the dishes; until `FS3D.ingReady(id)` the game uses the SVG art.
 - `FS3D.face(customer, mood, w, h, 'bust'|'head')` — still portrait (Body Shops heads and the pharmacy bust).
 - Customers come from `FS_CUST` (skin, hair style, shirt, accessory); a new style needs code in `buildCustomer`.
 `js/taxi3d.js` imports helpers exported by `fs3d.js` and sets `window.TX3D` (game side: `tx3dOn()`, `tx3dShow()`):

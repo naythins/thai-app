@@ -1742,9 +1742,11 @@ function fsDishAt(o,x,y,w,h){return fs3dOn()?'<image href="'+FS3D.dish(o)+'" x="
 function fs3dIdle(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:900});else setTimeout(fn,200);}
 window.addEventListener('fs3d-ready',function(){
   fs3dIdle(function(){FS3D.warm(FS_DISH.map(function(d){return fsMenuO(d.id);}),function(){
-    if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide')){if(!FD.steps)fsStage();if(FD.cur)fsCustDraw(FD.mood||'wait');}});});});
+    if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide')){if(!FD.steps)fsStage();if(FD.cur)fsCustDraw(FD.mood||'wait');}
+    if(FS3D.warmIng)fs3dIdle(function(){FS3D.warmIng(FS_ING.map(function(g){return g.id;}),function(){
+      if(FD&&!FD.quit&&FD.steps&&!document.getElementById('food').classList.contains('hide')){fsStage();fsVessel();}});});});});});
 var FS_FIRE='<g class="fl-g"><path class="fl" d="M24 106c-5-9 0-15 3-20 3 6 8 10 4 20z" fill="#FF9800"/><path class="fl" d="M38 108c-6-11 0-19 4-25 4 7 9 13 4 25z" fill="#FF7A00"/><path class="fl" d="M118 108c-5-10 0-16 4-22 3 6 8 11 3 22z" fill="#FF9800"/><path class="fl" d="M133 106c-4-8 0-13 3-17 3 5 6 9 3 17z" fill="#FFB300"/><path class="fl" d="M40 108c-3-6 0-10 2-13 2 4 5 7 2 13z" fill="#FFE082"/></g>';
-function fsItems(items,sc,k){var h='',i,p,sl=FS_SLOTS[k];for(i=0;i<items.length;i++){p=sl[i%sl.length];h+='<g transform="translate('+(p[0]-24*sc)+' '+(p[1]-18*sc)+') scale('+sc+')">'+fsArt(items[i])+'</g>';}return h;}
+function fsItems(items,sc,k){var h='',i,p,sl=FS_SLOTS[k];for(i=0;i<items.length;i++){p=sl[i%sl.length];h+='<g transform="translate('+(p[0]-24*sc)+' '+(p[1]-18*sc)+') scale('+sc+')">'+fsFoodArt(items[i])+'</g>';}return h;}
 function fsVesselSvg(kind,items){
   var o='stroke="#2A1A0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',h='<svg viewBox="0 0 160 118"><g '+o+'>';
   if(kind==='bowl')h+='<ellipse cx="80" cy="108" rx="44" ry="7" fill="#000" opacity=".18" stroke="none"/><path d="M12 46c2 32 30 56 68 56s66-24 68-56z" fill="#FFFFFF"/><path d="M24 74c15 12 35 16 56 16s41-4 56-16" fill="none" stroke="#E0402A" stroke-width="2.2"/><ellipse cx="80" cy="46" rx="70" ry="24" fill="#FFFFFF"/><ellipse cx="80" cy="47" rx="63" ry="19.5" fill="#F0C66A"/><g class="wk">'+fsItems(items,.7,'bowl')+'</g><path class="stm" d="M58 26c-6-6 6-10 0-18M80 22c-6-6 6-10 0-18M102 26c-6-6 6-10 0-18" fill="none" stroke="#FFFFFF" stroke-width="3"/>';
@@ -1788,7 +1790,10 @@ function fcEggs(){var h=fcShadow(52)+'<path d="M-44 -40H44L50 -10H-50Z" fill="#E
   return h;}
 function fcPlate(id){return fcShadow(52)+'<ellipse cx="0" cy="-14" rx="50" ry="15" fill="#FFFFFF" stroke="#4A2F17" stroke-width="2.2"/><ellipse cx="0" cy="-14" rx="41" ry="11" fill="none" stroke="#5DA9E0" stroke-width="1.8"/>'+fcContent(id,1.35,-6);}
 function fcBottle(id){return fcShadow(24)+fcContent(id,2,2);}
-function fsObjArt(id){var c=FS_CONT[id];return c==='tray'?fcTray(id):c==='pot'?fcPot(id):c==='basket'?fcBasket():c==='steel'?fcBowl(id,1,0):c==='bowl'?fcBowl(id,0,0):c==='small'?fcBowl(id,0,1):c==='eggs'?fcEggs():c==='plate'?fcPlate(id):fcBottle(id);}
+/* ingredients in 3D (js/fs3d.js) once rendered; the drawings below are the fallback */
+function fsIng3(id){return fs3dOn()&&FS3D.ingReady&&FS3D.ingReady(id);}
+function fsFoodArt(id){return fsIng3(id)?'<image href="'+FS3D.ingFood(id)+'" x="0" y="0" width="48" height="36"/>':fsArt(id);}
+function fsObjArt(id){var c=FS_CONT[id];if(fsIng3(id))return '<image href="'+FS3D.ing(id)+'" x="-75" y="-127" width="150" height="150"/>';return c==='tray'?fcTray(id):c==='pot'?fcPot(id):c==='basket'?fcBasket():c==='steel'?fcBowl(id,1,0):c==='bowl'?fcBowl(id,0,0):c==='small'?fcBowl(id,0,1):c==='eggs'?fcEggs():c==='plate'?fcPlate(id):fcBottle(id);}
 /* a strip of masking tape with the Thai name, as on real stalls */
 /* ingredient names on the stall: Thai script, Latin letters (romanization) or English; FS_ROM = written in Latin letters */
 var FS_NMS=['th','rom','en'],FS_NML={th:'Thai script',rom:'Latin letters',en:'English'},FS_NM='th',FS_ROM=false,FS_LABS=[];
@@ -1963,7 +1968,7 @@ function fsFly(html,vb,a,tx,ty,sc,dur){
   requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';f.style.opacity='.25';});});
   setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},(dur||450)+80);}
 function fsToWok(id,from){var el=from&&(from.querySelector('.fs-oi')||from.querySelector('svg'))||from,v=document.getElementById('fsVesG').getBoundingClientRect();if(!el)return;
-  fsFly(fsArt(id),'0 0 48 36',el.getBoundingClientRect(),v.left+v.width/2,v.top+v.height*.4,.65);}
+  fsFly(fsIng3(id)?'<img src="'+FS3D.ingFood(id)+'" alt="">':fsArt(id),'0 0 48 36',el.getBoundingClientRect(),v.left+v.width/2,v.top+v.height*.4,.65);}
 function fsPickDish(id,el){
   if(!FD||FD.done||FD.steps)return;var o=FD.cur,d=fsDish(o.dish);
   if(id===o.dish){SFX.play('ok');el.classList.add('good');fsCustDraw('happy');FD.steps=fsSteps(o,fsPhase(FD.i));FD.step=0;fsDots();
