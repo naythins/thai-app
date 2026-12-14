@@ -7,6 +7,7 @@ Production: https://thai-app-lemon.vercel.app (Vercel project `thai-app`, deploy
 - `jungle.html` — the app (CSS + HTML + ES5 JS). `index.html` just redirects to it.
 - `js/fs3d.js` — ES module with the 3D: dishes rendered to images, live customers, customer portraits (see **3D** below).
 - `js/taxi3d.js` — ES module: the Taxi street map in 3D (Kenney tiles + a pink taxi), see **3D** below.
+- `js/market3d.js` — ES module: the Chatuchak stall in 3D (goods on two rails), see **3D** below.
 - `vendor/three/` — three.js r187 (MIT, `LICENSE` inside): `three.module.js` imports `three.core.js`, keep both.
   `addons/` holds GLTFLoader + BufferGeometryUtils + SkeletonUtils with imports rewritten to `../three.module.js`.
 - `vendor/kenney/city/` — glTF tiles from Kenney's Starter Kit City Builder (CC0, `vendor/kenney/LICENSE.txt`).
@@ -49,7 +50,7 @@ No test runner. Sanity checks that worked well: parse each inline `<script>` wit
 and run the question generators in Node with a stubbed `document`/`localStorage`.
 For layout, screenshot in headless Edge/Chrome at ~500px wide (over HTTP when the 3D must show).
 
-## 3D (js/fs3d.js, js/taxi3d.js)
+## 3D (js/fs3d.js, js/taxi3d.js, js/market3d.js)
 Loaded with `<script type="module">` at the end of `jungle.html`; it sets `window.FS3D` and fires `fs3d-ready`.
 - `FS3D.ok` — WebGL works. The game checks `fs3dOn()` and keeps the SVG drawings otherwise, so never remove them.
 - `FS3D.dish(order)` — data URL of the dish for a Food Stall order (dish, prot, noodle, no[], fe, spice, takeaway),
@@ -64,6 +65,12 @@ Loaded with `<script type="module">` at the end of `jungle.html`; it sets `windo
 - Roads are `RW` wide, blocks `BW` (nodes 2 apart); buildings inside the map stay low so they never hide the taxi.
   The camera stays north-up (the game's rule). Thailand drives on the left: the taxi keeps `LANE` to the left.
 - `TX3D.view()` returns the live view, for tests only (camera close-ups).
+`js/market3d.js` sets `window.CK3D` (game side: `ck3dOn()`, `ckShelf()`), procedural, no model files:
+- `CK3D.show(el, {items, sel, hits})` — the 8 goods (`{t, col, sz}`, col = `ckFill(item)`) on two rails, 4 per rail,
+  in the 2D shelf order. `hits` holds one transparent `<button class="ckhit">` per slot: the module places them over
+  the goods, so taps, `ckPick` and the aria-labels work as before. `CK3D.mark(ans, sel)` after judging, `CK3D.stop()`.
+- Cloth is matte with no tone mapping so colours match `ckFill` (dark/light shades are part of the game).
+- The customer face in the bubble is `FS3D.face(cust, mood, 120, 120, 'head')`, with a customer from `FS_CUST`.
 Modules do not load from `file://`: test through a local server (`python3 -m http.server`), headless Chrome renders WebGL in software.
 To update three.js, copy `build/three.module.js` and `build/three.core.js` from a release tag of mrdoob/three.js.
 

@@ -419,6 +419,12 @@ button{font-family:inherit;cursor:pointer;}
 .ckitem.on,.cknone.on{background:#BFE3F5;border-color:#1b6fa0;}
 .ckitem.good,.cknone.good{background:#D7F3B0;border-color:var(--leaf-d);}
 .ckitem.bad{background:#F7C9C0;border-color:#c0392b;}
+.ck3d{position:relative;width:100%;max-width:400px;aspect-ratio:1/.9;max-height:44vh;margin:0 auto;border:3px solid var(--bark);border-radius:14px;overflow:hidden;background:#e9d3a8;box-shadow:0 4px 0 rgba(0,0,0,.28);}
+.ck3d canvas{display:block;width:100%;height:100%;}
+.ckhits{position:absolute;inset:0;z-index:2;}
+.ckhit{position:absolute;background:transparent;border:0;padding:0;border-radius:12px;-webkit-tap-highlight-color:transparent;}
+.ckhit:focus-visible{outline:3px solid #1b6fa0;outline-offset:-3px;}
+.ckface3d{width:60px;height:60px;display:block;}
 .cknone{width:100%;font-family:'Baloo Thai 2',sans-serif;font-size:20px;padding:6px 12px;}
 .cknone small{font-family:'Baloo 2',sans-serif;font-size:13px;color:var(--ink-soft);margin-left:6px;}
 #ckOver{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;animation:fade .4s var(--spring);}
@@ -664,6 +670,7 @@ button{font-family:inherit;cursor:pointer;}
           <button class="imgbtn snd" onclick="speakTH(CK.cur.th)" aria-label="Listen again"></button>
         </div>
         <div class="ckshelf" id="ckShelf"></div>
+        <div class="ck3d hide" id="ck3d"><div class="ckhits" id="ckHits"></div></div>
         <button class="tile cknone" id="ckNone" onclick="ckPick(-1)">ไม่มี<small>mâi mii · we don’t have it</small></button>
       </div>
       <div class="qfoot"><button class="imgbtn ok" id="ckSell" onclick="ckSell()" disabled aria-label="Hand it over"></button></div>
@@ -1135,7 +1142,7 @@ function buildItems(){
 /* ===== flow ===== */
 function show(id){['home','quiz','end','food','taxi','body2','market'].forEach(function(s){document.getElementById(s).classList.toggle('hide',s!==id);});}
 function start(){Q={items:buildItems(),idx:0,score:0,streak:0,best:0,checked:false,curOK:false,phase:'main',wrong:[],review:[],reviewTotal:0};show('quiz');render();}
-function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(window.FS3D&&FS3D.stop)FS3D.stop();if(window.TX3D&&TX3D.stop)TX3D.stop();if(FD){FD.quit=true;clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}if(TX){TX.done=true;clearTimeout(TX.tm);document.getElementById('txSheet').classList.remove('up');}if(BD){clearInterval(BD.tm);BD.done=true;document.getElementById('bdSheet').classList.remove('up');}if(CK){clearInterval(CK.tm);CK.done=true;document.getElementById('ckSheet').classList.remove('up');}renderHome();show('home');}
+function goHome(){if(window.speechSynthesis)speechSynthesis.cancel();closeSheet();if(window.FS3D&&FS3D.stop)FS3D.stop();if(window.TX3D&&TX3D.stop)TX3D.stop();if(window.CK3D&&CK3D.stop)CK3D.stop();if(FD){FD.quit=true;clearInterval(FD.tm);FD.done=true;document.getElementById('fdSheet').classList.remove('up');}if(TX){TX.done=true;clearTimeout(TX.tm);document.getElementById('txSheet').classList.remove('up');}if(BD){clearInterval(BD.tm);BD.done=true;document.getElementById('bdSheet').classList.remove('up');}if(CK){clearInterval(CK.tm);CK.done=true;document.getElementById('ckSheet').classList.remove('up');}renderHome();show('home');}
 function curItem(){return Q.phase==='review'?Q.review[0]:Q.items[Q.idx];}
 function resetItem(it){if(it.type==='bank'){it.bank.forEach(function(t){t.used=false;});it.placed=[];it.bank=shuffle(it.bank);}else if(it.type==='mc'||it.type==='bname'||it.type==='cname'||it.type==='ctap'){it.sel=null;it.options=shuffle(it.options);}else if(it.type==='btap'){it.sel=null;}return it;}
 function enterReview(){Q.phase='review';Q.review=Q.wrong.slice(0,REVIEW_MAX);Q.review.forEach(resetItem);Q.reviewTotal=Q.review.length;render();}
@@ -2120,6 +2127,7 @@ function tx3dShow(){var el=document.getElementById('tx3d'),svg=document.getEleme
   else if(window.TX3D&&TX3D.ok)TX3D.load().then(function(){if(txVisible())tx3dShow();},function(){});
   el.classList.toggle('hide',!on);svg.classList.toggle('hide',on);}
 window.addEventListener('tx3d-ready',function(){if(txVisible())tx3dShow();});
+window.addEventListener('ck3d-ready',function(){if(CK&&CK.cur&&!document.getElementById('market').classList.contains('hide')){if(!CK.done)ckFaceSet('wait');ckShelf();}});
 function txSay(t){document.getElementById('txSay').innerHTML=t;}
 function txLine(s){return 'Driver: <span class="thai">'+s.th+'</span> '+s.r;}
 var TX_WHY={edge:'that’s the edge of the map',none:'there’s no road there',shut:'that road is closed',one:'that soi is one-way the other way'};
@@ -2673,8 +2681,11 @@ function ckCustomer(ph){
     if(form===0){th='มี'+t.th+ct.th+sz[0]+' ไหม';r='mii '+t.r+' '+ct.r+sz[1]+' mǎi';en='Do you have '+t.a+ct.en+' '+t.en+sz[2]+'?';}
     else if(form===1){th='ขอดู'+t.th+ct.th+sz[0]+' หน่อย';r='khǎaw duu '+t.r+' '+ct.r+sz[1]+' nàauy';en='Can I see the '+ct.en+' '+t.en+sz[2]+'?';}
     else{th='เอา'+t.th+ct.th+sz[0];r='ao '+t.r+' '+ct.r+sz[1];en='I’ll take the '+ct.en+' '+t.en+sz[2]+'.';}}
-  return {kind:kind,want:want,type:t,shelf:shelf,ans:ans,th:th,r:r,en:en,face:man?FD_MEN[rint(0,2)]:FD_WOMEN[rint(0,2)]};
+  return {kind:kind,want:want,type:t,shelf:shelf,ans:ans,th:th,r:r,en:en,face:man?FD_MEN[rint(0,2)]:FD_WOMEN[rint(0,2)],cust:ckCust(man)};
 }
+function ckCust(man){var l=FS_CUST.filter(function(c){return (c.g==='m')===man;});return l[rint(0,l.length-1)];}
+/* customer face: 3D portrait when WebGL works, the emoji otherwise */
+function ckFaceSet(m){var c=CK.cur,el=document.getElementById('ckFace');if(fs3dOn()&&c.cust)el.innerHTML='<img class="ckface3d" src="'+FS3D.face(c.cust,m,120,120,'head')+'" alt="">';else el.textContent=c.face;}
 function ckStart(){CK={i:0,hearts:CK_HEARTS,baht:0,sold:0,cur:null,sel:null,done:false,tm:null,hint:0,t0:0,sec:0};
   document.getElementById('ckPlay').classList.remove('hide');document.getElementById('ckOver').classList.add('hide');show('market');ckArrive();}
 function ckArrive(){var ph=ckPhase(CK.i);CK.cur=ckCustomer(ph);CK.hint=0;CK.sel=null;CK.done=false;ckRender();ckTimer(ph.time);
@@ -2688,14 +2699,20 @@ function ckRender(){
   document.getElementById('ckHearts').innerHTML=h;
   document.getElementById('ckPhase').textContent=ph.n+(ph.free?' · practice':'');
   document.getElementById('ckAsk').textContent=ckPhaseStart(CK.i)?ph.news:'Customer '+(CK.i+1)+'/'+tot+' · ฿'+CK.baht;
-  document.getElementById('ckFace').textContent=c.face;
+  ckFaceSet('wait');
   document.getElementById('ckTh').textContent=lv>=1?c.th:'🔊 …';
   document.getElementById('ckRo').textContent=lv>=2?c.r:'';
   var hb=document.getElementById('ckHint');hb.classList.toggle('hide',lv>=2);hb.textContent=lv<1?'Show text (no tip)':'Show romanization (no tip)';
   document.getElementById('ckPat').parentNode.classList.toggle('hide',!ph.time);
   ckShelf();
 }
-function ckShelf(){var c=CK.cur;document.getElementById('ckShelf').innerHTML=c.shelf.map(ckItemHTML).join('');
+function ck3dOn(){return !!(window.CK3D&&CK3D.ok);}
+function ckHitHTML(it,i){return '<button class="ckhit'+(CK.sel===i?' on':'')+'" data-i="'+i+'" onclick="ckPick('+i+')" aria-label="'+ckEn(it)+'"></button>';}
+function ckShelf(){var c=CK.cur,el=document.getElementById('ck3d'),hits=document.getElementById('ckHits'),on=false;
+  if(ck3dOn()){el.classList.remove('hide');hits.innerHTML=c.shelf.map(ckHitHTML).join('');
+    on=CK3D.show(el,{items:c.shelf.map(function(it){return {t:it.t,col:ckFill(it),sz:it.sz};}),sel:CK.sel,hits:hits});}
+  el.classList.toggle('hide',!on);document.getElementById('ckShelf').classList.toggle('hide',on);
+  if(!on)document.getElementById('ckShelf').innerHTML=c.shelf.map(ckItemHTML).join('');
   document.getElementById('ckNone').classList.toggle('on',CK.sel===-1);document.getElementById('ckNone').classList.toggle('hide',ckPhase(CK.i).f.indexOf('none')<0&&CK.cur.ans>=0);
   document.getElementById('ckSell').disabled=CK.sel===null;}
 function ckPick(i){if(!CK||CK.done)return;CK.sel=i;ckShelf();}
@@ -2715,7 +2732,8 @@ function ckJudge(timeout){
   else{msg+=c.ans<0?'<br>It wasn’t on the shelf: the answer was ไม่มี mâi mii':'<br>They wanted the '+ckEn(c.shelf[c.ans]);
     if(CK.sel!==null&&CK.sel>=0&&!timeout)msg+='<br>You gave the '+ckEn(c.shelf[CK.sel]);}
   /* mark the shelf */
-  var b=document.querySelectorAll('#ckShelf .ckitem'),i;for(i=0;i<b.length;i++){if(i===c.ans)b[i].classList.add('good');else if(i===CK.sel)b[i].classList.add('bad');}
+  var b=document.querySelectorAll(ck3dOn()?'#ckHits .ckhit':'#ckShelf .ckitem'),i;for(i=0;i<b.length;i++){if(i===c.ans)b[i].classList.add('good');else if(i===CK.sel)b[i].classList.add('bad');}
+  if(ck3dOn())CK3D.mark(c.ans,timeout?null:CK.sel);ckFaceSet(ok?'happy':'angry');
   if(c.ans<0)document.getElementById('ckNone').classList.add('good');
   lastTH=c.th;SFX.play(ok?'good':'bad');speakTH(c.th);
   var sh=document.getElementById('ckSheet');sh.className='sheet '+(ok?'good':'bad');
@@ -2749,5 +2767,6 @@ function ckCheat(){var rows=CK_TYPES.map(function(t){return [t.en,t.r,t.th];});
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script type="module" src="js/fs3d.js"></script>
 <script type="module" src="js/taxi3d.js"></script>
+<script type="module" src="js/market3d.js"></script>
 </body>
 </html>
