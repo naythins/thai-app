@@ -218,6 +218,10 @@ button{font-family:inherit;cursor:pointer;}
 .fs-hud{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#2b1f15;flex:0 0 auto;}
 .fs-hud .xbtn{width:34px;height:34px;flex:0 0 auto;}
 .fs-hud .bar{height:22px;padding:5px 7px;}
+.fs-abc{flex:0 0 auto;display:flex;align-items:center;gap:3px;height:30px;padding:0 9px;border-radius:15px;background:#FFF4CF;border:2px solid #3E2813;color:#3E2813;font:800 15px 'Baloo Thai 2','Baloo 2',sans-serif;line-height:1;box-shadow:0 2px 0 #3E2813;cursor:pointer;}
+.fs-abc b,.fs-abc i{font-style:normal;font-weight:800;opacity:.32;}
+.fs-abc .on{opacity:1;}
+.fs-abc:active{transform:translateY(2px);box-shadow:none;}
 .fs-money{font-weight:800;color:#FFD54A;font-size:16px;text-shadow:0 2px 0 rgba(0,0,0,.4);min-width:46px;text-align:right;}
 .fs-scene{position:relative;flex:0 0 auto;height:clamp(140px,22vh,196px);overflow:hidden;}
 .fs-street{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -572,6 +576,7 @@ button{font-family:inherit;cursor:pointer;}
         <div class="bar"><i id="fsBar"></i></div>
         <div class="fs-money" id="fsMoney">฿0</div>
         <div class="hearts" id="fsHearts" aria-label="Hearts"></div>
+        <button class="fs-abc nosfx" id="fsAbc" onclick="fsToggleRom()" aria-label="Ingredient names: Thai script or Latin letters"><b>ก</b><i>Aa</i></button>
       </div>
       <div class="fs-scene" id="fsScene">
         <svg class="fs-street" id="fsStreet" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -1764,12 +1769,25 @@ function fcPlate(id){return fcShadow(52)+'<ellipse cx="0" cy="-14" rx="50" ry="1
 function fcBottle(id){return fcShadow(24)+fcContent(id,2,2);}
 function fsObjArt(id){var c=FS_CONT[id];return c==='tray'?fcTray(id):c==='pot'?fcPot(id):c==='basket'?fcBasket():c==='steel'?fcBowl(id,1,0):c==='bowl'?fcBowl(id,0,0):c==='small'?fcBowl(id,0,1):c==='eggs'?fcEggs():c==='plate'?fcPlate(id):fcBottle(id);}
 /* a strip of masking tape with the Thai name, as on real stalls */
-function fsLabel(t,x,y,px){var w=fsTextW(t,px)+10;return '<g class="fs-lab"><rect x="'+f1(x-w/2)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(px*1.5)+'" rx="2.5" fill="#FFF4CF" stroke="#A9864F" stroke-width=".9" transform="rotate(-2 '+f1(x)+' '+f1(y)+')"/><text x="'+f1(x)+'" y="'+f1(y+px*1.12)+'" font-size="'+f1(px)+'" font-weight="700" fill="#3E2813" text-anchor="middle" font-family="Baloo Thai 2,Baloo 2,sans-serif">'+t+'</text></g>';}
-function fsObj(id,x,y,sz,lv,stag,idx){var px=Math.max(9,Math.min(12.5,sz*.24)),h='<g class="fs-o" data-id="'+id+'" onclick="fsTake(\''+id+'\',this)" transform="translate('+f1(x)+' '+f1(y)+')">'
+var FS_ROM=false,FS_LABS=[];try{FS_ROM=localStorage.getItem('tn_fsrom')==='1';}catch(e){}
+function fsIngName(id){var g=fsIng(id);return FS_ROM?g.r:g.th;}
+function fsAbcBtn(){var b=document.getElementById('fsAbc');if(!b)return;b.children[0].classList.toggle('on',!FS_ROM);b.children[1].classList.toggle('on',FS_ROM);b.setAttribute('aria-pressed',FS_ROM?'true':'false');}
+function fsToggleRom(){FS_ROM=!FS_ROM;try{localStorage.setItem('tn_fsrom',FS_ROM?'1':'0');}catch(e){}SFX.play('pick');fsAbcBtn();if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide'))fsStage();}
+/* a tape label that fits its room: Latin names break at a hyphen or a space onto two lines, then shrink a little if needed */
+function fsLabFit(t,px,maxW){var l=[t],w=fsTextW(t,px)+10,i,b=-1,d=1e9;
+  if(w>maxW){for(i=1;i<t.length-1;i++)if((t.charAt(i)==='-'||t.charAt(i)===' ')&&Math.abs(i-t.length/2)<d){d=Math.abs(i-t.length/2);b=i;}
+    if(b>0){l=[t.slice(0,t.charAt(b)==='-'?b+1:b),t.slice(b+1)];w=Math.max(fsTextW(l[0],px),fsTextW(l[1],px))+10;}}
+  if(w>maxW&&FS_ROM){px=Math.max(7.5,px*maxW/w);w=Math.max(fsTextW(l[0],px),fsTextW(l[l.length-1],px))+10;}
+  return {l:l,px:px,w:w,h:px*1.5+(l.length-1)*px*1.12};}
+function fsLabel(t,x,y,px,maxW,ax){var f=fsLabFit(t,px,maxW||1e4),w=f.w,dx=0,h='',i;px=f.px;
+  if(ax!==undefined&&FS_SW){if(ax+x-w/2<3)dx=3-(ax+x-w/2);if(ax+x+w/2>FS_SW-3)dx=FS_SW-3-(ax+x+w/2);}x+=dx;
+  for(i=0;i<f.l.length;i++)h+='<text x="'+f1(x)+'" y="'+f1(y+px*1.12+i*px*1.12)+'" font-size="'+f1(px)+'" font-weight="700" fill="#3E2813" text-anchor="middle" font-family="Baloo Thai 2,Baloo 2,sans-serif">'+f.l[i]+'</text>';
+  return '<g class="fs-lab"><rect x="'+f1(x-w/2)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(f.h)+'" rx="2.5" fill="#FFF4CF" stroke="#A9864F" stroke-width=".9" transform="rotate(-2 '+f1(x)+' '+f1(y)+')"/>'+h+'</g>';}
+function fsObj(id,x,y,sz,lv,stag,idx,maxW){var px=Math.max(9,Math.min(12.5,sz*.24)),lh=lv>0?fsLabFit(fsIngName(id),px,maxW||1e4).h:px*1.5,h='<g class="fs-o" data-id="'+id+'" onclick="fsTake(\''+id+'\',this)" transform="translate('+f1(x)+' '+f1(y)+')">'
   +'<ellipse class="halo" cx="0" cy="-2" rx="'+f1(sz*.62)+'" ry="'+f1(sz*.2)+'" fill="#FFD54A"/>'
   +'<g class="fs-oi" style="animation-delay:'+(idx*22)+'ms"><g transform="scale('+(sz/100).toFixed(3)+')" stroke-linejoin="round" stroke-linecap="round">'+fsObjArt(id)+'</g></g>';
-  if(lv>0)h+=fsLabel(fsIng(id).th,0,5+stag,px);
-  return h+'<rect x="'+f1(-sz*.52)+'" y="'+f1(-sz*.98)+'" width="'+f1(sz*1.04)+'" height="'+f1(sz*.98+px*1.5+8+stag)+'" fill="#000" fill-opacity="0"/></g>';}
+  if(lv>0)FS_LABS.push('<g transform="translate('+f1(x)+' '+f1(y)+')">'+fsLabel(fsIngName(id),0,5+stag,px,maxW,x)+'</g>');
+  return h+'<rect x="'+f1(-sz*.52)+'" y="'+f1(-sz*.98)+'" width="'+f1(sz*1.04)+'" height="'+f1(sz*.98+lh+8+stag)+'" fill="#000" fill-opacity="0"/></g>';}
 /* the table itself: wooden planks running toward the customer */
 function fsTable(W,H){
   var cx=W/2,hf=.62*W,hb=hf*FS_PR,h='',i,x,y,j,xl,xr,u,len,rng=fsRng(11),lit=document.getElementById('food').classList.contains('lit');
@@ -1799,11 +1817,11 @@ function fsDecor(W,H){var y=H*.95,p=fsPp(y),s=FS_S*.95*p,h,i,y2=H*.80,p2=fsPp(y2
 function fsVesInner(W,H){var y=H*.995,p=fsPp(y),vw=W*.43*p,vh=vw*118/160,d=FD&&FD.steps?fsDish(FD.cur.dish):null;
   return fsVesselSvg(d?d.v:'wok',(FD&&FD.inV)||[]).replace('<svg ','<svg x="'+f1(W/2-vw/2)+'" y="'+f1(y-vh)+'" width="'+f1(vw)+'" height="'+f1(vh)+'" ');}
 function fsSauces(W,H,lv,idx){var h='',i,y,sy=[.79,.79,.935,.935],sx=[.075,.19,.09,.215],sa=['tamarind','soy','oyster','coconut'],mx=(.145*H-8)/1.08;
-  for(i=0;i<4;i++){y=sy[i]*H;h+=fsObj(sa[i],sx[i]*W,y,Math.min(FS_S*.8*fsPp(y),mx),lv,0,idx+i);}return h;}
+  for(i=0;i<4;i++){y=sy[i]*H;h+=fsObj(sa[i],sx[i]*W,y,Math.min(FS_S*.8*fsPp(y),mx),lv,0,idx+i,.13*W);}return h;}
 function fsCookObjs(W,H,lv){var h='',r,i,n,y,p,sz,us,pitch,px,row,idx=0,stag;
   for(r=0;r<FS_ROWS.length;r++){row=FS_ROWS[r];n=row.length;y=FS_ROWY[r]*H;p=fsPp(y);sz=FS_S*p;us=.62*W*p*2*.93;pitch=us/n;px=Math.max(9,Math.min(12.5,sz*.24));
-    for(i=0;i<n;i++){stag=lv>0&&i%2&&fsTextW(fsIng(row[i]).th,px)+10>pitch-4?px*1.5+3:0;
-      h+=fsObj(row[i],W/2-us/2+pitch*(i+.5),y,sz,lv,stag,idx++);}}
+    for(i=0;i<n;i++){stag=lv>0&&!FS_ROM&&i%2&&fsTextW(fsIngName(row[i]),px)+10>pitch-4?px*1.5+3:0;
+      h+=fsObj(row[i],W/2-us/2+pitch*(i+.5),y,sz,lv,stag,idx++,FS_ROM?pitch-4:1e4);}}
   return h+fsSauces(W,H,lv,idx);}
 /* the five dishes stand on the table while the customer orders */
 function fsMenuObjs(W,H,lv){var pos=[[.29,.28],[.71,.28],[.19,.61],[.5,.61],[.81,.61]],h='',i,d,x,y,p,dw,dh,px,t;
@@ -1819,7 +1837,8 @@ function fsStage(pop){
   var k=document.getElementById('fsKit'),s=document.getElementById('fsStage'),W=k.clientWidth,H=k.clientHeight,lv;if(!FD||!W||!H)return;
   FS_SW=W;FS_SH=H;FS_S=Math.min(W/5.3,H/5.1);lv=fsPhase(FD.i).bin;
   s.setAttribute('viewBox','0 0 '+W+' '+H);
-  s.innerHTML=fsTable(W,H)+(FD.steps?fsCookObjs(W,H,lv):fsMenuObjs(W,H,lv))+fsDecor(W,H)+'<g id="fsVesG" class="fs-vg">'+fsVesInner(W,H)+'</g>';
+  FS_LABS=[];var objs=FD.steps?fsCookObjs(W,H,lv):fsMenuObjs(W,H,lv);
+  s.innerHTML=fsTable(W,H)+objs+fsDecor(W,H)+'<g id="fsVesG" class="fs-vg">'+fsVesInner(W,H)+'</g><g class="fs-labs" pointer-events="none">'+FS_LABS.join('')+'</g>';
   if(pop){s.classList.add('fs-popin');var g=FD;setTimeout(function(){if(FD===g)s.classList.remove('fs-popin');},1400);}}
 window.addEventListener('resize',function(){if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide'))fsStage();});
 
@@ -1860,7 +1879,7 @@ function fsLine(s){var g=s.id?fsIng(s.id):null;
   return s.t==='put'?{th:'ใส่'+g.th,r:'sài '+g.r,en:'put in the '+g.en}:s.t==='ask'?{th:'ใส่'+g.th+'ไหม',r:'sài '+g.r+' mǎi',en:g.en+'?'}:s.t==='pick'?s.say:s.t==='spice'?FS_SAY.spice:FS_SAY.pack;}
 
 /* ----- flow ----- */
-function fdStart(){
+function fdStart(){fsAbcBtn();
   if(FD)FD.quit=true;
   FD={i:0,hearts:FS_HEARTS,baht:0,served:0,perfect:0,miss:{},cur:null,done:true,tm:null,quit:false};
   document.getElementById('fdOver').classList.add('hide');document.getElementById('fdPlay').classList.remove('hide');
