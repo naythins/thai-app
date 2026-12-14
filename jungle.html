@@ -593,7 +593,7 @@ button{font-family:inherit;cursor:pointer;}
         <div class="bar"><i id="fsBar"></i></div>
         <div class="fs-money" id="fsMoney">฿0</div>
         <div class="hearts" id="fsHearts" aria-label="Hearts"></div>
-        <button class="fs-abc nosfx" id="fsAbc" onclick="fsToggleRom()" aria-label="Ingredient names: Thai script or Latin letters"><b>ก</b><i>Aa</i></button>
+        <button class="fs-abc nosfx" id="fsAbc" onclick="fsToggleRom()" aria-label="Ingredient names: Thai script. Tap to change."><b>ก</b><i>Aa</i><i>EN</i></button>
       </div>
       <div class="fs-scene" id="fsScene">
         <svg class="fs-street" id="fsStreet" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -1790,10 +1790,12 @@ function fcPlate(id){return fcShadow(52)+'<ellipse cx="0" cy="-14" rx="50" ry="1
 function fcBottle(id){return fcShadow(24)+fcContent(id,2,2);}
 function fsObjArt(id){var c=FS_CONT[id];return c==='tray'?fcTray(id):c==='pot'?fcPot(id):c==='basket'?fcBasket():c==='steel'?fcBowl(id,1,0):c==='bowl'?fcBowl(id,0,0):c==='small'?fcBowl(id,0,1):c==='eggs'?fcEggs():c==='plate'?fcPlate(id):fcBottle(id);}
 /* a strip of masking tape with the Thai name, as on real stalls */
-var FS_ROM=false,FS_LABS=[];try{FS_ROM=localStorage.getItem('tn_fsrom')==='1';}catch(e){}
-function fsIngName(id){var g=fsIng(id);return FS_ROM?g.r:g.th;}
-function fsAbcBtn(){var b=document.getElementById('fsAbc');if(!b)return;b.children[0].classList.toggle('on',!FS_ROM);b.children[1].classList.toggle('on',FS_ROM);b.setAttribute('aria-pressed',FS_ROM?'true':'false');}
-function fsToggleRom(){FS_ROM=!FS_ROM;try{localStorage.setItem('tn_fsrom',FS_ROM?'1':'0');}catch(e){}SFX.play('pick');fsAbcBtn();if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide'))fsStage();}
+/* ingredient names on the stall: Thai script, Latin letters (romanization) or English; FS_ROM = written in Latin letters */
+var FS_NMS=['th','rom','en'],FS_NML={th:'Thai script',rom:'Latin letters',en:'English'},FS_NM='th',FS_ROM=false,FS_LABS=[];
+try{FS_NM={'0':'th','1':'rom',th:'th',rom:'rom',en:'en'}[localStorage.getItem('tn_fsrom')]||'th';}catch(e){}FS_ROM=FS_NM!=='th';
+function fsIngName(id){var g=fsIng(id);return FS_NM==='en'?g.en:FS_NM==='rom'?g.r:g.th;}
+function fsAbcBtn(){var b=document.getElementById('fsAbc'),i;if(!b)return;for(i=0;i<FS_NMS.length;i++)b.children[i].classList.toggle('on',FS_NMS[i]===FS_NM);b.setAttribute('aria-label','Ingredient names: '+FS_NML[FS_NM]+'. Tap to change.');}
+function fsToggleRom(){FS_NM=FS_NMS[(FS_NMS.indexOf(FS_NM)+1)%FS_NMS.length];FS_ROM=FS_NM!=='th';try{localStorage.setItem('tn_fsrom',FS_NM);}catch(e){}SFX.play('pick');fsAbcBtn();if(FD&&!FD.quit&&!document.getElementById('food').classList.contains('hide'))fsStage();}
 /* a tape label that fits its room: Latin names break at a hyphen or a space onto two lines, then shrink a little if needed */
 function fsLabFit(t,px,maxW){var l=[t],w=fsTextW(t,px)+10,i,b=-1,d=1e9;
   if(w>maxW){for(i=1;i<t.length-1;i++)if((t.charAt(i)==='-'||t.charAt(i)===' ')&&Math.abs(i-t.length/2)<d){d=Math.abs(i-t.length/2);b=i;}
