@@ -330,6 +330,162 @@ FS3D.warm = function (orders, done) {
   const list = orders.slice(); (function next() { if (!list.length) { if (done) done(); return; } FS3D.dish(list.shift()); setTimeout(next, 30); })();
 };
 
+/* ---------- ingredients: in their container on the stall table, and alone (in the pan, flying to it) ---------- */
+const IS = 256, IF = [176, 132], icache = new Map(), fcache = new Map();
+let iR = null, iEnv = null;
+const steelM = () => new THREE.MeshPhysicalMaterial({ color: 0xaeb9c1, metalness: 0.8, roughness: 0.32, clearcoat: 0.45, clearcoatRoughness: 0.22 });
+const lathe = (pts, seg = 56) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+function rrect(w, d, r) {
+  const s = new THREE.Shape(), x = w / 2, z = d / 2;
+  s.moveTo(-x + r, -z); s.lineTo(x - r, -z); s.quadraticCurveTo(x, -z, x, -z + r); s.lineTo(x, z - r); s.quadraticCurveTo(x, z, x - r, z);
+  s.lineTo(-x + r, z); s.quadraticCurveTo(-x, z, -x, z - r); s.lineTo(-x, -z + r); s.quadraticCurveTo(-x, -z, -x + r, -z); return s;
+}
+function rcube(w, h, d, b) { const g = new THREE.ExtrudeGeometry(rrect(w - 2 * b, h - 2 * b, b * 0.6), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 4 }); g.translate(0, 0, -(d - 2 * b) / 2); return g; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+/* pile n pieces in a dome of radius R from y0 up to y0 + H */
+function pile(n, R, y0, H, f) { for (let i = 0; i < n; i++) { const r = R * Math.sqrt(rnd()), a = rnd() * Math.PI * 2; f(Math.cos(a) * r, y0 + H * (1 - (r * r) / (R * R)) * rr(0.75, 1), Math.sin(a) * r, i); } }
+/* containers */
+function trayC(g, w = 18, d = 11, h = 2.6) {
+  const o = rrect(w, d, 1.7); o.holes.push(rrect(w - 1, d - 1, 1.3));
+  const walls = new THREE.ExtrudeGeometry(o, { depth: h, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.15, bevelSegments: 2, curveSegments: 8 }); walls.rotateX(-Math.PI / 2);
+  const m = steelM(); mesh(walls, m, g);
+  const bot = new THREE.ExtrudeGeometry(rrect(w - 0.7, d - 0.7, 1.4), { depth: 0.3, bevelEnabled: false, curveSegments: 8 }); bot.rotateX(-Math.PI / 2); mesh(bot, m, g);
+}
+function potC(g, R = 6.3, H = 7) {
+  const m = steelM();
+  mesh(lathe([[0, 0], [R - 0.9, 0], [R, 0.7], [R, H], [R + 0.4, H + 0.12], [R + 0.4, H + 0.4], [R - 0.2, H + 0.32], [R - 0.32, H], [R - 0.32, 0.8], [R - 1.1, 0.4], [0, 0.4]]), m, g);
+  [-1, 1].forEach((s) => { const e = mesh(rcube(1.6, 2.3, 0.7, 0.25), m, g); e.rotation.y = Math.PI / 2; e.position.set(s * (R + 0.55), H - 1.3, 0); });
+}
+function weaveTex() {
+  return canvasTex(128, 128, (x) => {
+    x.fillStyle = '#C98F45'; x.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#E2B067' : '#B97E3B'; x.fillRect(i * 16 + 1, j * 16 + 1, 14, 14); x.fillStyle = 'rgba(255,240,200,.35)'; x.fillRect(i * 16 + 2, j * 16 + 2, (i + j) % 2 ? 12 : 3, (i + j) % 2 ? 3 : 12); }
+  });
+}
+function basketC(g) {
+  const t = weaveTex(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 3);
+  mesh(lathe([[0, 0], [3.3, 0], [4.5, 0.9], [5.0, 3.2], [4.7, 5.6], [4.2, 6.5], [4.25, 6.7], [4.5, 6.75]], 48), gloss(0xffffff, 0.6, 0.15, { map: t, side: THREE.DoubleSide }), g);
+  const rim = mesh(new THREE.TorusGeometry(4.35, 0.28, 8, 48), gloss(0x9a6a2e, 0.5, 0.3), g); rim.rotation.x = -Math.PI / 2; rim.position.y = 6.7;
+  const lid = mesh(lathe([[0, 3.6], [1.2, 3.4], [3.6, 1.6], [4.6, 0.3], [4.6, 0]], 40), gloss(0xffffff, 0.6, 0.15, { map: t, side: THREE.DoubleSide }), g);
+  lid.position.set(5.2, 2.6, -2.4); lid.rotation.set(0.25, 0, -1.15);
+}
+function bowlC(g, R, H, steelB) {
+  const out = [[0, 0], [R * 0.42, 0], [R * 0.48, 0.3], [R * 0.76, H * 0.45], [R * 0.95, H * 0.86], [R, H]], inn = [[R, H], [R - 0.4, H - 0.1], [R * 0.9, H * 0.74], [R * 0.7, H * 0.42], [R * 0.4, H * 0.22], [0, H * 0.2]];
+  mesh(lathe(out), steelB ? steelM() : gloss(0xffffff, 0.2, 0.6), g);
+  mesh(lathe(inn), steelB ? steelM() : gloss(0xf3f6f8, 0.22, 0.5, { side: THREE.DoubleSide }), g);
+  const lip = mesh(new THREE.TorusGeometry(R - 0.12, 0.2, 8, 64), steelB ? steelM() : gloss(0xffffff, 0.2, 0.6), g); lip.rotation.x = -Math.PI / 2; lip.position.y = H;
+  if (!steelB) { const b = mesh(new THREE.TorusGeometry(R * 0.91, 0.12, 6, 64), gloss(0x3d8fd6, 0.3, 0.5), g, false); b.rotation.x = -Math.PI / 2; b.position.y = H * 0.7; b.scale.set(1.025, 1.025, 1); }
+}
+function plateC(g, R = 8.6) {
+  mesh(lathe([[0, 0.05], [R * 0.66, 0.05], [R * 0.78, 0.3], [R * 0.94, 1.0], [R, 1.3], [R * 0.97, 1.25], [R * 0.9, 0.85], [R * 0.7, 0.45], [0, 0.42]], 64), gloss(0xffffff, 0.22, 0.6), g);
+  const r = mesh(new THREE.TorusGeometry(R * 0.955, 0.1, 6, 90), gloss(0x3d8fd6, 0.3, 0.5), g, false); r.rotation.x = -Math.PI / 2; r.position.y = 1.2;
+}
+function eggsC(g) {
+  const pulp = gloss(0xd8c19a, 0.85, 0.05);
+  mesh(rcube(15, 1.2, 10.4, 0.4), pulp, g).position.y = 0.6;
+  [[-4.8, -2.5], [0, -2.5], [4.8, -2.5], [-4.8, 2.5], [0, 2.5], [4.8, 2.5]].forEach(([x, z], i) => {
+    mesh(lathe([[1.9, 0], [2.2, 1.3], [1.6, 1.5], [0, 1.4]], 20), pulp, g).position.set(x, 0.6, z);
+    const e = mesh(new THREE.SphereGeometry(1.75, 24, 16), gloss(i % 2 ? 0xfff3e2 : 0xf0dcc0, 0.3, 0.5), g); e.scale.set(1, 1.32, 1); e.position.set(x, 3.2, z); e.rotation.set(rr(-0.15, 0.15), 0, rr(-0.15, 0.15));
+  });
+}
+function bottleC(g0, body, cap, label, h = 9.5) {
+  const g = new THREE.Group(); g.scale.setScalar(1.45); g0.add(g);
+  mesh(lathe([[0, 0], [2.0, 0], [2.25, 0.4], [2.25, h * 0.62], [1.9, h * 0.75], [0.9, h * 0.86], [0.85, h * 0.97], [0, h * 0.97]], 40), gloss(body, 0.12, 1, { transparent: true, opacity: 0.93 }), g);
+  mesh(new THREE.CylinderGeometry(0.95, 1.0, 1.3, 24), gloss(cap, 0.35, 0.6), g).position.y = h * 0.97 + 0.4;
+  const l = mesh(new THREE.CylinderGeometry(2.29, 2.29, h * 0.3, 40, 1, true), gloss(0xffffff, 0.45, 0.3, { map: label }), g); l.position.y = h * 0.38;
+}
+function labelTex(bg, fg, draw) { return canvasTex(256, 96, (x) => { x.fillStyle = bg; x.fillRect(0, 0, 256, 96); x.fillStyle = fg; x.fillRect(0, 8, 256, 6); x.fillRect(0, 82, 256, 6); if (draw) draw(x); }); }
+/* the food, ready to drop in */
+function bits(g, id, R, y0, H, n) {
+  if (id === 'gai' || id === 'muu' || id === 'nuea') pile(n || 15, R, y0, H, (x, y, z) => meatPiece(g, id, x, y, z));
+  else if (id === 'luukchin') pile(n || 15, R, y0, H, (x, y, z) => { const b = mesh(lump(0.95, 1, 1, 0.94, 1, 0.07), gloss(new THREE.Color().setHSL(0.07, 0.22, rr(0.52, 0.62)), 0.5, 0.3), g); b.position.set(x, y, z); });
+  else if (id === 'gung') pile(n || 10, R * 0.85, y0, H, (x, y, z) => shrimp(g, x, y, z, rr(0, 6.3), 0.62));
+  else if (id === 'tofu') pile(n || 13, R * 0.9, y0, H, (x, y, z) => { const t = mesh(rcube(1.7, 1.7, 1.7, 0.32), gloss(new THREE.Color().setHSL(0.1, 0.75, rr(0.5, 0.58)), 0.4, 0.4), g); t.position.set(x, y, z); t.rotation.set(rr(0, 1), rr(0, 6), rr(0, 1)); });
+  else if (id === 'garlic') { pile(n || 15, R * 0.9, y0, H, (x, y, z) => { const c = mesh(lump(0.72, 1, 0.78, 1.08, 0.66, 0.06), gloss(0xf3ead6, 0.35, 0.45), g); c.position.set(x, y, z); c.rotation.set(rr(-0.9, 0.9), rr(0, 6), rr(-0.9, 0.9)); }); if (!n) { const b = mesh(lump(1.7, 2, 1, 0.85, 1, 0.08), gloss(0xf5eee0, 0.35, 0.45), g); b.position.set(-R * 0.25, y0 + H * 0.9, 0); } }
+  else if (id === 'chili') pile(n || 15, R * 0.8, y0, H * 0.8, (x, y, z, i) => { const c = new THREE.Group(); c.position.set(x, y, z); c.scale.setScalar(0.72); g.add(c); chilli(c, 0, 0, 0, rr(0, 6.3)); if (i % 4 === 3) c.traverse((m) => { if (m.isMesh && m.material.vertexColors) { m.material = gloss(0x43a047, 0.22, 0.8); } }); });
+  else if (id === 'basil') { pile(n || 34, R * 0.9, y0, H, (x, y, z) => { const l = leaf(2.3, 1.05, new THREE.Color().setHSL(0.33, 0.6, rr(0.17, 0.24)), 0.5); l.position.set(x, y, z); l.rotation.set(-Math.PI / 2 + rr(-0.5, 0.5), 0, rr(0, 6.3)); g.add(l); }); }
+  else if (id === 'coriander') pile(n || 30, R * 0.9, y0, H, (x, y, z) => { const l = leaf(1.5, 1.45, new THREE.Color().setHSL(0.3, 0.62, rr(0.22, 0.3)), 0.5); l.position.set(x, y, z); l.rotation.set(-Math.PI / 2 + rr(-0.5, 0.5), 0, rr(0, 6.3)); g.add(l); });
+  else if (id === 'sprouts') { const k = n ? 1 : 3; for (let i = 0; i < k; i++) { const s = new THREE.Group(); s.position.set((i - 1) * R * 0.45, y0 - 1.0 + (i === 1 ? H * 0.5 : H * 0.2), (i % 2 ? 1 : -1) * R * 0.2); g.add(s); sprouts(s, 0, 0, n || 12); } }
+  else if (id === 'peanut') pile(n || 46, R * 0.9, y0, H, (x, y, z) => { const p = mesh(new THREE.SphereGeometry(0.48, 10, 8), gloss(new THREE.Color().setHSL(0.08, 0.55, rr(0.5, 0.6)), 0.4, 0.4), g); p.scale.set(0.8, 0.62, 1.25); p.position.set(x, y, z); p.rotation.set(rr(0, 3), rr(0, 6), 0); });
+  else if (id === 'springonion') pile(n || 40, R * 0.9, y0, H, (x, y, z, i) => { const r = mesh(new THREE.TorusGeometry(0.38, 0.14, 6, 14), gloss(i % 5 ? new THREE.Color().setHSL(0.24, 0.6, rr(0.42, 0.52)) : 0xe8f2c8, 0.3, 0.5), g); r.position.set(x, y, z); r.rotation.set(rr(-1.6, -1.2), 0, rr(0, 6)); });
+  else if (id === 'mango') {
+    const skin = canvasTex(128, 64, (x) => { const gr = x.createLinearGradient(0, 0, 128, 0); gr.addColorStop(0, '#F9D03F'); gr.addColorStop(0.6, '#F7A928'); gr.addColorStop(1, '#E8682A'); x.fillStyle = gr; x.fillRect(0, 0, 128, 64); });
+    const flesh = gloss(0xffb81f, 0.3, 0.6), cut = (n || 2) > 1;
+    if (cut) { const w = mesh(new THREE.SphereGeometry(2.2, 32, 20), gloss(0xffffff, 0.3, 0.6, { map: skin }), g); w.scale.set(1.35, 0.95, 0.95); w.position.set(-2.4, y0 + 1.9, -0.8); w.rotation.set(0.1, 0.5, 0.25);
+      mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.6, 6), gloss(0x5d4037, 0.6, 0.1), g).position.set(-4.9, y0 + 2.5, -1.1); }
+    const c = new THREE.Group(); c.position.set(cut ? 2.3 : 0, y0 + 0.3, cut ? 0.6 : 0); c.rotation.y = 0.4; g.add(c);
+    const base = mesh(new THREE.SphereGeometry(2.4, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), gloss(0xffffff, 0.35, 0.5, { map: skin }), c); base.scale.set(1.2, 0.55, 0.85); base.rotation.x = Math.PI; base.position.y = 1.0;
+    for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { if (Math.abs(i) === 2 && Math.abs(j) === 1) continue; const q = mesh(rcube(0.85, 0.85, 0.85, 0.18), flesh, c); q.position.set(i * 0.92, 1.25 + 0.25 * (1 - (i * i) / 6), j * 0.92); q.rotation.set(rr(-0.15, 0.15), rr(-0.2, 0.2), i * 0.12); }
+  }
+}
+function sauceBlob(g, col, R = 2.4) { const b = mesh(new THREE.SphereGeometry(R, 40, 20), gloss(col, 0.06, 1), g); b.scale.set(1, 0.2, 0.78); b.position.y = 0.4;
+  const d = mesh(new THREE.SphereGeometry(R * 0.38, 24, 12), gloss(col, 0.06, 1), g); d.scale.set(1, 0.3, 0.8); d.position.set(R * 1.05, 0.25, R * 0.35); }
+const SAUCE = { tamarind: 0x7a4421, soy: 0x2b1d14, oyster: 0x5a3519, coconut: 0xfbf7ee };
+function onStall(g, id) {
+  const tray = ['senlek', 'senyai', 'bamee'];
+  if (tray.indexOf(id) >= 0) { trayC(g); [-1, 1].forEach((s) => { const n = new THREE.Group(); n.position.set(s * 4.1, 0, 0); n.scale.set(1, 1, 1); g.add(n); noodleBunch(n, id, 4.3, 0.5, id === 'senyai' ? 34 : 46); }); return; }
+  if (id === 'rice') { potC(g); riceDome(g, { n: 520, R: 5.8, H: 2.2, y0: 5.6 }); const p = new THREE.Group(); p.position.set(2.2, 8.2, -0.6); p.rotation.set(0.2, 0.4, -0.75); g.add(p); const w = gloss(0xe3c99a, 0.45, 0.3); const bl = mesh(new THREE.SphereGeometry(1.5, 20, 12), w, p); bl.scale.set(1, 1.3, 0.25); mesh(new THREE.CylinderGeometry(0.32, 0.38, 6, 10), w, p).position.y = 4.2; return; }
+  if (id === 'soup') {
+    potC(g); const s = mesh(new THREE.CircleGeometry(5.95, 48), gloss(0xe3a83a, 0.06, 1), g); s.rotation.x = -Math.PI / 2; s.position.y = 6.3;
+    for (let i = 0; i < 7; i++) { const d = mesh(new THREE.CircleGeometry(rr(0.4, 0.9), 16), gloss(0xf6cf6a, 0.05, 1), g); d.rotation.x = -Math.PI / 2; d.position.set(rr(-4, 4), 6.33, rr(-4, 3)); }
+    for (let i = 0; i < 6; i++) { const r = mesh(new THREE.TorusGeometry(0.34, 0.12, 6, 12), gloss(0x7cc243, 0.3, 0.5), g); r.rotation.x = -Math.PI / 2; r.position.set(rr(-4, 4), 6.42, rr(-4, 4)); }
+    const l = new THREE.Group(); l.position.set(-2.2, 6.4, 1); l.rotation.set(0, 0.6, 0.55); g.add(l); const st = steelM();
+    mesh(new THREE.SphereGeometry(1.5, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), st, l); mesh(new THREE.CylinderGeometry(0.22, 0.22, 9, 10), st, l).position.set(0, 4.5, 0);
+    return;
+  }
+  if (id === 'sticky') { basketC(g); riceDome(g, { n: 300, R: 3.9, H: 2.0, y0: 5.7, base: 0xf4ecd6, sticky: true }); return; }
+  if (id === 'egg') { eggsC(g); return; }
+  if (id === 'friedegg') { plateC(g); friedEgg(g, 0, 0.75, 0, 1.25); return; }
+  if (id === 'mango') { plateC(g); bits(g, 'mango', 0, 0.5, 0); return; }
+  if (id === 'tamarind') { bottleC(g, 0x7a4421, 0xe0402a, labelTex('#F3D08A', '#8A5530', (x) => { x.fillStyle = '#8A5530'; x.beginPath(); x.ellipse(128, 48, 54, 18, 0, 0, 7); x.fill(); })); return; }
+  if (id === 'soy') { bottleC(g, 0x2b1d14, 0xe0402a, labelTex('#FDF6E3', '#C0392B', (x) => { x.fillStyle = '#C0392B'; x.beginPath(); x.arc(128, 48, 22, 0, 7); x.fill(); })); return; }
+  if (id === 'oyster') { bottleC(g, 0x5a3519, 0xf7c948, labelTex('#FFFFFF', '#2E7BCF', (x) => { x.fillStyle = '#B9C6CF'; x.beginPath(); x.ellipse(128, 52, 34, 22, 0, Math.PI, 0); x.fill(); }), 10.2); return; }
+  if (id === 'coconut') {
+    const t = canvasTex(128, 64, (x) => { x.fillStyle = '#6d3f22'; x.fillRect(0, 0, 128, 64); x.strokeStyle = '#8c5631'; x.lineWidth = 2; for (let i = 0; i < 40; i++) { x.beginPath(); const a = i * 13 % 128; x.moveTo(a, 0); x.lineTo(a + 6, 64); x.stroke(); } });
+    mesh(lathe([[0, 0.2], [2.5, 0.2], [4.6, 1.4], [5.6, 3.2], [5.8, 4.3], [5.5, 4.3], [5.3, 3.3], [4.3, 1.8], [0, 1.0]], 48), gloss(0xffffff, 0.75, 0.05, { map: t }), g);
+    const m = mesh(new THREE.CircleGeometry(5.35, 48), gloss(0xfbf7ee, 0.12, 0.8), g); m.rotation.x = -Math.PI / 2; m.position.y = 3.9;
+    const rim = mesh(new THREE.TorusGeometry(5.6, 0.22, 8, 48), gloss(0xf3ede0, 0.5, 0.2), g); rim.rotation.x = -Math.PI / 2; rim.position.y = 4.25; return;
+  }
+  /* bowls */
+  const small = ['garlic', 'chili', 'peanut', 'springonion', 'coriander'].indexOf(id) >= 0, steelB = ['gai', 'muu', 'nuea', 'luukchin'].indexOf(id) >= 0;
+  const R = small ? 5.4 : 7.6, H = small ? 2.9 : 3.7, k = small ? 1.35 : 1.5; bowlC(g, R, H, steelB);
+  const q = new THREE.Group(); q.scale.setScalar(k); g.add(q);
+  bits(q, id, R * 0.74 / k, H * 0.5 / k, (small ? 2.4 : 3.2) / k);
+}
+function alone(g, id) {
+  if (['senlek', 'senyai', 'bamee'].indexOf(id) >= 0) { noodleBunch(g, id, 3.2, 0.2, 26); return; }
+  if (id === 'rice' || id === 'sticky') { riceDome(g, { n: 200, R: 2.8, H: 1.8, y0: 0.2, base: id === 'sticky' ? 0xf4ecd6 : 0xffffff, sticky: id === 'sticky' }); return; }
+  if (id === 'soup') { sauceBlob(g, 0xe3a83a, 3); return; }
+  if (SAUCE[id]) { sauceBlob(g, SAUCE[id]); return; }
+  if (id === 'egg') { [[-1.2, 0], [1.2, 0.3]].forEach(([x, z]) => { const e = mesh(new THREE.SphereGeometry(1.4, 20, 14), gloss(0xf6e6cf, 0.3, 0.5), g); e.scale.set(1, 1.3, 1); e.position.set(x, 1.8, z); e.rotation.z = x * 0.3; }); return; }
+  if (id === 'friedegg') { friedEgg(g, 0, 0.2, 0, 0.85); return; }
+  if (id === 'mango') { bits(g, 'mango', 0, 0.2, 0, 2); g.scale.setScalar(0.75); return; }
+  const q = new THREE.Group(); q.scale.setScalar(1.35); g.add(q);
+  bits(q, id, 1.7, 0.4, 0.9, { gai: 4, muu: 4, nuea: 4, luukchin: 5, gung: 3, tofu: 4, garlic: 5, chili: 4, basil: 9, coriander: 8, sprouts: 9, peanut: 12, springonion: 11 }[id] || 4);
+}
+function ingRender(id, solo) {
+  const [w, h] = solo ? IF : [IS, IS];
+  if (!iR) { iR = makeRenderer(null, w, h, true); iEnv = studioEnv(iR); }
+  iR.setSize(w, h, false); iR.toneMappingExposure = 0.8; seed = hash('ing:' + id + (solo ? ':solo' : ''));
+  const scene = new THREE.Scene(); scene.environment = iEnv; scene.environmentIntensity = 0.55; lights(scene, true);
+  if (!solo) { const fl = mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: 0.28 }), scene, false); fl.rotation.x = -Math.PI / 2; }
+  const g = new THREE.Group(); scene.add(g); (solo ? alone : onStall)(g, id);
+  /* one camera for the whole table, so containers keep their real sizes; seen from the front, a little from above */
+  const cam = new THREE.PerspectiveCamera(solo ? 19 : 21, w / h, 1, 300), el = THREE.MathUtils.degToRad(solo ? 40 : 37), D = solo ? 19 : 62, ty = solo ? 1.0 : 4.6;
+  cam.position.set(0, ty + D * Math.sin(el), D * Math.cos(el)); cam.lookAt(0, ty, 0);
+  iR.render(scene, cam);
+  let url = iR.domElement.toDataURL('image/webp', 0.9); if (url.indexOf('image/webp') < 0) url = iR.domElement.toDataURL('image/png');
+  dispose(scene); return url;
+}
+/* data URLs, made once: the ingredient in its container (square), and alone (4:3, for the pan) */
+FS3D.ing = (id) => { if (!icache.has(id)) icache.set(id, ingRender(id, false)); return icache.get(id); };
+FS3D.ingFood = (id) => { if (!fcache.has(id)) fcache.set(id, ingRender(id, true)); return fcache.get(id); };
+FS3D.ingReady = (id) => icache.has(id) && fcache.has(id);
+FS3D.warmIng = function (ids, done) {
+  const list = ids.filter((id) => !FS3D.ingReady(id));
+  (function next() { if (!list.length) { if (done) done(); return; } const id = list.shift(); FS3D.ing(id); FS3D.ingFood(id); setTimeout(next, 25); })();
+};
+
 /* ---------- customers ---------- */
 const HAIR = { m: 0, f: 1 };
 function shirtTex(base, dots) {
@@ -491,4 +647,4 @@ try {
   FS3D.ok = !!gl;
 } catch (e) { FS3D.ok = false; }
 if (FS3D.ok) window.dispatchEvent(new Event('fs3d-ready'));
-export { gloss, mesh, dispose, studioEnv, makeRenderer, hash, taper };
+export { gloss, mesh, dispose, studioEnv, makeRenderer, hash, taper, buildCustomer, setMood };

@@ -8,6 +8,7 @@ Production: https://thai-app-lemon.vercel.app (Vercel project `thai-app`, deploy
 - `js/fs3d.js` — ES module with the 3D: dishes rendered to images, live customers, customer portraits (see **3D** below).
 - `js/taxi3d.js` — ES module: the Taxi street map in 3D (Kenney tiles + a pink taxi), see **3D** below.
 - `js/market3d.js` — ES module: the Chatuchak stall in 3D (goods on two rails), see **3D** below.
+- `js/body3d.js` — ES module: the Body Shops rooms in 3D with full-body customers, see **3D** below.
 - `vendor/three/` — three.js r187 (MIT, `LICENSE` inside): `three.module.js` imports `three.core.js`, keep both.
   `addons/` holds GLTFLoader + BufferGeometryUtils + SkeletonUtils with imports rewritten to `../three.module.js`.
 - `vendor/kenney/city/` — glTF tiles from Kenney's Starter Kit City Builder (CC0, `vendor/kenney/LICENSE.txt`).
@@ -50,12 +51,15 @@ No test runner. Sanity checks that worked well: parse each inline `<script>` wit
 and run the question generators in Node with a stubbed `document`/`localStorage`.
 For layout, screenshot in headless Edge/Chrome at ~500px wide (over HTTP when the 3D must show).
 
-## 3D (js/fs3d.js, js/taxi3d.js, js/market3d.js)
+## 3D (js/fs3d.js, js/taxi3d.js, js/market3d.js, js/body3d.js)
 Loaded with `<script type="module">` at the end of `jungle.html`; it sets `window.FS3D` and fires `fs3d-ready`.
 - `FS3D.ok` — WebGL works. The game checks `fs3dOn()` and keeps the SVG drawings otherwise, so never remove them.
 - `FS3D.dish(order)` — data URL of the dish for a Food Stall order (dish, prot, noodle, no[], fe, spice, takeaway),
   rendered once and cached by those fields. `FS3D.warm(orders)` renders a list a little at a time.
 - `FS3D.cust(el, customer, mood)` — live animated customer inside `el` (moods: wait, happy, angry). `FS3D.stop()` on leaving.
+- `FS3D.ing(id)` — data URL of a Food Stall ingredient in its container (tray, pot, basket, bowl, egg tray, plate, bottle),
+  `FS3D.ingFood(id)` — the ingredient alone (4:3, for the pan and the flight to it). One fixed camera, so sizes stay real.
+  `FS3D.warmIng(ids, done)` renders them a few at a time after the dishes; until `FS3D.ingReady(id)` the game uses the SVG art.
 - `FS3D.face(customer, mood, w, h, 'bust'|'head')` — still portrait (Body Shops heads and the pharmacy bust).
 - Customers come from `FS_CUST` (skin, hair style, shirt, accessory); a new style needs code in `buildCustomer`.
 `js/taxi3d.js` imports helpers exported by `fs3d.js` and sets `window.TX3D` (game side: `tx3dOn()`, `tx3dShow()`):
@@ -71,6 +75,16 @@ Loaded with `<script type="module">` at the end of `jungle.html`; it sets `windo
   the goods, so taps, `ckPick` and the aria-labels work as before. `CK3D.mark(ans, sel)` after judging, `CK3D.stop()`.
 - Cloth is matte with no tone mapping so colours match `ckFill` (dark/light shades are part of the game).
 - The customer face in the bubble is `FS3D.face(cust, mood, 120, 120, 'head')`, with a customer from `FS_CUST`.
+`js/body3d.js` sets `window.BS3D` (game side: `bs3dOn()`, `bsDraw`, `bsAct`, `bsMarks`, `bsFx`), procedural, no model files:
+- `person(c, outfit)` puts the street-food head (`buildCustomer`, exported by fs3d.js) on a full body with joints
+  (pelvis, chest, neck, head, shoulder/elbow/wrist, hip/knee/ankle, `L`/`R` by screen side), hands with fingers, feet with toes.
+  `pose(p, 'lie'|'sit'|'counter'|'stand')` sets the joint angles. Outfit: pants colour, `shorts`, `tank`.
+- Rooms: `roomMassage`, `roomTattoo`, `roomPharmacy` (each sets `R.who`, `R.cam`, `R.lights`); built once per shop and cached.
+- `BS3D.show(el, {shop, c, zones, press, art, labels, safe, mood, pick})`: taps call `pick(kind, id, side)` = `bsAct`
+  (kinds: `z` body zone, `press`, `ink`, `design`, `prod`). Small zones (hand, foot, knee, neck) win over big ones.
+- `BS3D.state([[kind, id, side|null, 'sel'|'good'|'bad']])` draws outlines (same colours as the SVG), `BS3D.fx(...)`,
+  `BS3D.serve(shop)` (masseuse hands, tattoo ink, medicine flying), `BS3D.mood(m)`, `BS3D.anchor(kind, id, side)` for the
+  HTML OK pill (`#bsPill3`) and the bubble tail. `BS.marks` entries are `[kind, id, side|null, state]` for both renderers.
 Modules do not load from `file://`: test through a local server (`python3 -m http.server`), headless Chrome renders WebGL in software.
 To update three.js, copy `build/three.module.js` and `build/three.core.js` from a release tag of mrdoob/three.js.
 
