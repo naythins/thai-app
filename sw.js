@@ -1,5 +1,5 @@
 ﻿/* Parler thaï — service worker (offline) */
-const CACHE = 'thai-pwa-v27';
+const CACHE = 'thai-pwa-v28';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './vendor/three/three.core.js',
   './js/taxi3d.js',
   './js/market3d.js',
+  './js/body3d.js',
   './vendor/three/addons/GLTFLoader.js',
   './vendor/three/addons/BufferGeometryUtils.js',
   './vendor/three/addons/SkeletonUtils.js',
