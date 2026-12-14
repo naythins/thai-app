@@ -76,15 +76,15 @@ function pants(g, col) {
   hanger(g, true);
   const geo = once('pantsG', () => {
     const s = new THREE.Shape();
-    s.moveTo(-0.19, 0); s.lineTo(0.19, 0); s.lineTo(0.228, -0.68); s.lineTo(0.06, -0.68); s.lineTo(0.012, -0.25); s.quadraticCurveTo(0, -0.235, -0.012, -0.25); s.lineTo(-0.06, -0.68); s.lineTo(-0.228, -0.68); s.closePath();
+    s.moveTo(-0.19, 0); s.lineTo(0.19, 0); s.lineTo(0.226, -0.61); s.lineTo(0.058, -0.61); s.lineTo(0.012, -0.24); s.quadraticCurveTo(0, -0.225, -0.012, -0.24); s.lineTo(-0.058, -0.61); s.lineTo(-0.226, -0.61); s.closePath();
     return puff(s, 0.028, 0.022);
   });
   mesh(geo, cloth(col), g).position.set(0, -0.11, 0.02);
   mesh(once('waistG', () => rbox(0.42, 0.055, 0.085, 0.018)), cloth(col), g).position.set(0, -0.125, 0.02);
   const seam = once('seam', () => gloss(0x000000, 0.8, 0, { transparent: true, opacity: 0.22 }));
   mesh(once('flyG', () => new THREE.BoxGeometry(0.006, 0.12, 0.004)), seam, g).position.set(0.01, -0.22, 0.068);
-  [-0.13, 0.13].forEach((x) => { const c = mesh(once('creaseG', () => new THREE.BoxGeometry(0.005, 0.42, 0.004)), seam, g); c.position.set(x, -0.56, 0.066); c.rotation.z = x > 0 ? -0.05 : 0.05; });
-  return [0.24, -0.74];
+  [-0.13, 0.13].forEach((x) => { const c = mesh(once('creaseG', () => new THREE.BoxGeometry(0.005, 0.36, 0.004)), seam, g); c.position.set(x, -0.52, 0.066); c.rotation.z = x > 0 ? -0.05 : 0.05; });
+  return [0.24, -0.68];
 }
 function hat(g, col, row) {
   hook(g, 0.6);
@@ -179,10 +179,10 @@ function stall(s) {
   for (let i = 0; i <= 12; i++) { const b = mesh(bg, bm.clone(), s, false); b.position.copy(wire.getPointAt(i / 12)).add(V3(0, -0.04, 0)); bulbs.push(b); }
   const counter = mesh(rbox(4.2, 0.5, 0.5, 0.04), wood(), s); counter.position.set(0, 0.25, 1.35);
   const calc = mesh(rbox(0.3, 0.035, 0.4, 0.012), [gloss(0x3a3d42, 0.4, 0.5), gloss(0x3a3d42, 0.4, 0.5)], s);
-  calc.position.set(1.05, 0.52, 1.35); calc.rotation.y = -0.25;
+  calc.position.set(1.72, 0.52, 1.35); calc.rotation.y = -0.3;
   const face = mesh(new THREE.PlaneGeometry(0.26, 0.36), new THREE.MeshStandardMaterial({ map: calcTex(), roughness: 0.5 }), calc, false); face.rotation.x = -Math.PI / 2; face.position.y = 0.019;
   /* a little electric fan, as on every market counter */
-  const fan = new THREE.Group(); fan.position.set(-1.2, 0.5, 1.32); fan.rotation.y = 0.45; s.add(fan);
+  const fan = new THREE.Group(); fan.position.set(-1.76, 0.5, 1.32); fan.rotation.y = 0.55; fan.scale.setScalar(0.9); s.add(fan);
   const fb = gloss(0x7fc8c0, 0.35, 0.6);
   mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.05, 20), fb, fan).position.y = 0.025;
   mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.3, 10), fb, fan).position.y = 0.2;
