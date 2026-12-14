@@ -1,12 +1,15 @@
 # Speak Thai (thai-app)
 
-Quiz PWA to learn spoken Thai with street mini-games. Static HTML/JS, **no build step**. One dependency, vendored: three.js.
+Quiz PWA to learn spoken Thai with street mini-games. Static HTML/JS, **no build step**. Vendored dependencies: three.js (+ 3 addons) and Kenney city models (CC0).
 Production: https://thai-app-lemon.vercel.app (Vercel project `thai-app`, deploys from `main`).
 
 ## Files
 - `jungle.html` — the app (CSS + HTML + ES5 JS). `index.html` just redirects to it.
 - `js/fs3d.js` — ES module with the 3D: dishes rendered to images, live customers, customer portraits (see **3D** below).
+- `js/taxi3d.js` — ES module: the Taxi street map in 3D (Kenney tiles + a pink taxi), see **3D** below.
 - `vendor/three/` — three.js r187 (MIT, `LICENSE` inside): `three.module.js` imports `three.core.js`, keep both.
+  `addons/` holds GLTFLoader + BufferGeometryUtils + SkeletonUtils with imports rewritten to `../three.module.js`.
+- `vendor/kenney/city/` — glTF tiles from Kenney's Starter Kit City Builder (CC0, `vendor/kenney/LICENSE.txt`).
 - `sw.js` — offline service worker. `manifest.webmanifest` — install metadata.
 - `jungle-assets/`, `icons/` — images. `classic.html` — old unused style, ignore it.
 
@@ -46,7 +49,7 @@ No test runner. Sanity checks that worked well: parse each inline `<script>` wit
 and run the question generators in Node with a stubbed `document`/`localStorage`.
 For layout, screenshot in headless Edge/Chrome at ~500px wide (over HTTP when the 3D must show).
 
-## 3D (js/fs3d.js)
+## 3D (js/fs3d.js, js/taxi3d.js)
 Loaded with `<script type="module">` at the end of `jungle.html`; it sets `window.FS3D` and fires `fs3d-ready`.
 - `FS3D.ok` — WebGL works. The game checks `fs3dOn()` and keeps the SVG drawings otherwise, so never remove them.
 - `FS3D.dish(order)` — data URL of the dish for a Food Stall order (dish, prot, noodle, no[], fe, spice, takeaway),
@@ -54,6 +57,13 @@ Loaded with `<script type="module">` at the end of `jungle.html`; it sets `windo
 - `FS3D.cust(el, customer, mood)` — live animated customer inside `el` (moods: wait, happy, angry). `FS3D.stop()` on leaving.
 - `FS3D.face(customer, mood, w, h, 'bust'|'head')` — still portrait (Body Shops heads and the pharmacy bust).
 - Customers come from `FS_CUST` (skin, hair style, shirt, accessory); a new style needs code in `buildCustomer`.
+`js/taxi3d.js` imports helpers exported by `fs3d.js` and sets `window.TX3D` (game side: `tx3dOn()`, `tx3dShow()`):
+- `TX3D.load()` loads the Kenney tiles (also done in idle time after start, then fires `tx3d-ready`); `TX3D.ready` once loaded.
+- `TX3D.show(el, {m, N, n, ang, place})` — draws map `m` (TX.m) in `el`, taxi at node `n` with heading angle `ang`; false if not ready.
+- `TX3D.car(n, ang)` drives there, `TX3D.bump(h)` tries heading `h` and fails, `TX3D.hop()` wrong stop, `TX3D.done(ok)`, `TX3D.stop()`.
+- Roads are `RW` wide, blocks `BW` (nodes 2 apart); buildings inside the map stay low so they never hide the taxi.
+  The camera stays north-up (the game's rule). Thailand drives on the left: the taxi keeps `LANE` to the left.
+- `TX3D.view()` returns the live view, for tests only (camera close-ups).
 Modules do not load from `file://`: test through a local server (`python3 -m http.server`), headless Chrome renders WebGL in software.
 To update three.js, copy `build/three.module.js` and `build/three.core.js` from a release tag of mrdoob/three.js.
 

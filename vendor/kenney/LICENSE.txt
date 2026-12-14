@@ -1,0 +1,9 @@
+The 3D models (*.glb) and Textures/colormap.png in city/ come from Kenney's
+"Starter Kit City Builder": https://github.com/KenneyNL/Starter-Kit-City-Builder
+(commit 4535092, models/ folder), made by Kenney, www.kenney.nl
+
+The kit's README states: "Sprites and 3D Models (CC0 licensed)".
+CC0 1.0 Universal (public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+No credit is required. Thank you, Kenney.
