@@ -418,6 +418,55 @@ function bits(g, id, R, y0, H, n) {
     for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { if (Math.abs(i) === 2 && Math.abs(j) === 1) continue; const q = mesh(rcube(0.85, 0.85, 0.85, 0.18), flesh, c); q.position.set(i * 0.92, 1.25 + 0.25 * (1 - (i * i) / 6), j * 0.92); q.rotation.set(rr(-0.15, 0.15), rr(-0.2, 0.2), i * 0.12); }
   }
 }
+/* little animals for the meat bowls: a hen (gai), a piglet (muu), a calf (nuea); they face +z, sitting at y = 0 */
+function petEye(g, x, y, z, r = 0.36) {
+  mesh(new THREE.SphereGeometry(r, 16, 12), gloss(0x1a1410, 0.1, 1), g).position.set(x, y, z);
+  mesh(new THREE.SphereGeometry(r * 0.3, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), g).position.set(x + r * 0.28, y + r * 0.38, z + r * 0.8);
+}
+function petBlush(g, x, y, z, col = 0xff8fa3) { const b = mesh(new THREE.SphereGeometry(0.42, 14, 10), gloss(col, 0.5, 0.2, { transparent: true, opacity: 0.7 }), g, false); b.position.set(x, y, z); b.scale.set(1, 0.6, 0.3); }
+function pet(g, kind) {
+  if (kind === 'gai') {
+    const W = gloss(0xfbf8f2, 0.38, 0.5), R = gloss(0xe23b2e, 0.3, 0.6), O = gloss(0xf6a21b, 0.3, 0.6);
+    const b = mesh(new THREE.SphereGeometry(2.6, 32, 24), W, g); b.scale.set(1, 0.9, 1.12); b.position.set(0, 2.3, -0.3);
+    mesh(new THREE.SphereGeometry(1.6, 28, 20), W, g).position.set(0, 4.85, 1.1);
+    [[0, 6.45, 0.95, 0.5], [0, 6.3, 0.25, 0.42], [0, 6.22, 1.62, 0.4]].forEach(([x, y, z, r]) => mesh(new THREE.SphereGeometry(r, 14, 10), R, g).position.set(x, y, z));
+    const bk = mesh(new THREE.ConeGeometry(0.45, 1.05, 14), O, g); bk.rotation.x = Math.PI / 2; bk.position.set(0, 4.7, 2.85);
+    const wt = mesh(new THREE.SphereGeometry(0.33, 12, 10), R, g); wt.scale.set(1, 1.6, 0.8); wt.position.set(0, 4.0, 2.45);
+    petEye(g, -0.62, 5.15, 2.3); petEye(g, 0.62, 5.15, 2.3); petBlush(g, -1.0, 4.65, 2.2); petBlush(g, 1.0, 4.65, 2.2);
+    [-1, 1].forEach((s) => { const w = mesh(new THREE.SphereGeometry(1.35, 20, 14), W, g); w.scale.set(0.34, 0.8, 1.15); w.position.set(s * 2.45, 2.55, -0.35); w.rotation.z = s * 0.28; });
+    for (let k = 0; k < 3; k++) { const t = mesh(new THREE.SphereGeometry(0.85, 16, 12), W, g); t.scale.set(0.34, 1.1, 0.5); t.position.set((k - 1) * 0.6, 3.9, -3.0); t.rotation.set(-0.6, 0, (k - 1) * 0.35); }
+  }
+  if (kind === 'muu') {
+    const P = gloss(0xf7a8b8, 0.34, 0.55), D = gloss(0xe57f97, 0.36, 0.5);
+    const b = mesh(new THREE.SphereGeometry(2.6, 32, 24), P, g); b.scale.set(1, 0.86, 1.2); b.position.set(0, 2.25, -0.7);
+    mesh(new THREE.SphereGeometry(1.95, 32, 24), P, g).position.set(0, 3.95, 1.4);
+    const sn = mesh(new THREE.CylinderGeometry(0.78, 0.82, 0.65, 24), D, g); sn.rotation.x = Math.PI / 2; sn.position.set(0, 3.6, 3.25);
+    [-1, 1].forEach((s) => {
+      const n = mesh(new THREE.SphereGeometry(0.17, 10, 8), gloss(0x9c4a5d, 0.4, 0.3), g); n.scale.set(1, 1.4, 0.5); n.position.set(s * 0.28, 3.62, 3.58);
+      const e = mesh(new THREE.ConeGeometry(0.62, 1.05, 16), D, g); e.position.set(s * 1.2, 5.55, 1.25); e.rotation.set(0.35, 0, -s * 0.45); e.scale.set(1, 1, 0.45);
+    });
+    petEye(g, -0.78, 4.4, 2.95, 0.32); petEye(g, 0.78, 4.4, 2.95, 0.32); petBlush(g, -1.3, 3.75, 2.75); petBlush(g, 1.3, 3.75, 2.75);
+    const tail = mesh(new THREE.TorusGeometry(0.42, 0.13, 8, 20, Math.PI * 1.6), D, g); tail.position.set(0, 3.1, -3.9); tail.rotation.y = Math.PI / 2;
+  }
+  if (kind === 'nuea') {
+    const spots = canvasTex(256, 128, (x) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 128); x.fillStyle = '#2b2522';
+      [[40, 40, 26, 18], [120, 80, 30, 20], [200, 36, 24, 16], [170, 100, 18, 12], [70, 100, 16, 12], [236, 90, 14, 20]].forEach(([a, b, c, d]) => { x.beginPath(); x.ellipse(a, b, c, d, 0.5, 0, 7); x.fill(); }); });
+    const W = gloss(0xffffff, 0.36, 0.5, { map: spots }), Wh = gloss(0xfbfaf6, 0.36, 0.5), M = gloss(0xf2b4ae, 0.35, 0.5), Hn = gloss(0xf1e0bd, 0.3, 0.5);
+    const b = mesh(new THREE.SphereGeometry(2.6, 32, 24), W, g); b.scale.set(1, 0.86, 1.22); b.position.set(0, 2.25, -0.8); b.rotation.y = 1.2;
+    const h = mesh(new THREE.SphereGeometry(1.75, 32, 24), Wh, g); h.scale.set(1, 1.05, 1); h.position.set(0, 4.25, 1.35);
+    const sp = mesh(new THREE.SphereGeometry(0.75, 16, 12), gloss(0x2b2522, 0.36, 0.5), g); sp.scale.set(1, 0.8, 0.35); sp.position.set(0.85, 5.0, 2.55); sp.rotation.y = 0.5;
+    const mz = mesh(new THREE.SphereGeometry(1.08, 28, 20), M, g); mz.scale.set(1.25, 0.82, 0.9); mz.position.set(0, 3.45, 2.65);
+    [-1, 1].forEach((s) => {
+      const n = mesh(new THREE.SphereGeometry(0.17, 10, 8), gloss(0x8d4a46, 0.4, 0.3), g); n.scale.set(1, 1.3, 0.5); n.position.set(s * 0.38, 3.55, 3.6);
+      const hr = mesh(new THREE.ConeGeometry(0.26, 0.95, 12), Hn, g); hr.position.set(s * 0.82, 5.95, 1.2); hr.rotation.z = -s * 0.5;
+      const ear = mesh(new THREE.SphereGeometry(0.62, 16, 12), Wh, g); ear.scale.set(1.3, 0.55, 0.45); ear.position.set(s * 1.85, 4.75, 1.1); ear.rotation.z = s * 0.35;
+      const ein = mesh(new THREE.SphereGeometry(0.4, 12, 10), M, g); ein.scale.set(1.25, 0.45, 0.3); ein.position.set(s * 1.92, 4.75, 1.3); ein.rotation.z = s * 0.35;
+    });
+    petEye(g, -0.72, 4.75, 2.6, 0.32); petEye(g, 0.72, 4.75, 2.6, 0.32);
+    const col = mesh(new THREE.TorusGeometry(1.15, 0.18, 8, 24), gloss(0xd32f2f, 0.4, 0.4), g); col.rotation.x = Math.PI / 2 - 0.35; col.position.set(0, 2.85, 1.55);
+    mesh(new THREE.SphereGeometry(0.42, 16, 12), gloss(0xf2c230, 0.2, 0.9, { metalness: 0.4 }), g).position.set(0, 2.45, 2.55);
+  }
+}
 function sauceBlob(g, col, R = 2.4) { const b = mesh(new THREE.SphereGeometry(R, 40, 20), gloss(col, 0.06, 1), g); b.scale.set(1, 0.2, 0.78); b.position.y = 0.4;
   const d = mesh(new THREE.SphereGeometry(R * 0.38, 24, 12), gloss(col, 0.06, 1), g); d.scale.set(1, 0.3, 0.8); d.position.set(R * 1.05, 0.25, R * 0.35); }
 const SAUCE = { tamarind: 0x7a4421, soy: 0x2b1d14, oyster: 0x5a3519, coconut: 0xfbf7ee };
@@ -449,6 +498,7 @@ function onStall(g, id) {
   /* bowls */
   const small = ['garlic', 'chili', 'peanut', 'springonion', 'coriander'].indexOf(id) >= 0, steelB = ['gai', 'muu', 'nuea', 'luukchin'].indexOf(id) >= 0;
   const R = small ? 5.4 : 7.6, H = small ? 2.9 : 3.7, k = small ? 1.35 : 1.5; bowlC(g, R, H, steelB);
+  if (id === 'gai' || id === 'muu' || id === 'nuea') { const a = new THREE.Group(); a.position.y = H * 0.38; a.rotation.y = 0.42; a.scale.setScalar(1.38); g.add(a); pet(a, id); return; }
   const q = new THREE.Group(); q.scale.setScalar(k); g.add(q);
   bits(q, id, R * 0.74 / k, H * 0.5 / k, (small ? 2.4 : 3.2) / k);
 }
