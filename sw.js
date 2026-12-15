@@ -1,5 +1,5 @@
 ﻿/* Parler thaï — service worker (offline) */
-const CACHE = 'thai-pwa-v31';
+const CACHE = 'thai-pwa-v32';
 const ASSETS = [
   './',
   './index.html',

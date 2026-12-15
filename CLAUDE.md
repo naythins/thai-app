@@ -6,7 +6,7 @@ Production: https://thai-app-lemon.vercel.app (Vercel project `thai-app`, deploy
 ## Files
 - `jungle.html` — the app (CSS + HTML + ES5 JS). `index.html` just redirects to it.
 - `js/fs3d.js` — ES module with the 3D: dishes rendered to images, live customers, customer portraits (see **3D** below).
-- `js/taxi3d.js` — ES module: the Taxi street map in 3D (Kenney tiles + a pink taxi), see **3D** below.
+- `js/taxi3d.js` — ES module: the Taxi neighbourhood in 3D (Kenney tiles, procedural landmarks, a pink taxi), see **3D** below.
 - `js/market3d.js` — ES module: the Chatuchak stall in 3D (goods on two rails), see **3D** below.
 - `js/body3d.js` — ES module: the Body Shops rooms in 3D with full-body customers, see **3D** below.
 - `vendor/three/` — three.js r187 (MIT, `LICENSE` inside): `three.module.js` imports `three.core.js`, keep both.
@@ -64,8 +64,18 @@ Loaded with `<script type="module">` at the end of `jungle.html`; it sets `windo
 - Customers come from `FS_CUST` (skin, hair style, shirt, accessory); a new style needs code in `buildCustomer`.
 `js/taxi3d.js` imports helpers exported by `fs3d.js` and sets `window.TX3D` (game side: `tx3dOn()`, `tx3dShow()`):
 - `TX3D.load()` loads the Kenney tiles (also done in idle time after start, then fires `tx3d-ready`); `TX3D.ready` once loaded.
-- `TX3D.show(el, {m, N, n, ang, place})` — draws map `m` (TX.m) in `el`, taxi at node `n` with heading angle `ang`; false if not ready.
-- `TX3D.car(n, ang)` drives there, `TX3D.bump(h)` tries heading `h` and fails, `TX3D.hop()` wrong stop, `TX3D.done(ok)`, `TX3D.stop()`.
+- The map is one fixed neighbourhood (Thong Lo), defined in jungle.html: `TX_CUT` lists the missing links (dead-end sois),
+  `TX_PLACES` the places (`k` kind, `n` node where the taxi stops, `b` [column, row] of the building's block; -1 and `TX_N`-1
+  are the rings outside the grid). A ride only adds the round's one-way sois and closed roads, a start and a destination.
+  Sukhumvit (row 0) runs under the BTS line and is never one-way or closed; the station sits on the line above its stop.
+- `TX3D.show(el, {m, N, n, ang, place, places})` — draws map `m` (TX.m) and the places in `el`, taxi at node `n` with heading
+  angle `ang`; false if not ready. Tiles and landmarks are built once and cached; only arrows and barriers change per ride.
+- Landmarks are procedural (`BUILD` in taxi3d.js: `bts` station, `bank`, `shop` (a generic 24h mini-mart, no brand logo), `condo`,
+  `market`, `bar`, `house`), modelled with `box`/`cyl`/`plane` and canvas signs, then `bake()`d into one mesh per material.
+  A new kind of place needs a builder there. The inner filler blocks use quiet colours (`QUIET`) so the places stand out.
+- `TX3D.car(n, ang)` drives there, `TX3D.bump(h)` tries heading `h` and fails, `TX3D.hop()` wrong stop, `TX3D.stop()`.
+  `TX3D.done(ok)`: on a good stop the camera also moves in on the place's building (`ZOOM`); the next `show` puts it back.
+- The train brakes into the station, waits under its glazed roof and pulls out again (`trainX`).
 - Roads are `RW` wide, blocks `BW` (nodes 2 apart); buildings inside the map stay low so they never hide the taxi.
   The camera stays north-up (the game's rule). Thailand drives on the left: the taxi keeps `LANE` to the left.
 - `TX3D.view()` returns the live view, for tests only (camera close-ups).

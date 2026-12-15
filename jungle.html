@@ -2074,11 +2074,16 @@ function fdCheat(){var rows=[];FS_DISH.forEach(function(d){rows.push([d.en,d.r,d
 var TX_CMD=[{id:'st',th:'ตรงไป',r:'dtrong bpai',en:'go straight'},{id:'l',th:'เลี้ยวซ้าย',r:'líaw sáai',en:'turn left'},{id:'r',th:'เลี้ยวขวา',r:'líaw khwǎa',en:'turn right'},
   {id:'u',th:'กลับรถ',r:'glàp rót',en:'U-turn'},{id:'stop',th:'จอดตรงนี้',r:'jàawt dtrong-níi',en:'stop here'}];
 var TX_SAY={no:{th:'ไปไม่ได้',r:'bpai mâi dâi',en:'can’t go that way'},arr:{th:'ถึงแล้ว',r:'thǔeng láew',en:'we’re here'}};
-var TX_PLACES=[{ic:'🚉',en:'BTS Thong Lo'},{ic:'🏢',en:'my condo'},{ic:'🏪',en:'the 7-Eleven'},{ic:'🛒',en:'the market'},{ic:'☕',en:'the café'},{ic:'🏥',en:'the hospital'}];
-/* cut: dead-end sois, one: one-way sois, shut: closed roads, slack: extra blocks the budget allows */
-var TX_ROUNDS=[{n:'Warm-up',k:1,free:1,rom:1,cut:3,one:0,shut:0,slack:0,tip:'The map stays north-up. Left and right are the driver’s.'},
-  {n:'Soi Thong Lo',k:2,free:0,rom:1,cut:5,one:3,shut:0,slack:3,tip:'One-way sois: you can only drive along the arrow.'},
-  {n:'Rush hour',k:2,free:0,rom:0,cut:5,one:3,shut:2,slack:2,tip:'Some roads are closed. Commands in Thai only.'}];
+/* Thong Lo is one fixed neighbourhood: Sukhumvit (row 0) runs under the BTS line, every place is a building on the map.
+   k: kind of building, n: node where the taxi stops, b: [column, row] of its block (-1 and TX_N-1 are outside the grid; the station sits on the BTS line) */
+var TX_PLACES=[{k:'bts',ic:'🚉',en:'BTS Thong Lo',n:2,b:[1.5,-1]},{k:'condo',ic:'🏢',en:'my condo',n:9,b:[4,0]},{k:'bank',ic:'🏦',en:'the bank',n:6,b:[1,0]},
+  {k:'shop',ic:'🏪',en:'the 7-Eleven',n:13,b:[3,1]},{k:'market',ic:'🛒',en:'the market',n:15,b:[0,2]},{k:'bar',ic:'🍸',en:'the bar',n:17,b:[2,2]},{k:'house',ic:'🏠',en:'my friend’s house',n:23,b:[3,3]}];
+/* the links that don't exist (dead-end sois); Sukhumvit never gets one-way or closed */
+var TX_CUT=['11-12','16-17','20-21','14-19'];
+/* one: one-way sois, shut: closed roads, slack: extra blocks the budget allows */
+var TX_ROUNDS=[{n:'Warm-up',k:1,free:1,rom:1,one:0,shut:0,slack:0,tip:'The map stays north-up. Left and right are the driver’s.'},
+  {n:'Soi Thong Lo',k:2,free:0,rom:1,one:3,shut:0,slack:3,tip:'One-way sois: you can only drive along the arrow.'},
+  {n:'Rush hour',k:2,free:0,rom:0,one:3,shut:2,slack:2,tip:'Some roads are closed. Commands in Thai only.'}];
 var TX_N=5,TX_DX=[0,1,0,-1],TX_DY=[-1,0,1,0],TX_START=35,TX_BLOCK=5,TX_WRONGSTOP=10,TX_STEP=60,TX_PAD=30;
 var TX=null;
 function txId(x,y){return y*TX_N+x;}
@@ -2096,28 +2101,30 @@ function txRoute(m,n,h,d){var q=[[n,h]],prev={},s,i,nh,b,key,out;prev[n+','+h]=n
   while(q.length){s=q.shift();if(s[0]===d){out=[];key=s[0]+','+s[1];while(prev[key]){out.unshift(prev[key].c);key=prev[key].k;}return out;}
     for(i=0;i<4;i++){nh=(s[1]+i)%4;b=txCan(m,s[0],nh);if(b<0)continue;key=b+','+nh;if(key in prev)continue;prev[key]={c:['st','r','u','l'][i],k:s[0]+','+s[1]};q.push([b,nh]);}}
   return null;}
+/* a ride: the fixed map with this round's one-way sois and closed roads, a place to go to (not the last one) and a start far enough */
 function txMap(rd){
-  var tries,m,x,y,a,k,keys,i,j,e,s,d,r;
-  for(tries=0;tries<300;tries++){
-    m={e:{}};keys=[];
-    for(y=0;y<TX_N;y++)for(x=0;x<TX_N;x++){a=txId(x,y);
-      if(x<TX_N-1){k=txEk(a,a+1);m.e[k]={s:'open',a:a,b:a+1};keys.push(k);}
-      if(y<TX_N-1){k=txEk(a,a+TX_N);m.e[k]={s:'open',a:a,b:a+TX_N};keys.push(k);}}
-    keys=shuffle(keys);i=0;
-    for(j=0;j<rd.cut;j++)delete m.e[keys[i++]];
-    for(j=0;j<rd.one;j++){e=m.e[keys[i++]];e.s='one';e.to=Math.random()<.5?e.a:e.b;}
-    for(j=0;j<rd.shut;j++)m.e[keys[i++]].s='shut';
-    s=rint(0,TX_N*TX_N-1);d=rint(0,TX_N*TX_N-1);
-    if(Math.abs(s%TX_N-d%TX_N)+Math.abs(Math.floor(s/TX_N)-Math.floor(d/TX_N))<4)continue;
-    m.start=s;m.dest=d;m.h=rint(0,3);r=txRoute(m,s,m.h,d);
-    if(!r||r.length<4||r.length>9)continue;
-    m.best=r;return m;}
+  var tries,m,x,y,a,k,keys,i,j,e,s,d,r,p,q,last=TX&&TX.place,order=shuffle(TX_PLACES.map(function(o,n){return n;}));
+  for(q=0;q<order.length;q++){p=order[q];if(TX_PLACES[p]===last)continue;d=TX_PLACES[p].n;
+    for(tries=0;tries<300;tries++){
+      m={e:{}};keys=[];
+      for(y=0;y<TX_N;y++)for(x=0;x<TX_N;x++){a=txId(x,y);
+        if(x<TX_N-1){k=txEk(a,a+1);m.e[k]={s:'open',a:a,b:a+1};if(y)keys.push(k);}
+        if(y<TX_N-1){k=txEk(a,a+TX_N);m.e[k]={s:'open',a:a,b:a+TX_N};keys.push(k);}}
+      TX_CUT.forEach(function(c){delete m.e[c];});
+      keys=shuffle(keys.filter(function(c){return m.e[c];}));i=0;
+      for(j=0;j<rd.one;j++){e=m.e[keys[i++]];e.s='one';e.to=Math.random()<.5?e.a:e.b;}
+      for(j=0;j<rd.shut;j++)m.e[keys[i++]].s='shut';
+      s=rint(0,TX_N*TX_N-1);
+      if(Math.abs(s%TX_N-d%TX_N)+Math.abs(Math.floor(s/TX_N)-Math.floor(d/TX_N))<4)continue;
+      m.start=s;m.dest=d;m.p=p;m.h=rint(0,3);r=txRoute(m,s,m.h,d);
+      if(!r||r.length<4||r.length>9)continue;
+      m.best=r;return m;}}
   return null;}
 function txRound(){var n=0,i;for(i=0;i<TX_ROUNDS.length;i++){n+=TX_ROUNDS[i].k;if(TX.ride<n)return TX_ROUNDS[i];}return TX_ROUNDS[TX_ROUNDS.length-1];}
 function txTotal(){var n=0;TX_ROUNDS.forEach(function(r){n+=r.k;});return n;}
 function txStart(){TX={ride:0,ok:0,over:false,tm:null};document.getElementById('txPlay').classList.remove('hide');document.getElementById('txOver').classList.add('hide');show('taxi');txRide();}
 function txRide(){var rd=txRound(),m=txMap(rd);
-  TX.m=m;TX.n=m.start;TX.h=m.h;TX.ang=m.h*90;TX.fare=TX_START;TX.busy=false;TX.done=false;TX.place=TX_PLACES[rint(0,TX_PLACES.length-1)];
+  TX.m=m;TX.n=m.start;TX.h=m.h;TX.ang=m.h*90;TX.fare=TX_START;TX.busy=false;TX.done=false;TX.place=TX_PLACES[m.p];
   TX.budget=rd.free?0:TX_START+TX_BLOCK*(m.best.length+rd.slack);
   txDraw();txSay('');}
 function txRoad(e){var x1=txX(e.a),y1=txY(e.a),x2=txX(e.b),y2=txY(e.b),mx=(x1+x2)/2,my=(y1+y2)/2,h='',ang;
@@ -2130,7 +2137,10 @@ function txRoad(e){var x1=txX(e.a),y1=txY(e.a),x2=txX(e.b),y2=txY(e.b),mx=(x1+x2
 function txDraw(){
   var m=TX.m,rd=txRound(),h='',x,y,k,dx=txX(m.dest),dy=txY(m.dest),tot=txTotal();
   for(y=0;y<TX_N-1;y++)for(x=0;x<TX_N-1;x++)h+='<rect x="'+(TX_PAD+x*TX_STEP+12)+'" y="'+(TX_PAD+y*TX_STEP+12)+'" width="36" height="36" rx="5" fill="#e9dcb6" stroke="#c9b588"/>';
+  h+='<rect x="0" y="5" width="300" height="9" fill="#d9d3c7" stroke="#8d8577"/>';
   for(k in m.e)h+=txRoad(m.e[k]);
+  TX_PLACES.forEach(function(p){var c=txPlaceXY(p),on=p===TX.place;
+    h+='<g transform="translate('+c[0]+' '+c[1]+')"><rect x="-13" y="-12" width="26" height="24" rx="6" fill="#fffaf0" stroke="'+(on?'#e0402a':'#a89462')+'" stroke-width="'+(on?2.6:1.3)+'"/><text y="6" text-anchor="middle" font-size="15">'+p.ic+'</text></g>';});
   h+='<g transform="translate('+dx+' '+dy+')"><circle r="15" fill="#fff" stroke="#e0402a" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">'+TX.place.ic+'</text></g>';
   h+='<g id="txCar" style="transform:translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)"><rect x="-9" y="-14" width="18" height="28" rx="5" fill="#ff5fa2" stroke="#33291A" stroke-width="1.6"/>'
     +'<rect x="-6" y="-9" width="12" height="7" rx="2" fill="#bfe3f5" stroke="#33291A" stroke-width="1"/><rect x="-5" y="2" width="10" height="5" rx="1.5" fill="#ffe36e" stroke="#33291A" stroke-width="1"/><path d="M-4 -16h8" stroke="#ffe36e" stroke-width="2.5" stroke-linecap="round"/></g>';
@@ -2141,13 +2151,15 @@ function txDraw(){
   document.getElementById('txTip').textContent=rd.tip;
   document.getElementById('txCmds').innerHTML=TX_CMD.map(function(c){return '<button class="tile" onclick="txDo(\''+c.id+'\')">'+c.th+(rd.rom?'<small>'+c.r+'</small>':'')+'</button>';}).join('');
   txMeter();tx3dShow();}
+/* centre of a place's building on the 2D map (blocks outside the grid are pulled back to its edge) */
+function txPlaceXY(p){return [Math.min(286,Math.max(14,TX_PAD+(p.b[0]+.5)*TX_STEP)),Math.min(286,Math.max(12,TX_PAD+(p.b[1]+.5)*TX_STEP))];}
 function txMeter(){document.getElementById('txMeter').textContent='฿'+TX.fare+(TX.budget?' / '+TX.budget:'');}
 function txCar(){var g=document.getElementById('txCar');if(g)g.style.transform='translate('+txX(TX.n)+'px,'+txY(TX.n)+'px) rotate('+TX.ang+'deg)';if(tx3dOn())TX3D.car(TX.n,TX.ang);}
 /* 3D street map (js/taxi3d.js) when WebGL works, the SVG map otherwise */
 function tx3dOn(){return !!(window.TX3D&&TX3D.ok&&TX3D.ready);}
 function txVisible(){return !!TX&&!TX.done&&!document.getElementById('taxi').classList.contains('hide');}
 function tx3dShow(){var el=document.getElementById('tx3d'),svg=document.getElementById('txMap'),on=false;if(!TX||!TX.m)return;
-  if(tx3dOn()){el.classList.remove('hide');on=TX3D.show(el,{m:TX.m,N:TX_N,n:TX.n,ang:TX.ang,place:TX.place});}
+  if(tx3dOn()){el.classList.remove('hide');on=TX3D.show(el,{m:TX.m,N:TX_N,n:TX.n,ang:TX.ang,place:TX.place,places:TX_PLACES});}
   else if(window.TX3D&&TX3D.ok)TX3D.load().then(function(){if(txVisible())tx3dShow();},function(){});
   el.classList.toggle('hide',!on);svg.classList.toggle('hide',on);}
 window.addEventListener('tx3d-ready',function(){if(txVisible())tx3dShow();});
