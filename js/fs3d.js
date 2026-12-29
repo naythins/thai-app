@@ -529,6 +529,11 @@ function buildCustomer(c) {
     const str = mesh(new THREE.TorusGeometry(1.0, 0.07, 6, 30, Math.PI), gloss(0x1F4FB5, 0.4), body); str.position.set(0, 0.2, 1.4); str.rotation.set(-0.25, 0, Math.PI);
     const card = mesh(new THREE.BoxGeometry(1.0, 1.2, 0.08), gloss(0xffffff, 0.3, 0.5), body); card.position.set(0, -1.1, 1.75); card.rotation.x = -0.2;
   }
+  if (c.acc === 'chef') { /* white apron and a red headband */
+    const ap = gloss(0xf4f1ea, 0.6, 0.1), b = mesh(new THREE.LatheGeometry([[2.62, -3.6], [2.68, -1.2], [2.5, 0.1]].map((p) => new THREE.Vector2(p[0], p[1])), 24, -0.62, 1.24), ap, body, false); ap.side = THREE.DoubleSide; b.scale.set(1, 1, 0.74);
+    [-1, 1].forEach((s) => { const st = mesh(new THREE.CapsuleGeometry(0.1, 1.3, 4, 8), ap, body); st.position.set(s * 1.05, 0.55, 1.35); st.rotation.set(-0.75, 0, s * 0.12); });
+    const hb = mesh(new THREE.TorusGeometry(2.08, 0.24, 10, 48), gloss(0xd8372a, 0.5, 0.2), head); hb.position.y = 1.12; hb.rotation.x = Math.PI / 2 - 0.12; hb.scale.set(1, 0.98, 1.3);
+  }
   /* head */
   head.position.y = 3.55;
   const skull = mesh(new THREE.SphereGeometry(2.1, 48, 32), skin, head); skull.scale.set(1, 1.04, 0.94);
@@ -537,12 +542,12 @@ function buildCustomer(c) {
   const eyes = [], happyEyes = [], brows = [];
   [-1, 1].forEach((s) => {
     const e = mesh(new THREE.SphereGeometry(0.3, 20, 14), gloss(0x1b120c, 0.15, 1), head); e.position.set(s * 0.72, 0.25, 1.82); e.scale.set(0.85, 1.15, 0.5); eyes.push(e);
-    const hl = mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), e, false); hl.position.set(-0.35, 0.45, 0.9);
+    const hl = mesh(new THREE.SphereGeometry(0.085, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), e, false); hl.position.set(-0.1, 0.12, 0.25);
     const he = mesh(new THREE.TorusGeometry(0.28, 0.07, 6, 16, Math.PI), gloss(0x1b120c, 0.3), head); he.position.set(s * 0.72, 0.18, 1.86); he.visible = false; happyEyes.push(he);
-    const b = mesh(new THREE.CapsuleGeometry(0.09, 0.55, 4, 8), hair, head); b.position.set(s * 0.74, 0.95, 1.78); b.rotation.z = Math.PI / 2; brows.push(b);
+    const b = mesh(new THREE.TorusGeometry(0.42, 0.065, 8, 16, 1.5).rotateZ(Math.PI / 2 - 0.75), hair, head); b.position.set(s * 0.74, 0.95, 1.8); b.rotation.z = Math.PI / 2; brows.push(b);
   });
   const blush = [-1, 1].map((s) => { const b = mesh(new THREE.CircleGeometry(0.38, 20), new THREE.MeshBasicMaterial({ color: 0xff7aa8, transparent: true, opacity: 0.42 }), head, false); b.position.set(s * 1.25, -0.42, 1.73); b.rotation.y = s * 0.55; return b; });
-  const mouthN = mesh(new THREE.CapsuleGeometry(0.07, 0.5, 4, 8), gloss(0x5a2414, 0.4), head); mouthN.position.set(0, -0.85, 1.86); mouthN.rotation.z = Math.PI / 2;
+  const mouthN = mesh(new THREE.TorusGeometry(0.42, 0.06, 8, 20, 1.5).rotateZ(-Math.PI / 2 - 0.75), gloss(0x7a2f1e, 0.4), head); mouthN.position.set(0, -0.5, 1.86);
   const mouthH = mesh(new THREE.SphereGeometry(0.42, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), gloss(0x9c2a1a, 0.3, 0.6), head); mouthH.position.set(0, -0.72, 1.82); mouthH.scale.set(1.15, 1, 0.45); mouthH.visible = false;
   const mouthA = mesh(new THREE.TorusGeometry(0.32, 0.07, 6, 14, Math.PI), gloss(0x5a2414, 0.4), head); mouthA.position.set(0, -1.02, 1.85); mouthA.visible = false;
   const drop = mesh(new THREE.SphereGeometry(0.22, 14, 10), gloss(0x7cc6f2, 0.1, 1), head); drop.position.set(1.75, 1.2, 1.0); drop.scale.set(0.8, 1.2, 0.8); drop.visible = false;
@@ -576,7 +581,7 @@ function setMood(root, m) {
   const happy = m === 'happy', angry = m === 'angry';
   u.eyes.forEach((e) => { e.visible = !happy; e.scale.y = angry ? 0.9 : 1.15; });
   u.happyEyes.forEach((e) => { e.visible = happy; });
-  u.brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = Math.PI / 2 + (angry ? -s * 0.45 : happy ? s * 0.12 : 0); b.position.y = angry ? 0.8 : happy ? 1.05 : 0.95; });
+  u.brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.set(-Math.PI * 0.0, 0, angry ? s * 0.4 : -s * 0.1); b.position.y = (angry ? 0.32 : happy ? 0.56 : 0.46); });
   u.mouthN.visible = !happy && !angry; u.mouthH.visible = happy; u.mouthA.visible = angry; u.drop.visible = angry;
   u.blush.forEach((b) => { b.material.color.set(angry ? 0xff5a4a : 0xff7aa8); b.material.opacity = angry ? 0.55 : 0.42; });
 }
@@ -638,6 +643,7 @@ FS3D.face = function (c, m, w = 256, h = 256, mode = 'bust') {
   const u = who.userData, cam = new THREE.PerspectiveCamera(20, w / h, 1, 200);
   if (mode === 'head') { u.body.children.forEach((ch) => { if (ch !== u.head) ch.visible = false; }); cam.position.set(0, 3.9, 15.6); cam.lookAt(0, 3.65, 0); }
   else frameBust(cam, w / h);
+  if (mode === 'bust' && c.acc === 'chef') { cam.fov = 14.5; cam.position.y += 1.05; cam.lookAt(0, 2.7, 0); cam.updateProjectionMatrix(); }
   pR.render(scene, cam); const url = pR.domElement.toDataURL('image/png'); dispose(scene); faces.set(k, url); return url;
 };
 
@@ -647,4 +653,13 @@ try {
   FS3D.ok = !!gl;
 } catch (e) { FS3D.ok = false; }
 if (FS3D.ok) window.dispatchEvent(new Event('fs3d-ready'));
-export { gloss, mesh, dispose, studioEnv, makeRenderer, hash, taper, buildCustomer, setMood };
+/* real objects for the first person stall (same units as the pictures) */
+function dishGroup(o) {
+  seed = hash(dishKey(o)); const g = new THREE.Group(), away = o.goSaid && o.go === 'away', f = new THREE.Group(); g.add(f);
+  if (o.dish === 'noodle') { if (away) soupBag(g, o); else { bowl(g); food(f, o, false); chopsticks(g); } }
+  else if (away) { foamBox(g); f.position.y = 0.2; f.scale.setScalar(0.88); food(f, o, true); }
+  else { plate(g); food(f, o, false); }
+  return g;
+}
+function ingGroup(id, solo) { seed = hash('ing:' + id + (solo ? ':solo' : '')); const g = new THREE.Group(); (solo ? alone : onStall)(g, id); return g; }
+export { dishGroup, ingGroup, plate, bowl, gloss, mesh, dispose, studioEnv, makeRenderer, hash, taper, buildCustomer, setMood };

@@ -698,5 +698,5 @@ BS3D.mood = (m) => views.forEach((v) => v.mood(m));
 BS3D.anchor = (k, id, sd) => { const v = first(); return v ? v.anchor(k, id, sd) : null; };
 BS3D.stop = () => views.forEach((v) => v.stop());
 BS3D.view = first; // tests only
-export { person, pose };
+export { person, pose, hand };
 if (BS3D.ok) window.dispatchEvent(new Event('bs3d-ready'));
